@@ -421,6 +421,11 @@ function go(pg) {
   window.scrollTo(0, 0);
   (PAGES[pg.key] || PAGES.soon)(m, pg);
 }
+function pageFor(key, fn) {
+  var hit = null;
+  (S.boot && S.boot.menus || []).forEach(function (g) { g.items.forEach(function (it) { if (it.key === key && (!hit || g.fn === fn)) hit = { key: key, label: it.label, fn: g.fn }; }); });
+  return hit || { key: key, label: key, fn: fn || '' };
+}
 function head(pg, title, sub) { return '<div class="phead"><span class="crumb">' + icon(fnStyle(pg.fn).ic, 14) + esc(pg.fn) + '</span><h1>' + esc(title || pg.label) + '</h1>' + (sub ? '<p class="sub">' + sub + '</p>' : '') + '</div>'; }
 
 /* ===================== components ===================== */
@@ -557,7 +562,7 @@ PAGES.tr_impromptu = function (m, pg) {
     $('#iok').onclick = function () {
       call('trImpromptuSave', { plan: { judul: $('#i1').value, deskripsi: $('#i2').value, mulai: $('#i3').value, durasi: $('#i4').value, peserta: getSel && $('#i5').checked ? getSel() : [] } })
         .then(function (r) { return call('trQrIssue', { id: r.id }); })
-        .then(function (q) { toast('Impromptu Training terdaftar.'); go({ key: 'tr_qr', label: 'Create Training Attendance QR Code', fn: 'Departmental Trainer' }); setTimeout(function () { showQr(q); }, 300); })
+        .then(function (q) { toast('Impromptu Training terdaftar.'); go(pageFor('tr_qr', 'Departmental Trainer')); setTimeout(function () { showQr(q); }, 300); })
         .catch(function (e) { fail(e, $('#im')); });
     };
   }).catch(function (e) { fail(e, m); });
@@ -566,13 +571,13 @@ PAGES.tr_impromptu = function (m, pg) {
 /* ---------- QR ---------- */
 PAGES.tr_qr = function (m, pg) {
   call('trToday', {}, { quiet: true }).then(function (list) {
-    m.innerHTML = head(pg, 'Create Training Attendance QR Code', 'Training Anda hari ini (' + tgl(todayStr()) + '). QR hanya dapat dipindai selama <b>' + S.boot.qrMenit + ' menit</b> setelah diterbitkan.') +
+    m.innerHTML = head(pg, pg.label, 'Training Anda hari ini (' + tgl(todayStr()) + '). QR hanya dapat dipindai selama <b>' + S.boot.qrMenit + ' menit</b> setelah diterbitkan.') +
       (list.length ? list.map(function (p) {
         var active = p.qr && p.qr.sisaDetik > 0;
         return '<div class="card item">' + dateBadge(p.tanggal) + '<div class="body"><div class="row between"><h3>' + esc(p.judul) + '</h3>' + stPill(p.status) + '</div><div class="muted">' + esc(p.mulai || '') + ' · ' + dur(p.durasi) + ' · ' + esc(p.jenis) + ' · terdaftar ' + p.jumlah + ' · hadir ' + p.hadir + '</div>' +
           '<div class="row" style="margin-top:8px">' + (active ? '<span class="pill ok">QR aktif · sisa ' + Math.ceil(p.qr.sisaDetik / 60) + ' menit</span><button class="btn sm" data-show="' + esc(p.id) + '">Tampilkan QR</button>' : '<button class="btn sm gold" data-issue="' + esc(p.id) + '">' + (p.qr ? 'Terbitkan QR baru' : 'Terbitkan QR') + '</button>') + '</div></div></div>';
       }).join('') : '<div class="card empty">Tidak ada training Anda yang dijadwalkan hari ini.<br><br><button class="btn" id="toimp">Daftarkan Impromptu Training</button></div>');
-    if ($('#toimp')) $('#toimp').onclick = function () { go({ key: 'tr_impromptu', label: 'Impromptu Training', fn: 'Departmental Trainer' }); };
+    if ($('#toimp')) $('#toimp').onclick = function () { go(pageFor('tr_impromptu', 'Departmental Trainer')); };
     $$('[data-issue]', m).forEach(function (b) { b.onclick = function () { call('trQrIssue', { id: b.getAttribute('data-issue') }).then(showQr).catch(fail); }; });
     $$('[data-show]', m).forEach(function (b) { b.onclick = function () { call('trQrStatus', { id: b.getAttribute('data-show') }).then(showQr).catch(fail); }; });
   }).catch(function (e) { fail(e, m); });
