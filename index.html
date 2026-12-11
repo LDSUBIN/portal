@@ -184,7 +184,7 @@ function isAdmin() { return S.boot && S.boot.user.flags.admin; }
 function renderLogin(msg) {
   clearTimers();
   $('#app').innerHTML = '<div class="login-wrap"><div class="login"><div id="pubhead"><h1>Learning &amp; Development Portal</h1></div><div class="gold"></div>' +
-    '<form id="lf" autocomplete="on"><label>Employee ID</label><input type="text" id="le" inputmode="numeric" autocomplete="username" required placeholder="mis. 220265">' +
+    '<form id="lf" autocomplete="on"><label>Employee ID</label><input type="text" id="le" inputmode="numeric" autocomplete="username" required placeholder="Employee ID Anda">' +
     '<label>PIN</label><div style="position:relative"><input type="password" id="lp" autocomplete="current-password" required placeholder="6 digit"><a href="#" id="eye" class="muted" style="position:absolute;right:10px;top:10px">lihat</a></div>' +
     '<div id="lmsg">' + (msg ? '<div class="alert info">' + esc(msg) + '</div>' : '') + '</div>' +
     '<button class="btn" style="width:100%;margin-top:14px">Masuk</button></form>' +
