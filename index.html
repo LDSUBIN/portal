@@ -26,7 +26,7 @@ window.google = { script: {
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portal Top Talent</title>
+<title>Learning &amp; Development Portal</title>
 <style>
 :root{--navy:#1f3864;--navy2:#2b4a7e;--gold:#b8955a;--gold-l:#f5efe4;--bg:#f4f6f9;--card:#fff;--ink:#1d2433;--mute:#667085;--line:#e3e7ee;--ok:#1e7b4f;--ok-l:#e6f4ec;--warn:#9a6700;--warn-l:#fff4d6;--bad:#b42318;--bad-l:#fdecea;--r:12px}
 *{box-sizing:border-box}
@@ -34,127 +34,125 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-sy
 a{color:var(--navy2)}
 button,input,select,textarea{font:inherit}
 .hidden{display:none!important}
-/* Layout */
-.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 18px;box-shadow:0 1px 0 rgba(0,0,0,.1)}
-.brand{font-weight:700;letter-spacing:.2px}
-.brand small{display:block;font-weight:400;opacity:.75;font-size:12px}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 18px}
+.brand{font-weight:700}.brand small{display:block;font-weight:400;opacity:.75;font-size:12px}
 .top .sp{flex:1}
-.who{font-size:13px;text-align:right;opacity:.9}
+.acct{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px;text-align:left;max-width:260px}
+.acct b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .menu-btn{display:none;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;padding:2px 6px}
-.shell{display:flex;max-width:1180px;margin:0 auto}
-nav.side{width:220px;flex:none;padding:18px 10px;position:sticky;top:58px;align-self:flex-start}
-nav.side a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none;margin-bottom:2px;cursor:pointer}
+.shell{display:flex;max-width:1220px;margin:0 auto}
+nav.side{width:250px;flex:none;padding:14px 10px 40px;position:sticky;top:58px;align-self:flex-start;max-height:calc(100vh - 58px);overflow:auto}
+nav.side .grp{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--mute);margin:14px 12px 4px}
+nav.side a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:9px;color:var(--ink);text-decoration:none;cursor:pointer;font-size:14px}
 nav.side a:hover{background:#e9edf4}
 nav.side a.on{background:var(--navy);color:#fff}
-nav.side .ic{width:20px;text-align:center}
+nav.side a .soon{font-size:10px;background:#eef1f6;color:var(--mute);border-radius:99px;padding:1px 7px}
+nav.side a.on .soon{background:rgba(255,255,255,.2);color:#fff}
 main{flex:1;min-width:0;padding:22px 18px 80px}
-h1{font-size:22px;margin:0 0 4px}
-h2{font-size:17px;margin:0 0 10px}
-h3{font-size:15px;margin:0 0 6px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:0 0 10px}h3{font-size:15px;margin:0 0 6px}
 .sub{color:var(--mute);margin:0 0 18px}
+.crumb{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--gold)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.between{justify-content:space-between}
-.muted{color:var(--mute);font-size:13px}
-.pre{white-space:pre-line}
-.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:#eef1f6;color:var(--navy2);font-weight:600}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(4,1fr);margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:center}
+.kpi b{display:block;font-size:26px;color:var(--navy);line-height:1.2}.kpi span{font-size:12px;color:var(--mute)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.muted{color:var(--mute);font-size:13px}.pre{white-space:pre-line}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:#eef1f6;color:var(--navy2);font-weight:600;white-space:nowrap}
 .pill.ok{background:var(--ok-l);color:var(--ok)}.pill.warn{background:var(--warn-l);color:var(--warn)}.pill.bad{background:var(--bad-l);color:var(--bad)}.pill.gold{background:var(--gold-l);color:#7a5d2c}
-.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600;text-decoration:none}
-.btn:hover{background:var(--navy2)}
-.btn.ghost{background:#fff;color:var(--navy)}
-.btn.ghost:hover{background:#eef1f6}
-.btn.sm{padding:5px 11px;font-size:13px}
-.btn.danger{background:#fff;color:var(--bad);border-color:#f1b5ae}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600;text-decoration:none}
+.btn:hover{background:var(--navy2)}.btn.ghost{background:#fff;color:var(--navy)}.btn.ghost:hover{background:#eef1f6}
+.btn.sm{padding:5px 11px;font-size:13px}.btn.danger{background:#fff;color:var(--bad);border-color:#f1b5ae}.btn.gold{background:var(--gold);border-color:var(--gold)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
-input[type=text],input[type=email],input[type=password],input[type=date],input[type=datetime-local],input[type=time],input[type=number],select,textarea{width:100%;padding:9px 11px;border:1px solid #cfd6e2;border-radius:9px;background:#fff}
-textarea{min-height:84px;resize:vertical}
+input[type=text],input[type=password],input[type=email],input[type=date],input[type=time],input[type=number],input[type=month],select,textarea{width:100%;padding:9px 11px;border:1px solid #cfd6e2;border-radius:9px;background:#fff}
+textarea{min-height:70px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:2px solid #9db4dd;border-color:var(--navy2)}
-.chk{display:flex;gap:8px;align-items:center;font-weight:400;margin:8px 0}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0}
 .alert{padding:10px 12px;border-radius:10px;margin:10px 0;font-size:14px}
-.alert.err{background:var(--bad-l);color:var(--bad)}.alert.ok{background:var(--ok-l);color:var(--ok)}.alert.info{background:#eaf0fa;color:var(--navy)}
-.date-badge{flex:none;width:58px;text-align:center;border-radius:10px;background:var(--gold-l);color:#7a5d2c;padding:6px 0;line-height:1.15}
-.date-badge b{display:block;font-size:22px}
-.date-badge span{font-size:11px;text-transform:uppercase;letter-spacing:.5px}
-.act{display:flex;gap:14px;cursor:pointer}
-.act:hover h3{text-decoration:underline}
-.steps .step{display:flex;gap:14px;border-top:1px solid var(--line);padding:16px 0}
-.steps .step:first-child{border-top:0;padding-top:4px}
-.num{flex:none;width:30px;height:30px;border-radius:50%;background:#eef1f6;color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
-.num.done{background:var(--ok);color:#fff}
-.step .body{flex:1;min-width:0}
-.bar{height:8px;background:#e8ecf2;border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--gold)}
-.kpi{text-align:center}
-.kpi b{display:block;font-size:26px;color:var(--navy)}
-.kpi span{font-size:12px;color:var(--mute)}
+.alert.err{background:var(--bad-l);color:var(--bad)}.alert.ok{background:var(--ok-l);color:var(--ok)}.alert.info{background:#eaf0fa;color:var(--navy)}.alert.warn{background:var(--warn-l);color:var(--warn)}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.4px;background:#f8f9fb}
 .tbl{overflow-x:auto}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.tabs a{padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);cursor:pointer;color:var(--ink);text-decoration:none;font-size:14px}
-.tabs a.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;cursor:pointer;font-weight:400}
-.opt:hover{background:#f6f8fb}
-.opt input{margin-top:4px}
-.scale{display:flex;gap:6px;flex-wrap:wrap}
-.scale label{margin:0;display:flex;align-items:center;justify-content:center;width:44px;height:40px;border:1px solid #cfd6e2;border-radius:9px;cursor:pointer;font-weight:600}
-.scale input{display:none}
-.scale input:checked+span{color:#fff}
-.scale label:has(input:checked){background:var(--navy);color:#fff;border-color:var(--navy)}
-.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.switch:last-child{border-bottom:0}
-.code-big{font-size:44px;font-weight:800;letter-spacing:6px;color:var(--navy);text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace}
-#qr{display:flex;justify-content:center;margin:10px 0}
+.date-badge{flex:none;width:56px;text-align:center;border-radius:10px;background:var(--gold-l);color:#7a5d2c;padding:6px 0;line-height:1.15}
+.date-badge b{display:block;font-size:21px}.date-badge span{font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.item{display:flex;gap:14px;align-items:flex-start}
+.item .body{flex:1;min-width:0}
+.bars{display:flex;align-items:flex-end;gap:6px;height:160px;padding-top:10px}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.bars .b i{display:block;width:100%;max-width:34px;background:var(--navy);border-radius:6px 6px 0 0;min-height:2px}
+.bars .b.cur i{background:var(--gold)}
+.bars .b small{font-size:10px;color:var(--mute);margin-top:4px}.bars .b em{font-style:normal;font-size:10px;color:var(--navy);margin-bottom:2px}
+.hbar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+.hbar span{width:150px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbar .t{flex:1;background:#eef1f6;border-radius:6px;height:12px;overflow:hidden}.hbar .t i{display:block;height:100%;background:var(--gold)}
+.soonbox{text-align:center;padding:60px 20px}
+.soonbox .ic{font-size:44px;color:var(--gold)}
+.soonbox h1{margin-top:10px}
+.picker{border:1px solid var(--line);border-radius:10px;margin-top:6px}
+.picker .ph{padding:10px;border-bottom:1px solid var(--line);background:#fafbfc;border-radius:10px 10px 0 0}
+.picker .pl{max-height:300px;overflow:auto;padding:4px 10px}
+.picker .pg{font-size:12px;font-weight:700;color:var(--mute);margin:10px 0 2px;display:flex;justify-content:space-between}
+.picker label{font-weight:400;margin:0;padding:5px 0;display:flex;gap:8px;align-items:flex-start;border-bottom:1px dashed #eef1f6}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid #cfd6e2;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;background:#fff;user-select:none}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.qrwrap{text-align:center}
+.code-big{font-size:40px;font-weight:800;letter-spacing:5px;color:var(--navy);font-family:ui-monospace,Menlo,Consolas,monospace}
+.count{font-size:28px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}
+.count.low{color:var(--bad)}
+#qr,#qr2{display:flex;justify-content:center;margin:12px 0}
 .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,var(--navy) 0%,#16294a 55%,#0f1d35 100%)}
-.login{width:100%;max-width:410px;background:#fff;border-radius:16px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
-.login h1{color:var(--navy)}
-.login .gold{height:3px;width:48px;background:var(--gold);border-radius:3px;margin:10px 0 16px}
-.pubann{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.login{width:100%;max-width:400px;background:#fff;border-radius:16px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.login h1{color:var(--navy)}.login .gold{height:3px;width:48px;background:var(--gold);border-radius:3px;margin:10px 0 16px}
+.pinput{letter-spacing:6px;font-size:22px!important;text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1d2433;color:#fff;padding:10px 18px;border-radius:10px;z-index:99;font-size:14px;max-width:90vw}
 .loading{position:fixed;inset:0;background:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;z-index:90}
-.spin{width:34px;height:34px;border:3px solid #cdd6e6;border-top-color:var(--navy);border-radius:50%;animation:sp 0.8s linear infinite}
+.spin{width:34px;height:34px;border:3px solid #cdd6e6;border-top-color:var(--navy);border-radius:50%;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-.modal-bg{position:fixed;inset:0;background:rgba(15,29,53,.5);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:30px 12px;overflow:auto}
-.modal{background:#fff;border-radius:14px;max-width:640px;width:100%;padding:20px}
-.kpis{grid-template-columns:repeat(4,1fr)}
-.todo{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
-.todo .btn{flex:none}
+.modal-bg{position:fixed;inset:0;background:rgba(15,29,53,.5);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:24px 10px;overflow:auto}
+.modal{background:#fff;border-radius:14px;max-width:720px;width:100%;padding:20px}
 .empty{color:var(--mute);text-align:center;padding:26px 10px}
-.ann.imp{border-left:4px solid var(--gold)}
-@media (max-width:820px){
+.drop{position:absolute;right:14px;top:52px;background:#fff;color:var(--ink);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;min-width:200px;z-index:40}
+.drop a{display:block;padding:9px 12px;border-radius:8px;cursor:pointer;text-decoration:none;color:var(--ink)}.drop a:hover{background:#f1f3f7}
+video#cam{width:100%;max-width:420px;border-radius:12px;background:#000}
+.slips{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.slip{border:1px dashed #9aa4b5;border-radius:10px;padding:12px;break-inside:avoid}
+.slip .pin{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:24px;font-weight:800;letter-spacing:4px;color:var(--navy)}
+@media print{body *{visibility:hidden}#print,#print *{visibility:visible}#print{position:absolute;left:0;top:0;width:100%}.noprint{display:none!important}.modal-bg{position:static;background:none;padding:0}.modal{box-shadow:none;max-width:none;padding:0}}
+@media (max-width:860px){
   .menu-btn{display:block}
-  nav.side{position:fixed;top:0;left:0;bottom:0;background:#fff;z-index:50;transform:translateX(-105%);transition:transform .2s;box-shadow:2px 0 20px rgba(0,0,0,.15);padding-top:70px}
+  nav.side{position:fixed;top:0;left:0;bottom:0;max-height:none;background:#fff;z-index:50;transform:translateX(-105%);transition:transform .2s;box-shadow:2px 0 20px rgba(0,0,0,.15);padding-top:64px}
   nav.side.open{transform:none}
-  .who{display:none}
   main{padding:16px 12px 80px}
   .kpis{grid-template-columns:repeat(2,1fr)}
+  .slips{grid-template-columns:1fr}
+  .acct{max-width:150px}
 }
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="loading" class="loading hidden"><div class="spin"></div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this.parsedData=[];for(var b=[],d=0,e=this.data.length;e>d;d++){var f=this.data.charCodeAt(d);f>65536?(b[0]=240|(1835008&f)>>>18,b[1]=128|(258048&f)>>>12,b[2]=128|(4032&f)>>>6,b[3]=128|63&f):f>2048?(b[0]=224|(61440&f)>>>12,b[1]=128|(4032&f)>>>6,b[2]=128|63&f):f>128?(b[0]=192|(1984&f)>>>6,b[1]=128|63&f):b[0]=f,this.parsedData=this.parsedData.concat(b)}this.parsedData.length!=this.data.length&&(this.parsedData.unshift(191),this.parsedData.unshift(187),this.parsedData.unshift(239))}function b(a,b){this.typeNumber=a,this.errorCorrectLevel=b,this.modules=null,this.moduleCount=0,this.dataCache=null,this.dataList=[]}function i(a,b){if(void 0==a.length)throw new Error(a.length+"/"+b);for(var c=0;c<a.length&&0==a[c];)c++;this.num=new Array(a.length-c+b);for(var d=0;d<a.length-c;d++)this.num[d]=a[d+c]}function j(a,b){this.totalCount=a,this.dataCount=b}function k(){this.buffer=[],this.length=0}function m(){return"undefined"!=typeof CanvasRenderingContext2D}function n(){var a=!1,b=navigator.userAgent;return/android/i.test(b)&&(a=!0,aMat=b.toString().match(/android ([0-9]\.[0-9])/i),aMat&&aMat[1]&&(a=parseFloat(aMat[1]))),a}function r(a,b){for(var c=1,e=s(a),f=0,g=l.length;g>=f;f++){var h=0;switch(b){case d.L:h=l[f][0];break;case d.M:h=l[f][1];break;case d.Q:h=l[f][2];break;case d.H:h=l[f][3]}if(h>=e)break;c++}if(c>l.length)throw new Error("Too long data");return c}function s(a){var b=encodeURI(a).toString().replace(/\%[0-9a-fA-F]{2}/g,"a");return b.length+(b.length!=a?3:0)}a.prototype={getLength:function(){return this.parsedData.length},write:function(a){for(var b=0,c=this.parsedData.length;c>b;b++)a.put(this.parsedData[b],8)}},b.prototype={addData:function(b){var c=new a(b);this.dataList.push(c),this.dataCache=null},isDark:function(a,b){if(0>a||this.moduleCount<=a||0>b||this.moduleCount<=b)throw new Error(a+","+b);return this.modules[a][b]},getModuleCount:function(){return this.moduleCount},make:function(){this.makeImpl(!1,this.getBestMaskPattern())},makeImpl:function(a,c){this.moduleCount=4*this.typeNumber+17,this.modules=new Array(this.moduleCount);for(var d=0;d<this.moduleCount;d++){this.modules[d]=new Array(this.moduleCount);for(var e=0;e<this.moduleCount;e++)this.modules[d][e]=null}this.setupPositionProbePattern(0,0),this.setupPositionProbePattern(this.moduleCount-7,0),this.setupPositionProbePattern(0,this.moduleCount-7),this.setupPositionAdjustPattern(),this.setupTimingPattern(),this.setupTypeInfo(a,c),this.typeNumber>=7&&this.setupTypeNumber(a),null==this.dataCache&&(this.dataCache=b.createData(this.typeNumber,this.errorCorrectLevel,this.dataList)),this.mapData(this.dataCache,c)},setupPositionProbePattern:function(a,b){for(var c=-1;7>=c;c++)if(!(-1>=a+c||this.moduleCount<=a+c))for(var d=-1;7>=d;d++)-1>=b+d||this.moduleCount<=b+d||(this.modules[a+c][b+d]=c>=0&&6>=c&&(0==d||6==d)||d>=0&&6>=d&&(0==c||6==c)||c>=2&&4>=c&&d>=2&&4>=d?!0:!1)},getBestMaskPattern:function(){for(var a=0,b=0,c=0;8>c;c++){this.makeImpl(!0,c);var d=f.getLostPoint(this);(0==c||a>d)&&(a=d,b=c)}return b},createMovieClip:function(a,b,c){var d=a.createEmptyMovieClip(b,c),e=1;this.make();for(var f=0;f<this.modules.length;f++)for(var g=f*e,h=0;h<this.modules[f].length;h++){var i=h*e,j=this.modules[f][h];j&&(d.beginFill(0,100),d.moveTo(i,g),d.lineTo(i+e,g),d.lineTo(i+e,g+e),d.lineTo(i,g+e),d.endFill())}return d},setupTimingPattern:function(){for(var a=8;a<this.moduleCount-8;a++)null==this.modules[a][6]&&(this.modules[a][6]=0==a%2);for(var b=8;b<this.moduleCount-8;b++)null==this.modules[6][b]&&(this.modules[6][b]=0==b%2)},setupPositionAdjustPattern:function(){for(var a=f.getPatternPosition(this.typeNumber),b=0;b<a.length;b++)for(var c=0;c<a.length;c++){var d=a[b],e=a[c];if(null==this.modules[d][e])for(var g=-2;2>=g;g++)for(var h=-2;2>=h;h++)this.modules[d+g][e+h]=-2==g||2==g||-2==h||2==h||0==g&&0==h?!0:!1}},setupTypeNumber:function(a){for(var b=f.getBCHTypeNumber(this.typeNumber),c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[Math.floor(c/3)][c%3+this.moduleCount-8-3]=d}for(var c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[c%3+this.moduleCount-8-3][Math.floor(c/3)]=d}},setupTypeInfo:function(a,b){for(var c=this.errorCorrectLevel<<3|b,d=f.getBCHTypeInfo(c),e=0;15>e;e++){var g=!a&&1==(1&d>>e);6>e?this.modules[e][8]=g:8>e?this.modules[e+1][8]=g:this.modules[this.moduleCount-15+e][8]=g}for(var e=0;15>e;e++){var g=!a&&1==(1&d>>e);8>e?this.modules[8][this.moduleCount-e-1]=g:9>e?this.modules[8][15-e-1+1]=g:this.modules[8][15-e-1]=g}this.modules[this.moduleCount-8][8]=!a},mapData:function(a,b){for(var c=-1,d=this.moduleCount-1,e=7,g=0,h=this.moduleCount-1;h>0;h-=2)for(6==h&&h--;;){for(var i=0;2>i;i++)if(null==this.modules[d][h-i]){var j=!1;g<a.length&&(j=1==(1&a[g]>>>e));var k=f.getMask(b,d,h-i);k&&(j=!j),this.modules[d][h-i]=j,e--,-1==e&&(g++,e=7)}if(d+=c,0>d||this.moduleCount<=d){d-=c,c=-c;break}}}},b.PAD0=236,b.PAD1=17,b.createData=function(a,c,d){for(var e=j.getRSBlocks(a,c),g=new k,h=0;h<d.length;h++){var i=d[h];g.put(i.mode,4),g.put(i.getLength(),f.getLengthInBits(i.mode,a)),i.write(g)}for(var l=0,h=0;h<e.length;h++)l+=e[h].dataCount;if(g.getLengthInBits()>8*l)throw new Error("code length overflow. ("+g.getLengthInBits()+">"+8*l+")");for(g.getLengthInBits()+4<=8*l&&g.put(0,4);0!=g.getLengthInBits()%8;)g.putBit(!1);for(;;){if(g.getLengthInBits()>=8*l)break;if(g.put(b.PAD0,8),g.getLengthInBits()>=8*l)break;g.put(b.PAD1,8)}return b.createBytes(g,e)},b.createBytes=function(a,b){for(var c=0,d=0,e=0,g=new Array(b.length),h=new Array(b.length),j=0;j<b.length;j++){var k=b[j].dataCount,l=b[j].totalCount-k;d=Math.max(d,k),e=Math.max(e,l),g[j]=new Array(k);for(var m=0;m<g[j].length;m++)g[j][m]=255&a.buffer[m+c];c+=k;var n=f.getErrorCorrectPolynomial(l),o=new i(g[j],n.getLength()-1),p=o.mod(n);h[j]=new Array(n.getLength()-1);for(var m=0;m<h[j].length;m++){var q=m+p.getLength()-h[j].length;h[j][m]=q>=0?p.get(q):0}}for(var r=0,m=0;m<b.length;m++)r+=b[m].totalCount;for(var s=new Array(r),t=0,m=0;d>m;m++)for(var j=0;j<b.length;j++)m<g[j].length&&(s[t++]=g[j][m]);for(var m=0;e>m;m++)for(var j=0;j<b.length;j++)m<h[j].length&&(s[t++]=h[j][m]);return s};for(var c={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},d={L:1,M:0,Q:3,H:2},e={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},f={PATTERN_POSITION_TABLE:[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],G15:1335,G18:7973,G15_MASK:21522,getBCHTypeInfo:function(a){for(var b=a<<10;f.getBCHDigit(b)-f.getBCHDigit(f.G15)>=0;)b^=f.G15<<f.getBCHDigit(b)-f.getBCHDigit(f.G15);return(a<<10|b)^f.G15_MASK},getBCHTypeNumber:function(a){for(var b=a<<12;f.getBCHDigit(b)-f.getBCHDigit(f.G18)>=0;)b^=f.G18<<f.getBCHDigit(b)-f.getBCHDigit(f.G18);return a<<12|b},getBCHDigit:function(a){for(var b=0;0!=a;)b++,a>>>=1;return b},getPatternPosition:function(a){return f.PATTERN_POSITION_TABLE[a-1]},getMask:function(a,b,c){switch(a){case e.PATTERN000:return 0==(b+c)%2;case e.PATTERN001:return 0==b%2;case e.PATTERN010:return 0==c%3;case e.PATTERN011:return 0==(b+c)%3;case e.PATTERN100:return 0==(Math.floor(b/2)+Math.floor(c/3))%2;case e.PATTERN101:return 0==b*c%2+b*c%3;case e.PATTERN110:return 0==(b*c%2+b*c%3)%2;case e.PATTERN111:return 0==(b*c%3+(b+c)%2)%2;default:throw new Error("bad maskPattern:"+a)}},getErrorCorrectPolynomial:function(a){for(var b=new i([1],0),c=0;a>c;c++)b=b.multiply(new i([1,g.gexp(c)],0));return b},getLengthInBits:function(a,b){if(b>=1&&10>b)switch(a){case c.MODE_NUMBER:return 10;case c.MODE_ALPHA_NUM:return 9;case c.MODE_8BIT_BYTE:return 8;case c.MODE_KANJI:return 8;default:throw new Error("mode:"+a)}else if(27>b)switch(a){case c.MODE_NUMBER:return 12;case c.MODE_ALPHA_NUM:return 11;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 10;default:throw new Error("mode:"+a)}else{if(!(41>b))throw new Error("type:"+b);switch(a){case c.MODE_NUMBER:return 14;case c.MODE_ALPHA_NUM:return 13;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 12;default:throw new Error("mode:"+a)}}},getLostPoint:function(a){for(var b=a.getModuleCount(),c=0,d=0;b>d;d++)for(var e=0;b>e;e++){for(var f=0,g=a.isDark(d,e),h=-1;1>=h;h++)if(!(0>d+h||d+h>=b))for(var i=-1;1>=i;i++)0>e+i||e+i>=b||(0!=h||0!=i)&&g==a.isDark(d+h,e+i)&&f++;f>5&&(c+=3+f-5)}for(var d=0;b-1>d;d++)for(var e=0;b-1>e;e++){var j=0;a.isDark(d,e)&&j++,a.isDark(d+1,e)&&j++,a.isDark(d,e+1)&&j++,a.isDark(d+1,e+1)&&j++,(0==j||4==j)&&(c+=3)}for(var d=0;b>d;d++)for(var e=0;b-6>e;e++)a.isDark(d,e)&&!a.isDark(d,e+1)&&a.isDark(d,e+2)&&a.isDark(d,e+3)&&a.isDark(d,e+4)&&!a.isDark(d,e+5)&&a.isDark(d,e+6)&&(c+=40);for(var e=0;b>e;e++)for(var d=0;b-6>d;d++)a.isDark(d,e)&&!a.isDark(d+1,e)&&a.isDark(d+2,e)&&a.isDark(d+3,e)&&a.isDark(d+4,e)&&!a.isDark(d+5,e)&&a.isDark(d+6,e)&&(c+=40);for(var k=0,e=0;b>e;e++)for(var d=0;b>d;d++)a.isDark(d,e)&&k++;var l=Math.abs(100*k/b/b-50)/5;return c+=10*l}},g={glog:function(a){if(1>a)throw new Error("glog("+a+")");return g.LOG_TABLE[a]},gexp:function(a){for(;0>a;)a+=255;for(;a>=256;)a-=255;return g.EXP_TABLE[a]},EXP_TABLE:new Array(256),LOG_TABLE:new Array(256)},h=0;8>h;h++)g.EXP_TABLE[h]=1<<h;for(var h=8;256>h;h++)g.EXP_TABLE[h]=g.EXP_TABLE[h-4]^g.EXP_TABLE[h-5]^g.EXP_TABLE[h-6]^g.EXP_TABLE[h-8];for(var h=0;255>h;h++)g.LOG_TABLE[g.EXP_TABLE[h]]=h;i.prototype={get:function(a){return this.num[a]},getLength:function(){return this.num.length},multiply:function(a){for(var b=new Array(this.getLength()+a.getLength()-1),c=0;c<this.getLength();c++)for(var d=0;d<a.getLength();d++)b[c+d]^=g.gexp(g.glog(this.get(c))+g.glog(a.get(d)));return new i(b,0)},mod:function(a){if(this.getLength()-a.getLength()<0)return this;for(var b=g.glog(this.get(0))-g.glog(a.get(0)),c=new Array(this.getLength()),d=0;d<this.getLength();d++)c[d]=this.get(d);for(var d=0;d<a.getLength();d++)c[d]^=g.gexp(g.glog(a.get(d))+b);return new i(c,0).mod(a)}},j.RS_BLOCK_TABLE=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],j.getRSBlocks=function(a,b){var c=j.getRsBlockTable(a,b);if(void 0==c)throw new Error("bad rs block @ typeNumber:"+a+"/errorCorrectLevel:"+b);for(var d=c.length/3,e=[],f=0;d>f;f++)for(var g=c[3*f+0],h=c[3*f+1],i=c[3*f+2],k=0;g>k;k++)e.push(new j(h,i));return e},j.getRsBlockTable=function(a,b){switch(b){case d.L:return j.RS_BLOCK_TABLE[4*(a-1)+0];case d.M:return j.RS_BLOCK_TABLE[4*(a-1)+1];case d.Q:return j.RS_BLOCK_TABLE[4*(a-1)+2];case d.H:return j.RS_BLOCK_TABLE[4*(a-1)+3];default:return void 0}},k.prototype={get:function(a){var b=Math.floor(a/8);return 1==(1&this.buffer[b]>>>7-a%8)},put:function(a,b){for(var c=0;b>c;c++)this.putBit(1==(1&a>>>b-c-1))},getLengthInBits:function(){return this.length},putBit:function(a){var b=Math.floor(this.length/8);this.buffer.length<=b&&this.buffer.push(0),a&&(this.buffer[b]|=128>>>this.length%8),this.length++}};var l=[[17,14,11,7],[32,26,20,14],[53,42,32,24],[78,62,46,34],[106,84,60,44],[134,106,74,58],[154,122,86,64],[192,152,108,84],[230,180,130,98],[271,213,151,119],[321,251,177,137],[367,287,203,155],[425,331,241,177],[458,362,258,194],[520,412,292,220],[586,450,322,250],[644,504,364,280],[718,560,394,310],[792,624,442,338],[858,666,482,382],[929,711,509,403],[1003,779,565,439],[1091,857,611,461],[1171,911,661,511],[1273,997,715,535],[1367,1059,751,593],[1465,1125,805,625],[1528,1190,868,658],[1628,1264,908,698],[1732,1370,982,742],[1840,1452,1030,790],[1952,1538,1112,842],[2068,1628,1168,898],[2188,1722,1228,958],[2303,1809,1283,983],[2431,1911,1351,1051],[2563,1989,1423,1093],[2699,2099,1499,1139],[2809,2213,1579,1219],[2953,2331,1663,1273]],o=function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){function g(a,b){var c=document.createElementNS("http://www.w3.org/2000/svg",a);for(var d in b)b.hasOwnProperty(d)&&c.setAttribute(d,b[d]);return c}var b=this._htOption,c=this._el,d=a.getModuleCount();Math.floor(b.width/d),Math.floor(b.height/d),this.clear();var h=g("svg",{viewBox:"0 0 "+String(d)+" "+String(d),width:"100%",height:"100%",fill:b.colorLight});h.setAttributeNS("http://www.w3.org/2000/xmlns/","xmlns:xlink","http://www.w3.org/1999/xlink"),c.appendChild(h),h.appendChild(g("rect",{fill:b.colorDark,width:"1",height:"1",id:"template"}));for(var i=0;d>i;i++)for(var j=0;d>j;j++)if(a.isDark(i,j)){var k=g("use",{x:String(i),y:String(j)});k.setAttributeNS("http://www.w3.org/1999/xlink","href","#template"),h.appendChild(k)}},a.prototype.clear=function(){for(;this._el.hasChildNodes();)this._el.removeChild(this._el.lastChild)},a}(),p="svg"===document.documentElement.tagName.toLowerCase(),q=p?o:m()?function(){function a(){this._elImage.src=this._elCanvas.toDataURL("image/png"),this._elImage.style.display="block",this._elCanvas.style.display="none"}function d(a,b){var c=this;if(c._fFail=b,c._fSuccess=a,null===c._bSupportDataURI){var d=document.createElement("img"),e=function(){c._bSupportDataURI=!1,c._fFail&&_fFail.call(c)},f=function(){c._bSupportDataURI=!0,c._fSuccess&&c._fSuccess.call(c)};return d.onabort=e,d.onerror=e,d.onload=f,d.src="data:image/gif;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==",void 0}c._bSupportDataURI===!0&&c._fSuccess?c._fSuccess.call(c):c._bSupportDataURI===!1&&c._fFail&&c._fFail.call(c)}if(this._android&&this._android<=2.1){var b=1/window.devicePixelRatio,c=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(a,d,e,f,g,h,i,j){if("nodeName"in a&&/img/i.test(a.nodeName))for(var l=arguments.length-1;l>=1;l--)arguments[l]=arguments[l]*b;else"undefined"==typeof j&&(arguments[1]*=b,arguments[2]*=b,arguments[3]*=b,arguments[4]*=b);c.apply(this,arguments)}}var e=function(a,b){this._bIsPainted=!1,this._android=n(),this._htOption=b,this._elCanvas=document.createElement("canvas"),this._elCanvas.width=b.width,this._elCanvas.height=b.height,a.appendChild(this._elCanvas),this._el=a,this._oContext=this._elCanvas.getContext("2d"),this._bIsPainted=!1,this._elImage=document.createElement("img"),this._elImage.style.display="none",this._el.appendChild(this._elImage),this._bSupportDataURI=null};return e.prototype.draw=function(a){var b=this._elImage,c=this._oContext,d=this._htOption,e=a.getModuleCount(),f=d.width/e,g=d.height/e,h=Math.round(f),i=Math.round(g);b.style.display="none",this.clear();for(var j=0;e>j;j++)for(var k=0;e>k;k++){var l=a.isDark(j,k),m=k*f,n=j*g;c.strokeStyle=l?d.colorDark:d.colorLight,c.lineWidth=1,c.fillStyle=l?d.colorDark:d.colorLight,c.fillRect(m,n,f,g),c.strokeRect(Math.floor(m)+.5,Math.floor(n)+.5,h,i),c.strokeRect(Math.ceil(m)-.5,Math.ceil(n)-.5,h,i)}this._bIsPainted=!0},e.prototype.makeImage=function(){this._bIsPainted&&d.call(this,a)},e.prototype.isPainted=function(){return this._bIsPainted},e.prototype.clear=function(){this._oContext.clearRect(0,0,this._elCanvas.width,this._elCanvas.height),this._bIsPainted=!1},e.prototype.round=function(a){return a?Math.floor(1e3*a)/1e3:a},e}():function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){for(var b=this._htOption,c=this._el,d=a.getModuleCount(),e=Math.floor(b.width/d),f=Math.floor(b.height/d),g=['<table style="border:0;border-collapse:collapse;">'],h=0;d>h;h++){g.push("<tr>");for(var i=0;d>i;i++)g.push('<td style="border:0;border-collapse:collapse;padding:0;margin:0;width:'+e+"px;height:"+f+"px;background-color:"+(a.isDark(h,i)?b.colorDark:b.colorLight)+';"></td>');g.push("</tr>")}g.push("</table>"),c.innerHTML=g.join("");var j=c.childNodes[0],k=(b.width-j.offsetWidth)/2,l=(b.height-j.offsetHeight)/2;k>0&&l>0&&(j.style.margin=l+"px "+k+"px")},a.prototype.clear=function(){this._el.innerHTML=""},a}();QRCode=function(a,b){if(this._htOption={width:256,height:256,typeNumber:4,colorDark:"#000000",colorLight:"#ffffff",correctLevel:d.H},"string"==typeof b&&(b={text:b}),b)for(var c in b)this._htOption[c]=b[c];"string"==typeof a&&(a=document.getElementById(a)),this._android=n(),this._el=a,this._oQRCode=null,this._oDrawing=new q(this._el,this._htOption),this._htOption.text&&this.makeCode(this._htOption.text)},QRCode.prototype.makeCode=function(a){this._oQRCode=new b(r(a,this._htOption.correctLevel),this._htOption.correctLevel),this._oQRCode.addData(a),this._oQRCode.make(),this._el.title=a,this._oDrawing.draw(this._oQRCode),this.makeImage()},QRCode.prototype.makeImage=function(){"function"==typeof this._oDrawing.makeImage&&(!this._android||this._android>=3)&&this._oDrawing.makeImage()},QRCode.prototype.clear=function(){this._oDrawing.clear()},QRCode.CorrectLevel=d}();</script>
 <script>
-/* ===================== state & util ===================== */
-var S = { token: null, boot: null, page: 'beranda', params: {}, deep: {} };
-var MENU = {
-  beranda: ['Beranda', '⌂'], activity: ['Activity', '◷'], pengumuman: ['Pengumuman', '✉'], materi: ['Materi Training', '▤'],
-  idp: ['Individual Development Plan', '↗'], tim: ['Tim Saya', '☷'], profil: ['Profil Saya', '☺'], admin: ['Admin', '⚙']
-};
+/* ===================== util ===================== */
+var S = { token: null, boot: null, page: null, params: {}, pendingQr: '', timers: [] };
 var BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-
 function $(s, el) { return (el || document).querySelector(s); }
 function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-function store(k, v) { try { if (v === null) localStorage.removeItem(k); else if (v !== undefined) localStorage.setItem(k, v); return localStorage.getItem(k); } catch (e) { return S['_' + k] = (v === undefined ? S['_' + k] : v); } }
+function store(k, v) { try { if (v === null) localStorage.removeItem(k); else if (v !== undefined) localStorage.setItem(k, v); return localStorage.getItem(k); } catch (e) { return null; } }
 function tgl(s) { if (!s) return '-'; var m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}:\d{2}))?/); if (!m) return esc(s); return +m[3] + ' ' + BULAN[+m[2] - 1] + ' ' + m[1] + (m[4] ? ', ' + m[4] : ''); }
-function toast(msg) { var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3200); }
+function bln(ym) { var m = String(ym).match(/^(\d{4})-(\d{2})/); return m ? BULAN[+m[2] - 1] + ' ' + m[1] : ym; }
+function jam(menit) { var h = (menit || 0) / 60; return (Math.round(h * 10) / 10).toString().replace('.', ',') + ' jam'; }
+function dur(menit) { var h = Math.floor(menit / 60), m = menit % 60; return (h ? h + ' j ' : '') + (m ? m + ' m' : (h ? '' : '0 m')); }
+function todayStr() { var n = new Date(); return n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2); }
+function toast(msg) { var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3500); }
 function busy(on) { $('#loading').classList.toggle('hidden', !on); }
-function roleHas(r) { return S.boot && S.boot.user.peran.indexOf(r) >= 0; }
+function clearTimers() { S.timers.forEach(function (t) { clearInterval(t); clearTimeout(t); }); S.timers = []; }
 
 function call(action, payload, opts) {
   opts = opts || {};
@@ -162,57 +160,45 @@ function call(action, payload, opts) {
   return new Promise(function (resolve, reject) {
     google.script.run
       .withSuccessHandler(function (txt) {
-        busy(false);
+        if (!opts.quiet) busy(false);
         var r; try { r = JSON.parse(txt); } catch (e) { r = { ok: false, error: 'Respons server tidak valid.' }; }
         if (r.ok) return resolve(r.data);
-        if (r.code === 'AUTH') { store('tt_token', null); S.token = null; S.boot = null; renderLogin(r.error); }
+        if (r.code === 'AUTH') { store('ld_token', null); S.token = null; S.boot = null; clearTimers(); renderLogin(r.error); }
+        if (r.code === 'MUST_CHANGE' && S.boot) { renderMustChange(); }
         reject(new Error(r.error));
       })
-      .withFailureHandler(function (e) { busy(false); reject(new Error('Koneksi gagal. Periksa internet Anda lalu coba lagi.')); })
+      .withFailureHandler(function () { if (!opts.quiet) busy(false); reject(new Error('Koneksi gagal. Periksa internet Anda lalu coba lagi.')); })
       .api(action, S.token, payload || {});
   });
 }
 function fail(e, box) { var m = (e && e.message) || String(e); if (box) box.innerHTML = '<div class="alert err">' + esc(m) + '</div>'; else toast(m); }
+function modal(html, cls) {
+  var bg = document.createElement('div'); bg.className = 'modal-bg'; bg.innerHTML = '<div class="modal ' + (cls || '') + '">' + html + '</div>';
+  document.body.appendChild(bg);
+  bg.addEventListener('click', function (ev) { if (ev.target === bg) bg.remove(); });
+  return bg;
+}
+function isAdmin() { return S.boot && S.boot.user.flags.admin; }
 
 /* ===================== login ===================== */
 function renderLogin(msg) {
-  document.title = 'Login';
-  $('#app').innerHTML = '<div class="login-wrap"><div class="login"><div id="pubhead"><h1>Portal Top Talent</h1></div><div class="gold"></div>' +
-    '<div id="loginbox"><form id="lf"><label>Email</label><input type="email" id="le" autocomplete="username" required>' +
-    '<label>Password</label><input type="password" id="lp" autocomplete="current-password" required>' +
+  clearTimers();
+  $('#app').innerHTML = '<div class="login-wrap"><div class="login"><div id="pubhead"><h1>Learning &amp; Development Portal</h1></div><div class="gold"></div>' +
+    '<form id="lf" autocomplete="on"><label>Employee ID</label><input type="text" id="le" inputmode="numeric" autocomplete="username" required placeholder="mis. 220265">' +
+    '<label>PIN</label><div style="position:relative"><input type="password" id="lp" autocomplete="current-password" required placeholder="6 digit"><a href="#" id="eye" class="muted" style="position:absolute;right:10px;top:10px">lihat</a></div>' +
     '<div id="lmsg">' + (msg ? '<div class="alert info">' + esc(msg) + '</div>' : '') + '</div>' +
-    '<button class="btn" style="width:100%;justify-content:center;margin-top:14px">Masuk</button></form>' +
-    '<p class="muted" style="margin-top:14px"><a href="#" id="forgot">Lupa password?</a></p></div><div id="pubann"></div></div></div>';
+    '<button class="btn" style="width:100%;margin-top:14px">Masuk</button></form>' +
+    '<p class="muted" style="margin-top:14px" id="help">Lupa PIN atau belum punya PIN? Hubungi HoD Anda atau tim Learning &amp; Development.</p></div></div>';
+  $('#eye').onclick = function (ev) { ev.preventDefault(); var i = $('#lp'); i.type = i.type === 'password' ? 'text' : 'password'; this.textContent = i.type === 'password' ? 'lihat' : 'sembunyikan'; };
   $('#lf').onsubmit = function (ev) {
     ev.preventDefault();
-    call('login', { email: $('#le').value, password: $('#lp').value }).then(function (d) {
-      S.token = d.token; store('tt_token', d.token); start();
-    }).catch(function (e) { fail(e, $('#lmsg')); });
+    call('login', { id: $('#le').value.trim(), pin: $('#lp').value }).then(function (d) { S.token = d.token; store('ld_token', d.token); start(); }).catch(function (e) { fail(e, $('#lmsg')); });
   };
-  $('#forgot').onclick = function (ev) { ev.preventDefault(); renderForgot(); };
   call('publicInfo', {}, { quiet: true }).then(function (d) {
     document.title = d.nama;
     $('#pubhead').innerHTML = '<h1>' + esc(d.nama) + '</h1><div class="muted">' + esc(d.hotel) + '</div>' + (d.pesan ? '<p style="margin:10px 0 0">' + esc(d.pesan) + '</p>' : '');
-    S.kontak = d.kontak;
-    if (d.pengumuman && d.pengumuman.length) $('#pubann').innerHTML = '<div class="pubann"><h3>Pengumuman</h3>' + d.pengumuman.map(function (a) { return '<div style="margin:8px 0"><b>' + esc(a.judul) + '</b> <span class="muted">' + tgl(a.tanggal) + '</span><div class="pre muted">' + esc(a.isi) + '</div></div>'; }).join('') + '</div>';
+    if (d.kontak) $('#help').innerHTML = 'Lupa PIN atau belum punya PIN? Hubungi HoD Anda atau ' + esc(d.kontak) + '.';
   }).catch(function () {});
-}
-
-function renderForgot() {
-  $('#loginbox').innerHTML = '<h2>Reset password</h2><p class="muted">Kode reset dikirim ke email Anda yang terdaftar.</p>' +
-    '<form id="rf"><label>Email</label><input type="email" id="re" required><div id="rmsg"></div><button class="btn" style="margin-top:12px">Kirim kode</button></form>' +
-    '<form id="rf2" class="hidden"><label>Kode dari email</label><input type="text" id="rc" inputmode="numeric" required><label>Password baru</label><input type="password" id="rp" required autocomplete="new-password"><p class="muted">Minimal 8 karakter, berisi huruf dan angka.</p><div id="rmsg2"></div><button class="btn">Simpan password</button></form>' +
-    '<p class="muted" style="margin-top:14px"><a href="#" id="back">← Kembali ke login</a>' + (S.kontak ? '<br>Butuh bantuan? ' + esc(S.kontak) : '') + '</p>';
-  $('#back').onclick = function (ev) { ev.preventDefault(); renderLogin(); };
-  $('#rf').onsubmit = function (ev) {
-    ev.preventDefault();
-    call('requestReset', { email: $('#re').value }).then(function (m) { $('#rmsg').innerHTML = '<div class="alert ok">' + esc(m) + '</div>'; $('#rf2').classList.remove('hidden'); })
-      .catch(function (e) { fail(e, $('#rmsg')); });
-  };
-  $('#rf2').onsubmit = function (ev) {
-    ev.preventDefault();
-    call('resetPassword', { email: $('#re').value, code: $('#rc').value, password: $('#rp').value }).then(function (m) { renderLogin(m); }).catch(function (e) { fail(e, $('#rmsg2')); });
-  };
 }
 
 /* ===================== shell ===================== */
@@ -222,464 +208,476 @@ function start() {
     document.title = b.nama;
     if (b.mustChange) return renderMustChange();
     renderShell();
-    if (S.deep.act) { var d = S.deep; S.deep = {}; go('activityDetail', { id: d.act, kode: d.kode }); }
-    else go('beranda');
+    if (S.pendingQr) { var t = S.pendingQr; S.pendingQr = ''; doAttend(t, false); }
+    else go(firstPage());
   }).catch(function (e) { if (S.token) renderLogin(e.message); });
 }
 
+function firstPage() { var g = S.boot.menus[0]; return g ? { key: g.items[0].key, label: g.items[0].label, fn: g.fn } : { key: 'soon', label: 'Information', fn: 'Information' }; }
+
 function renderMustChange() {
-  $('#app').innerHTML = '<div class="login-wrap"><div class="login"><h1>Buat password baru</h1><div class="gold"></div><p>Halo ' + esc(S.boot.user.nama) + '. Anda masuk dengan password sementara. Buat password pribadi untuk melanjutkan.</p>' +
-    '<form id="cf"><label>Password sementara</label><input type="password" id="c0" required><label>Password baru</label><input type="password" id="c1" required autocomplete="new-password"><label>Ulangi password baru</label><input type="password" id="c2" required autocomplete="new-password"><p class="muted">Minimal 8 karakter, berisi huruf dan angka.</p><div id="cmsg"></div><button class="btn">Simpan & lanjutkan</button></form></div></div>';
+  var adm = S.boot.user.flags.admin;
+  $('#app').innerHTML = '<div class="login-wrap"><div class="login"><h1>' + (adm ? 'Buat password baru' : 'Buat PIN baru') + '</h1><div class="gold"></div><p>Halo ' + esc(S.boot.user.name) + '. Anda masuk dengan PIN sementara. ' + (adm ? 'Akun Admin wajib memakai password pribadi (minimal 8 karakter, huruf dan angka).' : 'Buat PIN pribadi 6 digit. Jangan gunakan angka berurutan, angka yang sama, atau Employee ID.') + '</p>' +
+    '<form id="cf"><label>PIN sementara</label><input type="password" id="c0" required>' +
+    '<label>' + (adm ? 'Password baru' : 'PIN baru') + '</label><input type="password" id="c1" required ' + (adm ? '' : 'inputmode="numeric" maxlength="6" class="pinput"') + ' autocomplete="new-password">' +
+    '<label>Ulangi</label><input type="password" id="c2" required ' + (adm ? '' : 'inputmode="numeric" maxlength="6" class="pinput"') + ' autocomplete="new-password">' +
+    '<div id="cmsg"></div><button class="btn" style="width:100%;margin-top:12px">Simpan &amp; lanjutkan</button></form><p class="muted"><a href="#" id="lo2">Keluar</a></p></div></div>';
+  $('#lo2').onclick = function (ev) { ev.preventDefault(); logout(); };
   $('#cf').onsubmit = function (ev) {
     ev.preventDefault();
-    if ($('#c1').value !== $('#c2').value) return fail(new Error('Password baru tidak sama.'), $('#cmsg'));
-    call('changePassword', { lama: $('#c0').value, baru: $('#c1').value }).then(function () { toast('Password tersimpan.'); start(); }).catch(function (e) { fail(e, $('#cmsg')); });
+    if ($('#c1').value !== $('#c2').value) return fail(new Error('Isian baru tidak sama.'), $('#cmsg'));
+    call('changeCredential', { lama: $('#c0').value, baru: $('#c1').value }).then(function () { toast('Tersimpan. Selamat datang!'); start(); }).catch(function (e) { fail(e, $('#cmsg')); });
   };
 }
 
 function renderShell() {
-  var b = S.boot;
+  var b = S.boot, u = b.user;
+  var nav = b.menus.map(function (g) {
+    return '<div class="grp">' + esc(g.fn) + '</div>' + g.items.map(function (it) {
+      return '<a data-k="' + it.key + '" data-l="' + esc(it.label) + '" data-f="' + esc(g.fn) + '"><span>' + esc(it.label) + '</span>' + (it.key === 'soon' ? '<span class="soon">soon</span>' : '') + '</a>';
+    }).join('');
+  }).join('');
   $('#app').innerHTML = '<div class="top"><button class="menu-btn" id="mb" aria-label="Menu">☰</button><div class="brand">' + esc(b.nama) + '<small>' + esc(b.hotel) + '</small></div><div class="sp"></div>' +
-    '<div class="who"><b>' + esc(b.user.nama) + '</b><br>' + esc(b.user.peran.join(' · ')) + '</div></div>' +
-    '<div class="shell"><nav class="side" id="nav">' + b.menus.map(function (m) { return '<a data-m="' + m + '"><span class="ic">' + MENU[m][1] + '</span>' + MENU[m][0] + '</a>'; }).join('') +
-    '<a id="lo" style="margin-top:14px;color:var(--mute)"><span class="ic">⎋</span>Keluar</a></nav><main id="main"></main></div>';
-  $$('#nav a[data-m]').forEach(function (a) { a.onclick = function () { $('#nav').classList.remove('open'); go(a.getAttribute('data-m')); }; });
+    '<button class="acct" id="acct"><b>' + esc(u.name) + '</b>' + esc(u.id) + ' · ' + esc(u.dept) + '</button></div>' +
+    '<div class="shell"><nav class="side" id="nav">' + nav + '</nav><main id="main"></main></div>';
+  $$('#nav a[data-k]').forEach(function (a) { a.onclick = function () { $('#nav').classList.remove('open'); go({ key: a.getAttribute('data-k'), label: a.getAttribute('data-l'), fn: a.getAttribute('data-f') }); }; });
   $('#mb').onclick = function () { $('#nav').classList.toggle('open'); };
-  $('#lo').onclick = logout;
+  $('#acct').onclick = function (ev) {
+    ev.stopPropagation();
+    var d = $('.drop'); if (d) return d.remove();
+    d = document.createElement('div'); d.className = 'drop';
+    d.innerHTML = '<div class="muted" style="padding:8px 12px">' + esc(u.position || '') + (u.level ? '<br>' + esc(u.level) : '') + '</div><a id="chg">' + (isAdmin() ? 'Ganti password' : 'Ganti PIN') + '</a><a id="lo">Keluar</a>';
+    document.body.appendChild(d);
+    $('#chg').onclick = function () { d.remove(); changeDialog(); };
+    $('#lo').onclick = function () { d.remove(); logout(); };
+    setTimeout(function () { document.addEventListener('click', function h() { d.remove(); document.removeEventListener('click', h); }); }, 0);
+  };
 }
 
-function logout() { call('logout', {}, { quiet: true }).catch(function () {}); store('tt_token', null); S.token = null; S.boot = null; renderLogin('Anda sudah keluar.'); }
+function logout() { call('logout', {}, { quiet: true }).catch(function () {}); store('ld_token', null); S.token = null; S.boot = null; renderLogin('Anda sudah keluar.'); }
 
-function go(page, params) {
-  S.page = page; S.params = params || {};
-  var navKey = { activityDetail: 'activity', idpView: 'tim', adminReport: 'admin' }[page] || page;
-  $$('#nav a[data-m]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-m') === navKey); });
+function changeDialog() {
+  var adm = isAdmin();
+  var bg = modal('<h2>' + (adm ? 'Ganti password' : 'Ganti PIN') + '</h2><label>' + (adm ? 'Password' : 'PIN') + ' lama</label><input type="password" id="g0"><label>' + (adm ? 'Password' : 'PIN') + ' baru</label><input type="password" id="g1" ' + (adm ? '' : 'inputmode="numeric" maxlength="6" class="pinput"') + '><label>Ulangi</label><input type="password" id="g2" ' + (adm ? '' : 'inputmode="numeric" maxlength="6" class="pinput"') + '><div id="gm"></div><div class="row" style="margin-top:12px"><button class="btn" id="gok">Simpan</button><button class="btn ghost" id="gx">Batal</button></div>');
+  $('#gx', bg).onclick = function () { bg.remove(); };
+  $('#gok', bg).onclick = function () {
+    if ($('#g1', bg).value !== $('#g2', bg).value) return fail(new Error('Isian baru tidak sama.'), $('#gm', bg));
+    call('changeCredential', { lama: $('#g0', bg).value, baru: $('#g1', bg).value }).then(function () { bg.remove(); toast('Berhasil diganti.'); }).catch(function (e) { fail(e, $('#gm', bg)); });
+  };
+}
+
+function go(pg) {
+  clearTimers();
+  S.page = pg;
+  $$('#nav a[data-k]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-l') === pg.label && a.getAttribute('data-f') === pg.fn); });
   var m = $('#main'); if (!m) return;
   m.innerHTML = '<div class="empty">Memuat…</div>';
   window.scrollTo(0, 0);
-  (PAGES[page] || PAGES.beranda)(m, S.params);
+  (PAGES[pg.key] || PAGES.soon)(m, pg);
 }
+function head(pg, title, sub) { return '<div class="crumb">' + esc(pg.fn) + '</div><h1>' + esc(title || pg.label) + '</h1>' + (sub ? '<p class="sub">' + sub + '</p>' : ''); }
 
 /* ===================== components ===================== */
 function dateBadge(d) { var m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return '<div class="date-badge">' + (m ? '<b>' + (+m[3]) + '</b><span>' + BULAN[+m[2] - 1] + ' ' + m[1].slice(2) + '</span>' : '<b>?</b>') + '</div>'; }
-function statusPill(s) { var c = { Terbit: '', Selesai: 'ok', Batal: 'bad', Draft: 'warn' }[s]; return '<span class="pill ' + (c || '') + '">' + esc(s === 'Terbit' ? 'Akan datang' : s) + '</span>'; }
-function rsvpPill(s) { return s === 'Hadir' ? '<span class="pill ok">Hadir</span>' : s === 'Tidak Hadir' ? '<span class="pill bad">Tidak hadir</span>' : '<span class="pill warn">Belum konfirmasi</span>'; }
-function actCard(a) {
-  return '<div class="card act" data-act="' + esc(a.id) + '">' + dateBadge(a.tanggal) + '<div style="min-width:0"><h3>' + esc(a.judul) + '</h3>' +
-    '<div class="muted">' + (a.mulai ? esc(a.mulai) + (a.selesai ? '–' + esc(a.selesai) : '') + ' · ' : '') + esc(a.lokasi || '') + '</div>' +
-    '<div class="row" style="margin-top:6px">' + statusPill(a.status) + (a.diundang ? ' ' + rsvpPill(a.myRsvp) : '') + (a.myHadir ? ' <span class="pill gold">Tercatat hadir</span>' : '') + '</div></div></div>';
+function stPill(s) { var c = { 'Terlaksana': 'ok', 'Hadir': 'ok', 'Hari ini': 'gold', 'Terjadwal': '', 'Belum terlaksana': 'warn', 'Tidak hadir': 'bad', 'Batal': 'bad' }[s]; return '<span class="pill ' + (c || '') + '">' + esc(s) + '</span>'; }
+function bars(list, valFn, labFn, curFn, fmtFn) {
+  var max = Math.max.apply(null, list.map(valFn).concat([1]));
+  return '<div class="bars">' + list.map(function (x) { var v = valFn(x); return '<div class="b ' + (curFn && curFn(x) ? 'cur' : '') + '"><em>' + (v ? esc(fmtFn ? fmtFn(v) : v) : '') + '</em><i style="height:' + Math.round(v / max * 100) + '%"></i><small>' + esc(labFn(x)) + '</small></div>'; }).join('') + '</div>';
 }
-function bindActs(root) { $$('[data-act]', root).forEach(function (el) { el.onclick = function () { go('activityDetail', { id: el.getAttribute('data-act') }); }; }); }
-function annCard(a) { return '<div class="card ann ' + (a.penting ? 'imp' : '') + '"><div class="row between"><h3>' + esc(a.judul) + '</h3>' + (a.penting ? '<span class="pill gold">Penting</span>' : '') + '</div><div class="muted">' + tgl(a.tanggal) + (a.oleh ? ' · ' + esc(a.oleh) : '') + '</div><div class="pre" style="margin-top:8px">' + linkify(a.isi) + '</div></div>'; }
-function linkify(t) { return esc(t).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>'); }
-function bar(p) { return '<div class="bar"><i style="width:' + Math.max(0, Math.min(100, p)) + '%"></i></div>'; }
-function modal(html) {
-  var bg = document.createElement('div'); bg.className = 'modal-bg'; bg.innerHTML = '<div class="modal">' + html + '</div>';
-  document.body.appendChild(bg);
-  bg.addEventListener('click', function (ev) { if (ev.target === bg) bg.remove(); });
-  return bg;
+function hbars(list, labFn, valFn, fmtFn) {
+  var max = Math.max.apply(null, list.map(valFn).concat([1]));
+  return list.map(function (x) { return '<div class="hbar"><span title="' + esc(labFn(x)) + '">' + esc(labFn(x)) + '</span><div class="t"><i style="width:' + Math.round(valFn(x) / max * 100) + '%"></i></div><b>' + esc(fmtFn ? fmtFn(valFn(x)) : valFn(x)) + '</b></div>'; }).join('');
 }
+function yearSel(cur, list) { return '<select id="yr" style="width:auto">' + list.map(function (y) { return '<option' + (y == cur ? ' selected' : '') + '>' + y + '</option>'; }).join('') + '</select>'; }
 
 /* ===================== pages ===================== */
 var PAGES = {};
 
-PAGES.beranda = function (m) {
-  call('home', {}, { quiet: true }).then(function (d) {
-    var u = S.boot.user;
-    m.innerHTML = '<h1>Halo, ' + esc(u.nama.split(' ')[0]) + '</h1><p class="sub">' + esc([u.jabatan, u.departemen].filter(String).join(' · ')) + '</p>' +
-      (d.tugas.length ? '<div class="card" style="border-left:4px solid var(--gold)"><h2>Perlu tindakan Anda</h2>' + d.tugas.map(function (t) { return '<div class="todo"><span>' + esc(t.teks) + '</span><a class="btn sm ghost" data-act="' + esc(t.id) + '">Buka</a></div>'; }).join('') + '</div>' : '') +
-      '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))"><div><h2>Activity mendatang</h2>' + (d.activity.length ? d.activity.map(actCard).join('') : '<div class="card empty">Belum ada activity terjadwal.</div>') + '</div>' +
-      '<div><h2>Pengumuman terbaru</h2>' + (d.pengumuman.length ? d.pengumuman.map(annCard).join('') : '<div class="card empty">Belum ada pengumuman.</div>') +
-      '<div class="card"><div class="row between"><h3>Individual Development Plan</h3><a class="btn sm ghost" id="toidp">Lihat</a></div><div class="muted" style="margin-bottom:8px">' + d.idp.jumlah + ' rencana · rata-rata progres ' + d.idp.progres + '%</div>' + bar(d.idp.progres) + '</div></div></div>';
-    bindActs(m);
-    $('#toidp').onclick = function () { go('idp'); };
-  }).catch(function (e) { fail(e, m); });
+PAGES.soon = function (m, pg) {
+  m.innerHTML = '<div class="crumb">' + esc(pg.fn) + '</div><div class="card soonbox"><div class="ic">✦</div><h1>' + esc(pg.label) + '</h1><p class="sub" style="margin:0">To be launched soon</p></div>';
 };
 
-PAGES.activity = function (m) {
-  call('activities', {}, { quiet: true }).then(function (list) {
-    var n = new Date(), today = n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2);
-    var up = list.filter(function (a) { return a.tanggal >= today && a.status !== 'Selesai'; }).reverse();
-    var past = list.filter(function (a) { return !(a.tanggal >= today && a.status !== 'Selesai'); });
-    m.innerHTML = '<h1>Activity</h1><p class="sub">Kegiatan khusus untuk Top Talent dan HoD. Buka kegiatan untuk konfirmasi kehadiran, mengirim pertanyaan, tes, presensi, dan feedback.</p>' +
-      '<h2>Mendatang</h2>' + (up.length ? up.map(actCard).join('') : '<div class="card empty">Belum ada activity mendatang.</div>') +
-      '<h2 style="margin-top:22px">Sebelumnya</h2>' + (past.length ? past.map(actCard).join('') : '<div class="card empty">Belum ada riwayat.</div>');
-    bindActs(m);
-  }).catch(function (e) { fail(e, m); });
+/* ---------- Departmental Trainer: Training Plan ---------- */
+var PEOPLE = null;
+function loadPeople() { return PEOPLE ? Promise.resolve(PEOPLE) : call('trPeople', {}, { quiet: true }).then(function (p) { PEOPLE = p; return p; }); }
+
+PAGES.tr_plan = function (m, pg) {
+  Promise.all([call('trPlans', {}, { quiet: true }), loadPeople()]).then(function (r) { renderPlans(m, pg, r[0]); }).catch(function (e) { fail(e, m); });
 };
 
-PAGES.activityDetail = function (m, p) {
-  call('activity', { id: p.id }, { quiet: true }).then(function (a) {
-    renderActivity(m, a);
-    if (p.kode && !a.my.hadir) { var k = p.kode; p.kode = null; doCheckin(m, a, k, true); }
-  }).catch(function (e) { fail(e, m); });
-};
-
-function renderActivity(m, a) {
-  var my = a.my;
-  var info = '<a class="muted" href="#" id="back">← Semua activity</a><div class="card" style="margin-top:10px"><div class="row" style="align-items:flex-start;gap:14px">' + dateBadge(a.tanggal) +
-    '<div style="flex:1;min-width:0"><h1>' + esc(a.judul) + '</h1><div class="row">' + statusPill(a.status) + (my.hadir ? '<span class="pill gold">Tercatat hadir</span>' : '') + '</div>' +
-    '<table style="margin-top:10px"><tr><td class="muted" style="width:120px">Waktu</td><td>' + tgl(a.tanggal) + (a.mulai ? ', ' + esc(a.mulai) + (a.selesai ? '–' + esc(a.selesai) : '') + ' WIB' : '') + '</td></tr>' +
-    (a.lokasi ? '<tr><td class="muted">Lokasi</td><td>' + esc(a.lokasi) + '</td></tr>' : '') + (a.narasumber ? '<tr><td class="muted">Narasumber</td><td>' + esc(a.narasumber) + '</td></tr>' : '') +
-    (a.batasRsvp ? '<tr><td class="muted">Batas konfirmasi</td><td>' + tgl(a.batasRsvp) + '</td></tr>' : '') + '</table>' +
-    (a.deskripsi ? '<div class="pre" style="margin-top:10px">' + linkify(a.deskripsi) + '</div>' : '') + (a.linkMateri ? '<p><a class="btn sm ghost" target="_blank" rel="noopener" href="' + esc(a.linkMateri) + '">Buka materi / tautan kegiatan</a></p>' : '') + '</div></div></div>';
-
-  var steps = [];
-  // 1 RSVP
-  steps.push(step(!!my.rsvp, 'Konfirmasi kehadiran',
-    (my.rsvp ? '<p>Status Anda: ' + rsvpPill(my.rsvp.status) + (my.rsvp.catatan ? ' <span class="muted">— ' + esc(my.rsvp.catatan) + '</span>' : '') + '</p>' : '') +
-    (a.rsvpOpen ? (my.rsvp ? '<p class="muted">Anda masih bisa mengubah konfirmasi sampai batas waktu.</p>' : '') + '<div class="row"><button class="btn sm' + (my.rsvp && my.rsvp.status === 'Hadir' ? ' ghost' : '') + '" id="rh">Saya hadir</button><button class="btn sm ghost" id="rt">Tidak bisa hadir</button></div><div id="rtbox" class="hidden"><label>Alasan tidak hadir</label><textarea id="rtn"></textarea><button class="btn sm" id="rts" style="margin-top:8px">Kirim</button></div>' : '<p class="muted">Konfirmasi kehadiran sudah ditutup.</p>')));
-  // 2 Pertanyaan
-  steps.push(step(a.pertanyaan.length > 0, 'Pertanyaan in advance',
-    '<p class="muted">Kirim pertanyaan untuk narasumber sebelum kegiatan' + (a.batasPertanyaan ? ' (batas ' + tgl(a.batasPertanyaan) + ')' : '') + '.</p>' +
-    a.pertanyaan.map(function (q) { return '<div class="card" style="padding:10px 12px;margin-bottom:8px"><div class="pre">' + esc(q.teks) + '</div><div class="row between"><span class="muted">' + tgl(q.waktu) + (q.anonim ? ' · dikirim anonim' : '') + '</span>' + (a.tanyaOpen ? '<a href="#" class="muted" data-delq="' + esc(q.id) + '">hapus</a>' : '') + '</div></div>'; }).join('') +
-    (a.tanyaOpen ? '<textarea id="qt" placeholder="Tulis pertanyaan Anda…"></textarea><label class="chk"><input type="checkbox" id="qa"> Tampilkan sebagai anonim kepada narasumber</label><button class="btn sm" id="qs">Kirim pertanyaan</button>' : '<p class="muted">Pengiriman pertanyaan sudah ditutup.</p>')));
-  // 3 Pre-test
-  steps.push(step(!!my.pre, 'Pre-Test', my.pre ? '<p>Skor Anda: <b>' + my.pre.skor + '</b> (' + my.pre.benar + '/' + my.pre.total + ' benar)</p>' : (a.preTersedia ? '<p class="muted">Pre-Test sudah dibuka. Kerjakan sebelum sesi dimulai, satu kali kesempatan.</p><button class="btn sm" data-test="Pre">Mulai Pre-Test</button>' : '<p class="muted">Belum dibuka oleh panitia.</p>')));
-  // 4 Presensi
-  steps.push(step(!!my.hadir, 'Presensi', my.hadir ? '<p>Tercatat hadir pada ' + tgl(my.hadir) + '.</p>' : (a.presensi ? '<p class="muted">Pindai QR dari panitia, atau ketik kode presensi yang ditampilkan.</p><div class="row"><input type="text" id="ck" placeholder="Kode presensi" style="max-width:200px;text-transform:uppercase"><button class="btn sm" id="cks">Catat kehadiran</button></div><div id="ckmsg"></div>' : '<p class="muted">Presensi dibuka oleh panitia saat kegiatan berlangsung.</p>')));
-  // 5 Post-test
-  steps.push(step(!!my.post, 'Post-Test', my.post ? '<p>Skor Anda: <b>' + my.post.skor + '</b> (' + my.post.benar + '/' + my.post.total + ' benar)' + (my.pre ? ' · perubahan dari pre-test: <b>' + (my.post.skor - my.pre.skor >= 0 ? '+' : '') + (my.post.skor - my.pre.skor) + '</b>' : '') + '</p>' : (a.postTersedia ? '<p class="muted">Post-Test sudah dibuka. Satu kali kesempatan.</p><button class="btn sm" data-test="Post">Mulai Post-Test</button>' : '<p class="muted">Belum dibuka oleh panitia.</p>')));
-  // 6 Feedback
-  steps.push(step(my.feedback, 'Feedback kegiatan', my.feedback ? '<p>Terima kasih, feedback Anda sudah kami terima.</p>' : (a.feedback ? '<p class="muted">Bantu kami meningkatkan kegiatan berikutnya (± 2 menit).</p><button class="btn sm" id="fb">Isi feedback</button>' : '<p class="muted">Dibuka oleh panitia setelah kegiatan.</p>')));
-
-  var mat = a.materi.length ? '<div class="card"><h2>Materi kegiatan</h2>' + a.materi.map(function (x) { return '<div style="padding:6px 0"><a target="_blank" rel="noopener" href="' + esc(x.link) + '">' + esc(x.judul) + '</a> <span class="muted">' + esc(x.deskripsi) + '</span></div>'; }).join('') + '</div>' : '';
-  m.innerHTML = info + '<div class="card steps">' + steps.map(function (s, i) { return s.replace('%N%', i + 1); }).join('') + '</div>' + mat;
-
-  $('#back').onclick = function (ev) { ev.preventDefault(); go('activity'); };
-  var reload = function (d) { renderActivity(m, d); };
-  if ($('#rh')) $('#rh').onclick = function () { call('rsvp', { id: a.id, status: 'Hadir' }).then(function (d) { toast('Terima kasih, kehadiran Anda tercatat.'); reload(d); }).catch(fail); };
-  if ($('#rt')) $('#rt').onclick = function () { $('#rtbox').classList.remove('hidden'); };
-  if ($('#rts')) $('#rts').onclick = function () { call('rsvp', { id: a.id, status: 'Tidak Hadir', catatan: $('#rtn').value }).then(function (d) { toast('Konfirmasi tersimpan.'); reload(d); }).catch(fail); };
-  if ($('#qs')) $('#qs').onclick = function () { call('ask', { id: a.id, teks: $('#qt').value, anonim: $('#qa').checked }).then(function (d) { toast('Pertanyaan terkirim.'); reload(d); }).catch(fail); };
-  $$('[data-delq]', m).forEach(function (el) { el.onclick = function (ev) { ev.preventDefault(); if (confirm('Hapus pertanyaan ini?')) call('deleteQuestion', { id: a.id, qid: el.getAttribute('data-delq') }).then(reload).catch(fail); }; });
-  $$('[data-test]', m).forEach(function (el) { el.onclick = function () { openTest(m, a, el.getAttribute('data-test')); }; });
-  if ($('#cks')) $('#cks').onclick = function () { doCheckin(m, a, $('#ck').value, false); };
-  if ($('#fb')) $('#fb').onclick = function () { openFeedback(m, a); };
+function renderPlans(m, pg, d) {
+  var w = d.window, t = todayStr();
+  var canCreate = w.open || isAdmin();
+  var upcoming = d.plans.filter(function (p) { return p.tanggal >= t && p.statusRaw !== 'Batal'; });
+  var past = d.plans.filter(function (p) { return !(p.tanggal >= t && p.statusRaw !== 'Batal'); }).reverse();
+  var info = w.mode === 'Bebas' ? '<div class="alert info">Jendela Training Plan sedang dibuka bebas oleh Admin.</div>'
+    : (w.open ? '<div class="alert ok"><b>Jendela penjadwalan dibuka</b> sampai ' + tgl(w.closes) + '. Jadwalkan training untuk bulan <b>' + bln(w.targetMonth) + '</b>.</div>'
+      : '<div class="alert warn">Penjadwalan Training Plan bulan <b>' + bln(w.targetMonth) + '</b> dibuka <b>' + tgl(w.opens) + '–' + tgl(w.closes) + '</b> (10 hari terakhir bulan berjalan). Training tidak terencana: gunakan <b>Impromptu Training</b>.' + (isAdmin() ? ' <i>(Sebagai Admin, Anda tetap bisa membuat.)</i>' : '') + '</div>');
+  m.innerHTML = head(pg, 'Training Plan', 'Topik training yang Anda jadwalkan, diurutkan menurut tanggal pelaksanaan.') + info +
+    '<div class="row between" style="margin-bottom:10px"><b>' + upcoming.length + ' training akan datang</b><button class="btn" id="np" ' + (canCreate ? '' : 'disabled') + '>+ Training Plan baru</button></div>' +
+    (upcoming.length ? upcoming.map(planCard).join('') : '<div class="card empty">Belum ada Training Plan mendatang.</div>') +
+    (past.length ? '<h2 style="margin-top:22px">Riwayat</h2>' + past.map(planCard).join('') : '');
+  $('#np').onclick = function () { planForm(m, pg, null, w); };
+  $$('[data-edit]', m).forEach(function (b) { b.onclick = function () { planForm(m, pg, d.plans.filter(function (p) { return p.id === b.getAttribute('data-edit'); })[0], w); }; });
+  $$('[data-cancel]', m).forEach(function (b) { b.onclick = function () { if (confirm('Batalkan training ini? Peserta tidak akan melihatnya lagi.')) call('trPlanCancel', { id: b.getAttribute('data-cancel') }).then(function (x) { toast('Training dibatalkan.'); renderPlans(m, pg, x); }).catch(fail); }; });
+  $$('[data-who]', m).forEach(function (b) { b.onclick = function () { showParticipants(d.plans.filter(function (p) { return p.id === b.getAttribute('data-who'); })[0]); }; });
 }
 
-function step(done, title, body) { return '<div class="step"><div class="num ' + (done ? 'done' : '') + '">' + (done ? '✓' : '%N%') + '</div><div class="body"><h3>' + esc(title) + '</h3>' + body + '</div></div>'; }
-
-function doCheckin(m, a, kode, viaQr) {
-  call('checkin', { id: a.id, kode: kode, viaQr: viaQr }).then(function (d) { toast('Kehadiran tercatat. Selamat mengikuti kegiatan!'); renderActivity(m, d); })
-    .catch(function (e) { if ($('#ckmsg')) fail(e, $('#ckmsg')); else toast(e.message); });
+function planCard(p) {
+  var editable = p.statusRaw !== 'Batal' && p.hadir === 0 && p.jenis === 'Training Plan' && p.tanggal >= todayStr();
+  return '<div class="card item">' + dateBadge(p.tanggal) + '<div class="body"><div class="row between"><h3>' + esc(p.judul) + '</h3>' + stPill(p.status) + '</div>' +
+    '<div class="muted">' + (p.mulai ? esc(p.mulai) + ' · ' : '') + dur(p.durasi) + ' · ' + esc(p.jenis) + '</div>' +
+    (p.deskripsi ? '<div class="pre" style="margin-top:4px">' + esc(p.deskripsi) + '</div>' : '') +
+    '<div class="row" style="margin-top:8px"><span class="muted">Peserta terdaftar <b>' + p.jumlah + '</b> · Hadir <b>' + p.hadir + '</b></span><span style="flex:1"></span>' +
+    (p.jumlah ? '<button class="btn sm ghost" data-who="' + esc(p.id) + '">Peserta</button>' : '') +
+    (editable ? '<button class="btn sm ghost" data-edit="' + esc(p.id) + '">Ubah</button><button class="btn sm danger" data-cancel="' + esc(p.id) + '">Batalkan</button>' : '') + '</div></div></div>';
 }
 
-function openTest(m, a, test) {
-  call('testStart', { id: a.id, test: test }).then(function (t) {
-    var bg = modal('<h2>' + esc(test) + '-Test · ' + esc(a.judul) + '</h2><p class="muted">' + t.soal.length + ' soal. Jawaban hanya bisa dikirim satu kali.</p><form id="tf">' +
-      t.soal.map(function (q, i) { return '<div style="margin:16px 0"><b>' + q.no + '. ' + esc(q.pertanyaan) + '</b>' + q.opsi.map(function (o) { return '<label class="opt"><input type="radio" name="q' + i + '" value="' + o.k + '"><span><b>' + o.k + '.</b> ' + esc(o.teks) + '</span></label>'; }).join('') + '</div>'; }).join('') +
-      '<div id="tmsg"></div><div class="row"><button class="btn">Kirim jawaban</button><a href="#" class="btn ghost" id="tc">Batal</a></div></form>');
-    $('#tc', bg).onclick = function (ev) { ev.preventDefault(); bg.remove(); };
-    $('#tf', bg).onsubmit = function (ev) {
-      ev.preventDefault();
-      var ans = t.soal.map(function (q, i) { var x = $('input[name=q' + i + ']:checked', bg); return x ? x.value : ''; });
-      var kosong = ans.filter(function (x) { return !x; }).length;
-      if (kosong && !confirm(kosong + ' soal belum dijawab. Tetap kirim?')) return;
-      call('testSubmit', { id: a.id, test: test, jawaban: ans }).then(function (r) {
-        $('.modal', bg).innerHTML = '<h2>' + esc(test) + '-Test terkirim</h2><div class="kpi" style="margin:20px 0"><b>' + r.skor + '</b><span>' + r.benar + ' dari ' + r.total + ' jawaban benar</span></div><button class="btn" id="tok">Tutup</button>';
-        $('#tok', bg).onclick = function () { bg.remove(); go('activityDetail', { id: a.id }); };
-      }).catch(function (e) { fail(e, $('#tmsg', bg)); });
+function showParticipants(p) {
+  var map = {}; (PEOPLE || []).forEach(function (x) { map[x.id] = x; });
+  var list = (p.peserta || []).map(function (id) { return map[id] || { id: id, name: id, dept: '', level: '' }; });
+  var byDept = {}; list.forEach(function (x) { (byDept[x.dept] = byDept[x.dept] || []).push(x); });
+  modal('<h2>Peserta · ' + esc(p.judul) + '</h2><p class="muted">' + list.length + ' orang terdaftar</p>' + Object.keys(byDept).sort().map(function (d) { return '<h3 style="margin-top:12px">' + esc(d || '-') + ' (' + byDept[d].length + ')</h3>' + byDept[d].map(function (x) { return '<div class="muted">' + esc(x.name) + ' · ' + esc(x.level) + '</div>'; }).join(''); }).join(''));
+}
+
+/* participant picker: filter per departemen, per level, per nama */
+function picker(box, selected) {
+  var sel = {}; (selected || []).forEach(function (i) { sel[i] = 1; });
+  var people = PEOPLE || [];
+  var depts = uniq(people.map(function (p) { return p.dept; })).sort();
+  var levels = uniq(people.map(function (p) { return p.level; })).sort();
+  var fD = {}, fL = {}, q = '';
+  box.innerHTML = '<div class="picker"><div class="ph"><div class="muted" style="margin-bottom:4px">Filter departemen</div><div class="chips" id="pd">' + depts.map(function (d) { return '<span class="chip" data-d="' + esc(d) + '">' + esc(d) + '</span>'; }).join('') + '</div>' +
+    '<div class="muted" style="margin:8px 0 4px">Filter level</div><div class="chips" id="plv">' + levels.map(function (d) { return '<span class="chip" data-l="' + esc(d) + '">' + esc(d) + '</span>'; }).join('') + '</div>' +
+    '<input type="text" id="pq" placeholder="Cari nama / jabatan…" style="margin-top:8px"><div class="row between" style="margin-top:8px"><span id="pcount" class="muted"></span><span class="row"><button type="button" class="btn sm ghost" id="pall">Pilih semua yang tampil</button><button type="button" class="btn sm ghost" id="pnone">Hapus pilihan</button></span></div></div><div class="pl" id="plist"></div></div>';
+  function visible() { return people.filter(function (p) { var dOk = !Object.keys(fD).length || fD[p.dept]; var lOk = !Object.keys(fL).length || fL[p.level]; var qOk = !q || (p.name + ' ' + p.position + ' ' + p.id).toLowerCase().indexOf(q) >= 0; return dOk && lOk && qOk; }); }
+  function count() {
+    var ids = Object.keys(sel), byD = {};
+    ids.forEach(function (i) { var p = people.filter(function (x) { return x.id === i; })[0]; if (p) byD[p.dept] = (byD[p.dept] || 0) + 1; });
+    $('#pcount', box).innerHTML = '<b>' + ids.length + '</b> peserta dipilih' + (ids.length ? ' · ' + Object.keys(byD).sort().map(function (d) { return esc(d) + ' ' + byD[d]; }).join(', ') : '');
+  }
+  function draw() {
+    var v = visible(), groups = {};
+    v.forEach(function (p) { (groups[p.dept] = groups[p.dept] || []).push(p); });
+    $('#plist', box).innerHTML = Object.keys(groups).sort().map(function (d) {
+      return '<div class="pg"><span>' + esc(d) + '</span><span>' + groups[d].length + '</span></div>' + groups[d].map(function (p) { return '<label><input type="checkbox" value="' + esc(p.id) + '"' + (sel[p.id] ? ' checked' : '') + '><span>' + esc(p.name) + '<br><span class="muted">' + esc(p.position) + ' · ' + esc(p.level) + '</span></span></label>'; }).join('');
+    }).join('') || '<div class="empty">Tidak ada yang cocok.</div>';
+    $$('#plist input', box).forEach(function (c) { c.onchange = function () { if (c.checked) sel[c.value] = 1; else delete sel[c.value]; count(); }; });
+    count();
+  }
+  $$('#pd .chip', box).forEach(function (c) { c.onclick = function () { var k = c.getAttribute('data-d'); if (fD[k]) delete fD[k]; else fD[k] = 1; c.classList.toggle('on'); draw(); }; });
+  $$('#plv .chip', box).forEach(function (c) { c.onclick = function () { var k = c.getAttribute('data-l'); if (fL[k]) delete fL[k]; else fL[k] = 1; c.classList.toggle('on'); draw(); }; });
+  $('#pq', box).oninput = function () { q = this.value.toLowerCase().trim(); draw(); };
+  $('#pall', box).onclick = function () { visible().forEach(function (p) { sel[p.id] = 1; }); draw(); };
+  $('#pnone', box).onclick = function () { sel = {}; draw(); };
+  draw();
+  return function () { return Object.keys(sel); };
+}
+function uniq(a) { var s = {}; return a.filter(function (x) { if (!x || s[x]) return false; s[x] = 1; return true; }); }
+
+var DURS = [[30, '30 menit'], [45, '45 menit'], [60, '1 jam'], [90, '1,5 jam'], [120, '2 jam'], [180, '3 jam'], [240, '4 jam'], [360, '6 jam'], [480, '8 jam']];
+function durSelect(id, val) { val = val || 60; var has = DURS.some(function (d) { return d[0] === val; }); return '<select id="' + id + '">' + DURS.map(function (d) { return '<option value="' + d[0] + '"' + (d[0] === val ? ' selected' : '') + '>' + d[1] + '</option>'; }).join('') + (has ? '' : '<option value="' + val + '" selected>' + dur(val) + '</option>') + '</select>'; }
+
+function planForm(m, pg, p, w) {
+  p = p || {};
+  var strict = w.mode === 'Ketat' && !isAdmin();
+  var minD = p.id ? todayStr() : (strict ? w.targetFrom : todayStr());
+  var maxD = (!p.id && strict) ? w.targetTo : '';
+  var bg = modal('<h2>' + (p.id ? 'Ubah Training Plan' : 'Training Plan baru') + '</h2>' +
+    '<label>Topik / judul training</label><input type="text" id="f1" value="' + esc(p.judul) + '" maxlength="200">' +
+    '<label>Deskripsi singkat (opsional)</label><textarea id="f2">' + esc(p.deskripsi) + '</textarea>' +
+    '<div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:10px"><div><label>Perkiraan tanggal</label><input type="date" id="f3" value="' + esc(p.tanggal) + '" min="' + minD + '"' + (maxD ? ' max="' + maxD + '"' : '') + '></div><div><label>Jam mulai</label><input type="time" id="f4" value="' + esc(p.mulai) + '"></div><div><label>Perkiraan durasi</label>' + durSelect('f5', p.durasi) + '</div></div>' +
+    '<label>Peserta</label><p class="muted" style="margin:0">Anda juga dapat mengundang peserta dari departemen lain; jam training tetap diakui untuk departemen Anda.</p><div id="pk"></div>' +
+    '<div id="fm"></div><div class="row" style="margin-top:12px"><button class="btn" id="fok">' + (p.id ? 'Simpan perubahan' : 'Submit Training Plan') + '</button><button class="btn ghost" id="fx">Batal</button></div>');
+  var getSel = picker($('#pk', bg), p.peserta || []);
+  $('#fx', bg).onclick = function () { bg.remove(); };
+  $('#fok', bg).onclick = function () {
+    call('trPlanSave', { plan: { id: p.id, judul: $('#f1', bg).value, deskripsi: $('#f2', bg).value, tanggal: $('#f3', bg).value, mulai: $('#f4', bg).value, durasi: $('#f5', bg).value, peserta: getSel() } })
+      .then(function (d) { bg.remove(); toast('Training Plan tersimpan.'); renderPlans(m, pg, d); }).catch(function (e) { fail(e, $('#fm', bg)); });
+  };
+}
+
+/* ---------- Impromptu ---------- */
+PAGES.tr_impromptu = function (m, pg) {
+  loadPeople().then(function () {
+    var n = new Date(), now = ('0' + n.getHours()).slice(-2) + ':' + ('0' + n.getMinutes()).slice(-2);
+    m.innerHTML = head(pg, 'Impromptu Training', 'Daftarkan training yang tidak direncanakan namun dilakukan hari ini. Pendaftaran ini wajib agar Anda dapat menerbitkan Training Attendance QR Code.') +
+      '<div class="card"><label>Topik / judul training</label><input type="text" id="i1" maxlength="200"><label>Deskripsi singkat (opsional)</label><textarea id="i2"></textarea>' +
+      '<div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:10px"><div><label>Tanggal</label><input type="text" value="' + tgl(todayStr()) + ' (hari ini)" disabled></div><div><label>Jam mulai</label><input type="time" id="i3" value="' + now + '"></div><div><label>Durasi</label>' + durSelect('i4', 30) + '</div></div>' +
+      '<label class="chk"><input type="checkbox" id="i5"> Tentukan peserta yang diharapkan (opsional — kehadiran tetap dicatat lewat QR)</label><div id="pk" class="hidden"></div>' +
+      '<div id="im"></div><div class="row" style="margin-top:12px"><button class="btn" id="iok">Daftarkan &amp; terbitkan QR</button></div></div>';
+    var getSel = null;
+    $('#i5').onchange = function () { $('#pk').classList.toggle('hidden', !this.checked); if (this.checked && !getSel) getSel = picker($('#pk'), []); };
+    $('#iok').onclick = function () {
+      call('trImpromptuSave', { plan: { judul: $('#i1').value, deskripsi: $('#i2').value, mulai: $('#i3').value, durasi: $('#i4').value, peserta: getSel && $('#i5').checked ? getSel() : [] } })
+        .then(function (r) { return call('trQrIssue', { id: r.id }); })
+        .then(function (q) { toast('Impromptu Training terdaftar.'); go({ key: 'tr_qr', label: 'Create Training Attendance QR Code', fn: 'Departmental Trainer' }); setTimeout(function () { showQr(q); }, 300); })
+        .catch(function (e) { fail(e, $('#im')); });
     };
-  }).catch(fail);
-}
-
-function openFeedback(m, a) {
-  call('feedbackForm', { id: a.id }).then(function (f) {
-    var bg = modal('<h2>Feedback · ' + esc(a.judul) + '</h2><p class="muted">Skala 1 = sangat tidak setuju, 5 = sangat setuju.</p><form id="ff">' +
-      f.soal.map(function (q) {
-        return '<div style="margin:16px 0"><b>' + esc(q.pertanyaan) + '</b>' + (q.jenis === 'Skala'
-          ? '<div class="scale" style="margin-top:8px">' + [1, 2, 3, 4, 5].map(function (n) { return '<label><input type="radio" name="f' + q.no + '" value="' + n + '"><span>' + n + '</span></label>'; }).join('') + '</div>'
-          : '<textarea name="f' + q.no + '" style="margin-top:6px"></textarea>') + '</div>';
-      }).join('') + '<div id="fmsg"></div><div class="row"><button class="btn">Kirim feedback</button><a href="#" class="btn ghost" id="fc">Batal</a></div></form>');
-    $('#fc', bg).onclick = function (ev) { ev.preventDefault(); bg.remove(); };
-    $('#ff', bg).onsubmit = function (ev) {
-      ev.preventDefault();
-      var ans = {};
-      f.soal.forEach(function (q) { var el = q.jenis === 'Skala' ? $('input[name=f' + q.no + ']:checked', bg) : $('[name=f' + q.no + ']', bg); ans[q.no] = el ? el.value : ''; });
-      call('feedbackSubmit', { id: a.id, jawaban: ans }).then(function (d) { bg.remove(); toast('Terima kasih atas feedback Anda.'); renderActivity(m, d); }).catch(function (e) { fail(e, $('#fmsg', bg)); });
-    };
-  }).catch(fail);
-}
-
-PAGES.pengumuman = function (m) {
-  call('announcements', {}, { quiet: true }).then(function (l) {
-    m.innerHTML = '<h1>Pengumuman</h1><p class="sub">Informasi untuk Anda dan peran Anda.</p>' + (l.length ? l.map(annCard).join('') : '<div class="card empty">Belum ada pengumuman.</div>');
   }).catch(function (e) { fail(e, m); });
 };
 
-PAGES.materi = function (m) {
-  call('materials', {}, { quiet: true }).then(function (l) {
-    var cats = {};
-    l.forEach(function (x) { (cats[x.kategori] = cats[x.kategori] || []).push(x); });
-    m.innerHTML = '<h1>Materi Training</h1><p class="sub">Materi, bacaan, dan rekaman kegiatan.</p><input type="text" id="ms" placeholder="Cari materi…" style="max-width:360px;margin-bottom:14px"><div id="ml"></div>';
-    var draw = function (q) {
-      q = (q || '').toLowerCase();
-      var html = Object.keys(cats).sort().map(function (c) {
-        var items = cats[c].filter(function (x) { return !q || (x.judul + ' ' + x.deskripsi).toLowerCase().indexOf(q) >= 0; });
-        if (!items.length) return '';
-        return '<h2 style="margin-top:14px">' + esc(c) + '</h2><div class="grid">' + items.map(function (x) { return '<div class="card"><h3>' + esc(x.judul) + '</h3><div class="muted">' + tgl(x.tanggal) + '</div><p class="pre">' + esc(x.deskripsi) + '</p><a class="btn sm ghost" target="_blank" rel="noopener" href="' + esc(x.link) + '">Buka materi</a></div>'; }).join('') + '</div>';
-      }).join('');
-      $('#ml').innerHTML = html || '<div class="card empty">Belum ada materi.</div>';
-    };
-    draw('');
-    $('#ms').oninput = function () { draw(this.value); };
+/* ---------- QR ---------- */
+PAGES.tr_qr = function (m, pg) {
+  call('trToday', {}, { quiet: true }).then(function (list) {
+    m.innerHTML = head(pg, 'Create Training Attendance QR Code', 'Training Anda hari ini (' + tgl(todayStr()) + '). QR hanya dapat dipindai selama <b>' + S.boot.qrMenit + ' menit</b> setelah diterbitkan.') +
+      (list.length ? list.map(function (p) {
+        var active = p.qr && p.qr.sisaDetik > 0;
+        return '<div class="card item">' + dateBadge(p.tanggal) + '<div class="body"><div class="row between"><h3>' + esc(p.judul) + '</h3>' + stPill(p.status) + '</div><div class="muted">' + esc(p.mulai || '') + ' · ' + dur(p.durasi) + ' · ' + esc(p.jenis) + ' · terdaftar ' + p.jumlah + ' · hadir ' + p.hadir + '</div>' +
+          '<div class="row" style="margin-top:8px">' + (active ? '<span class="pill ok">QR aktif · sisa ' + Math.ceil(p.qr.sisaDetik / 60) + ' menit</span><button class="btn sm" data-show="' + esc(p.id) + '">Tampilkan QR</button>' : '<button class="btn sm gold" data-issue="' + esc(p.id) + '">' + (p.qr ? 'Terbitkan QR baru' : 'Terbitkan QR') + '</button>') + '</div></div></div>';
+      }).join('') : '<div class="card empty">Tidak ada training Anda yang dijadwalkan hari ini.<br><br><button class="btn" id="toimp">Daftarkan Impromptu Training</button></div>');
+    if ($('#toimp')) $('#toimp').onclick = function () { go({ key: 'tr_impromptu', label: 'Impromptu Training', fn: 'Departmental Trainer' }); };
+    $$('[data-issue]', m).forEach(function (b) { b.onclick = function () { call('trQrIssue', { id: b.getAttribute('data-issue') }).then(showQr).catch(fail); }; });
+    $$('[data-show]', m).forEach(function (b) { b.onclick = function () { call('trQrStatus', { id: b.getAttribute('data-show') }).then(showQr).catch(fail); }; });
   }).catch(function (e) { fail(e, m); });
 };
 
-var JENIS = ['Pengalaman kerja (70%)', 'Belajar dari orang lain (20%)', 'Pelatihan formal (10%)'];
-var STAT = ['Belum mulai', 'Berjalan', 'Selesai'];
+function portalBase() { return window.PORTAL_BASE || (location.origin + location.pathname); }
 
-PAGES.idp = function (m) { loadIdp(m, ''); };
-PAGES.idpView = function (m, p) { loadIdp(m, p.email); };
-
-function loadIdp(m, email) {
-  call('idpList', { email: email }, { quiet: true }).then(function (d) { renderIdp(m, d); }).catch(function (e) { fail(e, m); });
+function showQr(q) {
+  clearTimers();
+  var bg = modal('<div class="qrwrap"><div class="crumb">Training Attendance</div><h2 style="margin-top:4px">' + esc(q.judul) + '</h2><div id="qbody"></div></div>');
+  var left = q.qr ? q.qr.sisaDetik : 0, url = '';
+  function body() {
+    if (!(q.qr && q.qr.token) || left <= 0) {
+      $('#qbody', bg).innerHTML = '<div class="alert warn">QR sudah kedaluwarsa.</div><button class="btn gold" id="re">Terbitkan QR baru (' + q.qrMenit + ' menit)</button>' + hadirTbl();
+      $('#re', bg).onclick = function () { call('trQrIssue', { id: q.id }).then(function (x) { bg.remove(); showQr(x); }).catch(fail); };
+      return;
+    }
+    url = portalBase() + '?qr=' + encodeURIComponent(q.qr.token);
+    $('#qbody', bg).innerHTML = '<p class="muted" style="margin:0">Pindai dengan kamera HP, lalu login dengan Employee ID + PIN masing-masing.</p><div id="qr"></div><div class="muted">atau buka menu Scan/Training Attendance dan ketik kode:</div><div class="code-big">' + esc(q.qr.token) + '</div>' +
+      '<div style="margin-top:8px">Sisa waktu: <span class="count" id="cd"></span></div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn sm ghost" id="fs">Layar penuh</button><button class="btn sm ghost" id="re2">Terbitkan ulang</button></div>' + hadirTbl();
+    if (window.QRCode) new QRCode($('#qr', bg), { text: url, width: 240, height: 240, correctLevel: QRCode.CorrectLevel.M });
+    $('#fs', bg).onclick = function () { var el = $('.modal', bg); if (el.requestFullscreen) el.requestFullscreen(); };
+    $('#re2', bg).onclick = function () { if (confirm('Terbitkan QR baru? QR lama langsung tidak berlaku.')) call('trQrIssue', { id: q.id }).then(function (x) { bg.remove(); showQr(x); }).catch(fail); };
+    tick();
+  }
+  function hadirTbl() { return '<h3 style="margin-top:16px;text-align:left">Sudah hadir: ' + q.hadirList.length + (q.jumlah ? ' dari ' + q.jumlah + ' terdaftar' : '') + '</h3><div class="tbl" style="max-height:220px;overflow:auto;text-align:left"><table>' + q.hadirList.map(function (h) { return '<tr><td>' + esc(h.waktu) + '</td><td>' + esc(h.nama) + '<div class="muted">' + esc(h.dept) + '</div></td><td>' + (h.terdaftar ? '' : '<span class="pill warn">tidak terdaftar</span>') + '</td></tr>'; }).join('') + '</table></div>'; }
+  function tick() { var el = $('#cd', bg); if (!el) return; var mm = Math.floor(left / 60), ss = left % 60; el.textContent = mm + ':' + ('0' + ss).slice(-2); el.classList.toggle('low', left < 120); }
+  body();
+  S.timers.push(setInterval(function () { left--; if (left <= 0) { body(); } else tick(); if (!document.body.contains(bg)) clearTimers(); }, 1000));
+  S.timers.push(setInterval(function () {
+    if (!document.body.contains(bg)) return clearTimers();
+    call('trQrStatus', { id: q.id }, { quiet: true }).then(function (x) { var n0 = q.hadirList.length; q = x; left = x.qr ? x.qr.sisaDetik : 0; if (x.hadirList.length !== n0) body(); }).catch(function () {});
+  }, 10000));
+  bg.addEventListener('click', function (ev) { if (ev.target === bg) clearTimers(); });
 }
 
-function renderIdp(m, d) {
-  var own = d.milikSaya;
-  var avg = d.items.length ? Math.round(d.items.reduce(function (s, i) { return s + i.progres; }, 0) / d.items.length) : 0;
-  m.innerHTML = (own ? '' : '<a class="muted" href="#" id="back">← Tim Saya</a>') +
-    '<h1>' + (own ? 'Individual Development Plan' : 'IDP · ' + esc(d.pemilik.nama)) + '</h1><p class="sub">' + (own ? 'Rencana pengembangan Anda dengan pola 70-20-10: pengalaman kerja, belajar dari orang lain, dan pelatihan formal. Diskusikan dengan atasan Anda.' : esc([d.pemilik.jabatan, d.pemilik.departemen].filter(String).join(' · '))) + '</p>' +
-    '<div class="card"><div class="row between"><span><b>' + d.items.length + '</b> rencana · rata-rata progres <b>' + avg + '%</b></span>' + (own ? '<button class="btn sm" id="add">+ Tambah rencana</button>' : '') + '</div><div style="margin-top:8px">' + bar(avg) + '</div></div>' +
-    (d.items.length ? d.items.map(function (i) {
-      return '<div class="card"><div class="row between"><h3>' + esc(i.kompetensi) + '</h3><div class="row"><span class="pill ' + (i.status === 'Selesai' ? 'ok' : i.status === 'Berjalan' ? '' : 'warn') + '">' + esc(i.status) + '</span>' + (i.disetujui ? '<span class="pill gold">Disetujui atasan</span>' : '') + '</div></div>' +
-        '<table style="margin-top:6px"><tr><td class="muted" style="width:150px">Tujuan</td><td class="pre">' + esc(i.tujuan) + '</td></tr><tr><td class="muted">Aksi pengembangan</td><td class="pre">' + esc(i.aksi) + '</td></tr><tr><td class="muted">Jenis</td><td>' + esc(i.jenis) + '</td></tr><tr><td class="muted">Target</td><td>' + tgl(i.target) + '</td></tr>' +
-        (i.catatan ? '<tr><td class="muted">Catatan</td><td class="pre">' + esc(i.catatan) + '</td></tr>' : '') + (i.komentar ? '<tr><td class="muted">Komentar atasan</td><td class="pre">' + esc(i.komentar) + '</td></tr>' : '') + '</table>' +
-        '<div class="row" style="margin-top:8px"><div style="flex:1">' + bar(i.progres) + '</div><b>' + i.progres + '%</b></div>' +
-        '<div class="row" style="margin-top:10px">' + (own ? '<button class="btn sm ghost" data-edit="' + esc(i.id) + '">Perbarui</button><button class="btn sm danger" data-del="' + esc(i.id) + '">Hapus</button>' : '') + (d.bisaKomentar ? '<button class="btn sm ghost" data-com="' + esc(i.id) + '">Komentar / setujui</button>' : '') + '<span class="muted">Diperbarui ' + tgl(i.diperbarui) + '</span></div></div>';
-    }).join('') : '<div class="card empty">' + (own ? 'Belum ada rencana. Klik "+ Tambah rencana" untuk memulai.' : 'Belum ada rencana pengembangan.') + '</div>');
-  if ($('#back')) $('#back').onclick = function (ev) { ev.preventDefault(); go('tim'); };
-  if ($('#add')) $('#add').onclick = function () { idpForm(m, {}); };
-  $$('[data-edit]', m).forEach(function (b) { b.onclick = function () { idpForm(m, d.items.filter(function (i) { return i.id === b.getAttribute('data-edit'); })[0]); }; });
-  $$('[data-del]', m).forEach(function (b) { b.onclick = function () { if (confirm('Hapus rencana ini?')) call('idpDelete', { id: b.getAttribute('data-del') }).then(function (x) { renderIdp(m, x); }).catch(fail); }; });
-  $$('[data-com]', m).forEach(function (b) {
-    b.onclick = function () {
-      var it = d.items.filter(function (i) { return i.id === b.getAttribute('data-com'); })[0];
-      var bg = modal('<h2>Komentar atasan</h2><p class="muted">' + esc(it.kompetensi) + '</p><textarea id="ct">' + esc((it.komentar || '').replace(/ — [^—]*$/, '')) + '</textarea><label class="chk"><input type="checkbox" id="cs" ' + (it.disetujui ? 'checked' : '') + '> Saya menyetujui rencana ini</label><div id="cm"></div><div class="row"><button class="btn" id="cok">Simpan</button><button class="btn ghost" id="cx">Batal</button></div>');
-      $('#cx', bg).onclick = function () { bg.remove(); };
-      $('#cok', bg).onclick = function () { call('idpComment', { id: it.id, komentar: $('#ct', bg).value, setuju: $('#cs', bg).checked }).then(function (x) { bg.remove(); renderIdp(m, x); }).catch(function (e) { fail(e, $('#cm', bg)); }); };
-    };
+/* ---------- Trainer report ---------- */
+PAGES.tr_report = function (m, pg, yr) {
+  call('trReport', { tahun: yr }, { quiet: true }).then(function (r) {
+    var cur = todayStr().slice(0, 7);
+    m.innerHTML = head(pg, 'My Training Report', 'Pencapaian training yang Anda berikan. Jam training diakui untuk departemen <b>' + esc(r.departemenTrainer) + '</b>.') +
+      '<div class="row" style="margin-bottom:12px">Tahun ' + yearSel(r.tahun, [r.tahun + 1, r.tahun, r.tahun - 1]) + '</div>' +
+      '<div class="kpis"><div class="kpi"><b>' + r.sesiTerlaksana + '</b><span>Sesi terlaksana' + (r.impromptu ? ' (' + r.impromptu + ' impromptu)' : '') + '</span></div><div class="kpi"><b>' + jam(r.jamMelatihMenit) + '</b><span>Jam melatih</span></div><div class="kpi"><b>' + r.pesertaHadir + '</b><span>Kehadiran peserta</span></div><div class="kpi"><b>' + jam(r.jamPesertaMenit) + '</b><span>Total jam training peserta</span></div></div>' +
+      '<div class="kpis"><div class="kpi"><b>' + (r.tingkatKehadiran == null ? '-' : r.tingkatKehadiran + '%') + '</b><span>Kehadiran peserta terdaftar</span></div><div class="kpi"><b>' + r.terjadwal + '</b><span>Terjadwal</span></div><div class="kpi"><b>' + r.belumTerlaksana + '</b><span>Belum terlaksana</span></div><div class="kpi"><b>' + (r.sesiTerlaksana ? Math.round(r.pesertaHadir / r.sesiTerlaksana * 10) / 10 : '-') + '</b><span>Rata-rata peserta/sesi</span></div></div>' +
+      '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(340px,1fr))"><div class="card"><h2>Jam melatih per bulan</h2>' + bars(r.perBulan, function (x) { return Math.round(x.menit / 6) / 10; }, function (x) { return BULAN[+x.bulan.slice(5) - 1]; }, function (x) { return x.bulan === cur; }) + '</div>' +
+      '<div class="card"><h2>Peserta hadir per departemen</h2>' + (r.perDept.length ? hbars(r.perDept, function (x) { return x.dept; }, function (x) { return x.jumlah; }) : '<p class="muted">Belum ada data.</p>') + '</div></div>' +
+      '<div class="card"><h2>Daftar sesi</h2>' + (r.sesi.length ? '<div class="tbl"><table><tr><th>Tanggal</th><th>Topik</th><th>Jenis</th><th>Durasi</th><th>Terdaftar</th><th>Hadir</th><th>Status</th></tr>' + r.sesi.map(function (s) { return '<tr><td>' + tgl(s.tanggal) + '</td><td>' + esc(s.judul) + '</td><td>' + esc(s.jenis) + '</td><td>' + dur(s.durasi) + '</td><td>' + s.terdaftar + '</td><td>' + s.hadir + '</td><td>' + stPill(s.status) + '</td></tr>'; }).join('') + '</table></div>' : '<p class="muted">Belum ada sesi di tahun ini.</p>') + '</div>';
+    $('#yr').onchange = function () { PAGES.tr_report(m, pg, this.value); };
+  }).catch(function (e) { fail(e, m); });
+};
+
+/* ---------- Learner ---------- */
+PAGES.my_plan = function (m, pg) {
+  call('myPlans', {}, { quiet: true }).then(function (list) {
+    var t = todayStr();
+    var up = list.filter(function (p) { return p.tanggal >= t && p.status !== 'Hadir'; });
+    var past = list.filter(function (p) { return !(p.tanggal >= t && p.status !== 'Hadir'); }).reverse();
+    var card = function (p) { return '<div class="card item">' + dateBadge(p.tanggal) + '<div class="body"><div class="row between"><h3>' + esc(p.judul) + '</h3>' + stPill(p.status) + '</div><div class="muted">' + (p.mulai ? esc(p.mulai) + ' · ' : '') + dur(p.durasi) + ' · Trainer: ' + esc(p.trainer) + ' (' + esc(p.trainerDept) + ')' + (p.jenis === 'Impromptu' ? ' · Impromptu' : '') + '</div>' + (p.deskripsi ? '<div class="pre" style="margin-top:4px">' + esc(p.deskripsi) + '</div>' : '') + (p.hadirPada ? '<div class="muted" style="margin-top:4px">Tercatat hadir ' + tgl(p.hadirPada) + '</div>' : '') + '</div></div>'; };
+    m.innerHTML = head(pg, 'My Training Plan', 'Training yang dijadwalkan untuk Anda oleh Departmental Trainer.') +
+      '<h2>Akan datang</h2>' + (up.length ? up.map(card).join('') : '<div class="card empty">Belum ada training yang dijadwalkan untuk Anda.</div>') +
+      (past.length ? '<h2 style="margin-top:22px">Sebelumnya</h2>' + past.map(card).join('') : '');
+  }).catch(function (e) { fail(e, m); });
+};
+
+PAGES.scan = function (m, pg) {
+  var hasDetector = 'BarcodeDetector' in window && navigator.mediaDevices && navigator.mediaDevices.getUserMedia;
+  m.innerHTML = head(pg, pg.label, 'Pindai QR yang ditampilkan Departmental Trainer. QR hanya berlaku ' + S.boot.qrMenit + ' menit setelah diterbitkan.') +
+    '<div class="card" style="text-align:center">' + (hasDetector ? '<button class="btn" id="cam1">Buka kamera untuk memindai</button><div id="camwrap" class="hidden" style="margin-top:12px"><video id="cam" playsinline muted></video><div><button class="btn sm ghost" id="camx" style="margin-top:8px">Tutup kamera</button></div></div>' : '<p>Buka aplikasi <b>Kamera</b> HP Anda dan arahkan ke QR. Ketuk tautan yang muncul.</p>') +
+    '<div style="max-width:320px;margin:18px auto 0;text-align:left"><label>Atau ketik kode di bawah QR</label><div class="row"><input type="text" id="code" placeholder="mis. K7QM2P9X" style="flex:1;text-transform:uppercase;letter-spacing:2px"><button class="btn" id="go">Catat</button></div></div><div id="smsg"></div></div>';
+  $('#go').onclick = function () { doAttend($('#code').value, true, $('#smsg')); };
+  if (hasDetector) $('#cam1').onclick = function () { startCam(); };
+  function startCam() {
+    var det = new window.BarcodeDetector({ formats: ['qr_code'] });
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }).then(function (stream) {
+      var v = $('#cam'); v.srcObject = stream; v.play(); $('#camwrap').classList.remove('hidden'); $('#cam1').classList.add('hidden');
+      var stop = function () { stream.getTracks().forEach(function (t) { t.stop(); }); clearTimers(); };
+      $('#camx').onclick = function () { stop(); $('#camwrap').classList.add('hidden'); $('#cam1').classList.remove('hidden'); };
+      S.timers.push(setInterval(function () {
+        if (!document.body.contains(v)) return stop();
+        det.detect(v).then(function (codes) {
+          if (!codes.length) return;
+          var raw = codes[0].rawValue || '', mt = raw.match(/[?&]qr=([A-Za-z0-9]+)/);
+          stop(); $('#camwrap').classList.add('hidden'); $('#cam1').classList.remove('hidden');
+          doAttend(mt ? mt[1] : raw, false, $('#smsg'));
+        }).catch(function () {});
+      }, 400));
+    }).catch(function () { fail(new Error('Kamera tidak dapat dibuka. Izinkan akses kamera, atau ketik kode.'), $('#smsg')); });
+  }
+};
+
+function doAttend(token, viaKode, box) {
+  call('attend', { token: token, viaKode: viaKode }).then(function (r) {
+    var html = '<div style="text-align:center"><div style="font-size:48px;color:var(--ok)">✓</div><h2>' + (r.sudah ? 'Kehadiran sudah tercatat sebelumnya' : 'Kehadiran tercatat') + '</h2><p><b>' + esc(r.judul) + '</b><br><span class="muted">' + tgl(r.tanggal) + ' · Trainer: ' + esc(r.trainer) + ' · ' + dur(r.durasi) + '</span></p><button class="btn" id="okx">Selesai</button></div>';
+    var bg = modal(html);
+    $('#okx', bg).onclick = function () { bg.remove(); var mp = findMenu('my_report') || firstPage(); go(mp); };
+    if (box) box.innerHTML = '';
+  }).catch(function (e) {
+    if (box) fail(e, box); else { var bg = modal('<h2>Kehadiran belum tercatat</h2><div class="alert err">' + esc(e.message) + '</div><button class="btn" id="okx">Tutup</button>'); $('#okx', bg).onclick = function () { bg.remove(); go(findMenu('scan') || firstPage()); }; }
   });
 }
+function findMenu(key) { var out = null; (S.boot.menus || []).forEach(function (g) { g.items.forEach(function (it) { if (!out && it.key === key) out = { key: it.key, label: it.label, fn: g.fn }; }); }); return out; }
 
-function opts(list, val) { return list.map(function (x) { return '<option' + (x === val ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join(''); }
-
-function idpForm(m, it) {
-  it = it || {};
-  var bg = modal('<h2>' + (it.id ? 'Perbarui rencana' : 'Rencana pengembangan baru') + '</h2>' +
-    '<label>Kompetensi / area yang dikembangkan</label><input type="text" id="i1" value="' + esc(it.kompetensi) + '" placeholder="mis. Coaching tim, Pengelolaan biaya, Public speaking">' +
-    '<label>Tujuan (apa yang ingin dicapai)</label><textarea id="i2">' + esc(it.tujuan) + '</textarea>' +
-    '<label>Aksi pengembangan (apa yang akan dilakukan)</label><textarea id="i3">' + esc(it.aksi) + '</textarea>' +
-    '<div class="grid" style="grid-template-columns:1fr 1fr;gap:10px"><div><label>Jenis</label><select id="i4">' + opts(JENIS, it.jenis) + '</select></div><div><label>Target selesai</label><input type="date" id="i5" value="' + esc(it.target) + '"></div>' +
-    '<div><label>Status</label><select id="i6">' + opts(STAT, it.status) + '</select></div><div><label>Progres (%)</label><input type="number" id="i7" min="0" max="100" step="5" value="' + (it.progres || 0) + '"></div></div>' +
-    '<label>Catatan / bukti progres</label><textarea id="i8">' + esc(it.catatan) + '</textarea><div id="im"></div><div class="row" style="margin-top:10px"><button class="btn" id="iok">Simpan</button><button class="btn ghost" id="ix">Batal</button></div>');
-  $('#ix', bg).onclick = function () { bg.remove(); };
-  $('#iok', bg).onclick = function () {
-    call('idpSave', { item: { id: it.id, kompetensi: $('#i1', bg).value, tujuan: $('#i2', bg).value, aksi: $('#i3', bg).value, jenis: $('#i4', bg).value, target: $('#i5', bg).value, status: $('#i6', bg).value, progres: $('#i7', bg).value, catatan: $('#i8', bg).value } })
-      .then(function (x) { bg.remove(); toast('IDP tersimpan.'); renderIdp(m, x); }).catch(function (e) { fail(e, $('#im', bg)); });
-  };
-}
-
-PAGES.tim = function (m) {
-  call('team', {}, { quiet: true }).then(function (l) {
-    m.innerHTML = '<h1>Tim Saya</h1><p class="sub">' + (roleHas('GM') || roleHas('Admin') ? 'Seluruh Top Talent aktif.' : 'Top Talent di departemen Anda dan anggota yang melapor kepada Anda.') + ' Klik nama untuk melihat dan memberi komentar pada IDP.</p>' +
-      (l.length ? '<div class="card tbl"><table><tr><th>Nama</th><th>Departemen</th><th>IDP</th><th>Progres</th><th>Perlu persetujuan</th><th>Kehadiran activity</th></tr>' + l.map(function (u) {
-        return '<tr><td><a href="#" data-u="' + esc(u.email) + '">' + esc(u.nama) + '</a><div class="muted">' + esc(u.jabatan) + '</div></td><td>' + esc(u.departemen) + '</td><td>' + u.idpJumlah + ' (' + u.idpSelesai + ' selesai)</td><td style="min-width:110px">' + bar(u.idpProgres) + '<span class="muted">' + u.idpProgres + '%</span></td><td>' + (u.idpBelumDisetujui ? '<span class="pill warn">' + u.idpBelumDisetujui + '</span>' : '<span class="muted">-</span>') + '</td><td>' + u.hadir + ' / ' + u.diundang + '</td></tr>';
-      }).join('') + '</table></div>' : '<div class="card empty">Belum ada anggota tim. Admin dapat mengisi kolom "Email Atasan" di data pengguna.</div>');
-    $$('[data-u]', m).forEach(function (a) { a.onclick = function (ev) { ev.preventDefault(); go('idpView', { email: a.getAttribute('data-u') }); }; });
+PAGES.my_report = function (m, pg, yr) {
+  call('myReport', { tahun: yr }, { quiet: true }).then(function (r) {
+    var cur = todayStr().slice(0, 7);
+    m.innerHTML = head(pg, 'Personal Training Report', 'Training hours dan topik training yang sudah Anda ikuti.') +
+      '<div class="row" style="margin-bottom:12px">Tahun ' + yearSel(r.tahun, r.tahunTersedia) + '</div>' +
+      '<div class="kpis"><div class="kpi"><b>' + jam(r.totalMenit) + '</b><span>Training hours ' + r.tahun + '</span></div><div class="kpi"><b>' + r.totalSesi + '</b><span>Topik diikuti</span></div><div class="kpi"><b>' + (r.rencanaLewat ? Math.round(r.rencanaHadir / r.rencanaLewat * 100) + '%' : '-') + '</b><span>Kehadiran training terjadwal (' + r.rencanaHadir + '/' + r.rencanaLewat + ')</span></div><div class="kpi"><b>' + jam(r.semuaMenit) + '</b><span>Total sepanjang waktu</span></div></div>' +
+      '<div class="card"><h2>Training hours per bulan</h2>' + bars(r.perBulan, function (x) { return Math.round(x.menit / 6) / 10; }, function (x) { return BULAN[+x.bulan.slice(5) - 1]; }, function (x) { return x.bulan === cur; }) + '</div>' +
+      '<div class="card"><h2>Topik yang sudah diikuti</h2>' + (r.topik.length ? '<div class="tbl"><table><tr><th>Tanggal</th><th>Topik</th><th>Trainer</th><th>Durasi</th></tr>' + r.topik.map(function (t) { return '<tr><td>' + tgl(t.tanggal) + '</td><td>' + esc(t.judul) + (t.jenis === 'Impromptu' ? ' <span class="pill">impromptu</span>' : '') + '</td><td>' + esc(t.trainer) + '<div class="muted">' + esc(t.trainerDept) + '</div></td><td>' + dur(t.durasi) + '</td></tr>'; }).join('') + '</table></div>' : '<p class="muted">Belum ada training yang tercatat di tahun ini.</p>') + '</div>';
+    $('#yr').onchange = function () { PAGES.my_report(m, pg, this.value); };
   }).catch(function (e) { fail(e, m); });
 };
 
-PAGES.profil = function (m) {
-  call('profile', {}, { quiet: true }).then(function (u) {
-    m.innerHTML = '<h1>Profil Saya</h1><p class="sub">Data kepegawaian dikelola oleh admin HR. Hubungi admin jika ada yang perlu dikoreksi.</p>' +
-      '<div class="grid"><div class="card"><h2>' + esc(u.nama) + '</h2><table><tr><td class="muted">Email</td><td>' + esc(u.email) + '</td></tr><tr><td class="muted">Departemen</td><td>' + esc(u.departemen || '-') + '</td></tr><tr><td class="muted">Jabatan</td><td>' + esc(u.jabatan || '-') + '</td></tr><tr><td class="muted">Peran</td><td>' + esc(u.peran.join(', ')) + '</td></tr><tr><td class="muted">Atasan / mentor</td><td>' + esc(u.namaAtasan || u.atasan || '-') + '</td></tr><tr><td class="muted">Mulai program</td><td>' + tgl(u.mulai) + '</td></tr></table></div>' +
-      '<div class="card"><h2>Informasi tambahan</h2><label>Nomor telepon / WhatsApp</label><input type="text" id="pt" value="' + esc(u.telepon) + '"><label>Tentang saya (minat, aspirasi karier)</label><textarea id="pa">' + esc(u.tentang) + '</textarea><button class="btn sm" id="ps" style="margin-top:10px">Simpan</button></div>' +
-      '<div class="card"><h2>Ganti password</h2><label>Password lama</label><input type="password" id="g0"><label>Password baru</label><input type="password" id="g1" autocomplete="new-password"><label>Ulangi password baru</label><input type="password" id="g2" autocomplete="new-password"><div id="gm"></div><button class="btn sm" id="gs" style="margin-top:10px">Ganti password</button></div></div>';
-    $('#ps').onclick = function () { call('profileSave', { telepon: $('#pt').value, tentang: $('#pa').value }).then(function () { toast('Profil tersimpan.'); }).catch(fail); };
-    $('#gs').onclick = function () {
-      if ($('#g1').value !== $('#g2').value) return fail(new Error('Password baru tidak sama.'), $('#gm'));
-      call('changePassword', { lama: $('#g0').value, baru: $('#g1').value }).then(function () { $('#gm').innerHTML = '<div class="alert ok">Password berhasil diganti.</div>'; $$('#g0,#g1,#g2').forEach(function (x) { x.value = ''; }); }).catch(function (e) { fail(e, $('#gm')); });
+/* ---------- Admin ---------- */
+var FLAGS = [['tm', 'Team Member'], ['intern', 'Internship'], ['trainer', 'Departmental Trainer'], ['tt', 'Top Talent'], ['mentor', 'Mentor'], ['admin', 'Admin']];
+
+PAGES.adm_members = function (m, pg) {
+  call('admMembers', {}, { quiet: true }).then(function (d) { renderMembers(m, pg, d); }).catch(function (e) { fail(e, m); });
+};
+
+function renderMembers(m, pg, d) {
+  var active = d.members.filter(function (x) { return x.active; });
+  var noPin = active.filter(function (x) { return !x.punyaPin; }).length;
+  m.innerHTML = head(pg, 'Team Member', 'Daftar karyawan dan intern. Centang hak akses menu di sini atau langsung di tab "Team Member" Google Sheet.') +
+    '<div class="kpis"><div class="kpi"><b>' + active.length + '</b><span>Aktif</span></div><div class="kpi"><b>' + active.filter(function (x) { return x.flags.trainer; }).length + '</b><span>Departmental Trainer</span></div><div class="kpi"><b>' + active.filter(function (x) { return x.flags.intern; }).length + '</b><span>Internship</span></div><div class="kpi"><b>' + noPin + '</b><span>Belum punya PIN</span></div></div>' +
+    '<div class="card"><div class="row"><select id="fd" style="width:auto"><option value="">Semua departemen</option>' + d.depts.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('') + '</select>' +
+    '<select id="ff" style="width:auto"><option value="">Semua akses</option>' + FLAGS.map(function (f) { return '<option value="' + f[0] + '">' + f[1] + '</option>'; }).join('') + '<option value="leader">Department Leaders</option><option value="nopin">Belum punya PIN</option></select>' +
+    '<select id="fs" style="width:auto"><option value="1">Active</option><option value="0">Inactive</option><option value="">Semua status</option></select><input type="text" id="fq" placeholder="Cari nama / ID…" style="flex:1;min-width:160px"><button class="btn" id="nm">+ Karyawan</button></div>' +
+    '<div class="muted" id="fn" style="margin-top:8px"></div><div class="tbl" style="margin-top:6px"><table id="mt"></table></div></div>';
+  function draw() {
+    var fd = $('#fd').value, ff = $('#ff').value, fs = $('#fs').value, fq = $('#fq').value.toLowerCase().trim();
+    var rows = d.members.filter(function (x) {
+      return (!fd || x.dept === fd) && (!fs || String(+x.active) === fs) && (!fq || (x.name + ' ' + x.id + ' ' + x.position).toLowerCase().indexOf(fq) >= 0) &&
+        (!ff || (ff === 'leader' ? x.leader : ff === 'nopin' ? !x.punyaPin : x.flags[ff]));
+    });
+    $('#fn').textContent = rows.length + ' orang';
+    $('#mt').innerHTML = '<tr><th>Employee ID</th><th>Nama</th><th>Departemen / Jabatan</th><th>Akses</th><th>PIN</th><th></th></tr>' + rows.slice(0, 300).map(function (x) {
+      var acc = FLAGS.filter(function (f) { return x.flags[f[0]]; }).map(function (f) { return '<span class="pill' + (f[0] === 'admin' ? ' bad' : f[0] === 'trainer' ? ' gold' : '') + '">' + f[1] + '</span>'; }).join(' ') + (x.leader ? ' <span class="pill ok">Leader</span>' : '');
+      return '<tr><td>' + esc(x.id) + '</td><td>' + esc(x.name) + (x.active ? '' : ' <span class="pill bad">Inactive</span>') + '<div class="muted">' + esc(x.level) + '</div></td><td>' + esc(x.dept) + '<div class="muted">' + esc(x.position) + '</div></td><td>' + acc + '</td><td>' + (x.punyaPin ? (x.wajibGanti ? '<span class="pill warn">sementara</span>' : '<span class="pill ok">aktif</span>') + (x.loginTerakhir ? '<div class="muted">' + tgl(x.loginTerakhir) + '</div>' : '') : '<span class="muted">belum</span>') + '</td><td><div class="row"><button class="btn sm ghost" data-e="' + esc(x.id) + '">Ubah</button>' + (x.active ? '<button class="btn sm ghost" data-p="' + esc(x.id) + '">Reset PIN</button>' : '') + '</div></td></tr>';
+    }).join('');
+    $$('[data-e]', m).forEach(function (b) { b.onclick = function () { memberForm(m, pg, d, d.members.filter(function (x) { return x.id === b.getAttribute('data-e'); })[0]); }; });
+    $$('[data-p]', m).forEach(function (b) { b.onclick = function () { if (confirm('Buat PIN sementara baru untuk ' + b.getAttribute('data-p') + '? PIN lama tidak berlaku lagi.')) call('admPinReset', { id: b.getAttribute('data-p') }).then(function (list) { pinSlips(list, 'Reset PIN'); call('admMembers', {}, { quiet: true }).then(function (x) { d = x; draw(); }); }).catch(fail); }; });
+  }
+  ['#fd', '#ff', '#fs'].forEach(function (s) { $(s).onchange = draw; });
+  $('#fq').oninput = draw;
+  $('#nm').onclick = function () { memberForm(m, pg, d, null); };
+  draw();
+}
+
+function memberForm(m, pg, d, x) {
+  x = x || { flags: { tm: true }, active: true };
+  var opt = function (list, v) { return list.map(function (o) { return '<option' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join(''); };
+  var bg = modal('<h2>' + (x.id ? 'Ubah data karyawan' : 'Karyawan baru') + '</h2><div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">' +
+    '<div><label>Employee ID</label><input type="text" id="m1" value="' + esc(x.id) + '"></div><div><label>Nama lengkap</label><input type="text" id="m2" value="' + esc(x.name) + '"></div>' +
+    '<div><label>Department</label><input type="text" id="m3" list="dl" value="' + esc(x.dept) + '"><datalist id="dl">' + opt(d.depts) + '</datalist></div><div><label>Position</label><input type="text" id="m4" value="' + esc(x.position) + '"></div>' +
+    '<div><label>Level</label><input type="text" id="m5" list="ll" value="' + esc(x.level) + '"><datalist id="ll">' + opt(d.levels) + '</datalist></div><div><label>Sex</label><select id="m6"><option></option>' + opt(['Male', 'Female'], x.sex) + '</select></div>' +
+    '<div><label>Email (opsional)</label><input type="email" id="m7" value="' + esc(x.email) + '"></div><div><label>Status</label><select id="m8">' + opt(['Active', 'Inactive'], x.active === false ? 'Inactive' : 'Active') + '</select></div></div>' +
+    '<label>Menu access</label><div class="grid" style="grid-template-columns:1fr 1fr;gap:0 10px">' + FLAGS.map(function (f) { return '<label class="chk"><input type="checkbox" data-f="' + f[0] + '"' + (x.flags[f[0]] ? ' checked' : '') + '> ' + f[1] + '</label>'; }).join('') + '</div>' +
+    '<p class="muted">Department Leaders otomatis dari Level (General Manager, Director, Head of Department, Assistant Head of Department).</p><div id="mm"></div><div class="row"><button class="btn" id="mok">Simpan</button><button class="btn ghost" id="mx">Batal</button></div>');
+  $('#mx', bg).onclick = function () { bg.remove(); };
+  $('#mok', bg).onclick = function () {
+    var flags = {}; $$('[data-f]', bg).forEach(function (c) { flags[c.getAttribute('data-f')] = c.checked; });
+    var v = function (i) { return $('#' + i, bg).value; };
+    call('admMemberSave', { member: { idLama: x.id || '', id: v('m1'), name: v('m2'), dept: v('m3'), position: v('m4'), level: v('m5'), sex: v('m6'), email: v('m7'), active: v('m8') === 'Active', flags: flags } })
+      .then(function (nd) { bg.remove(); toast('Data tersimpan.'); renderMembers(m, pg, nd); }).catch(function (e) { fail(e, $('#mm', bg)); });
+  };
+}
+
+function pinSlips(list, title) {
+  var hotel = S.boot.hotel, url = portalBase();
+  var bg = modal('<div class="row between noprint"><h2>' + esc(title) + ' · ' + list.length + ' orang</h2><div class="row"><button class="btn" id="pp">Cetak slip</button><button class="btn ghost" id="pc">Tutup</button></div></div>' +
+    '<div class="alert warn noprint">PIN hanya ditampilkan <b>sekali</b>. Cetak sekarang dan bagikan secara pribadi lewat HoD. Karyawan wajib mengganti PIN saat login pertama.</div>' +
+    '<div id="print"><div class="slips">' + list.map(function (p) { return '<div class="slip"><div class="muted">' + esc(hotel) + ' · Learning &amp; Development Portal</div><b>' + esc(p.name) + '</b><div class="muted">' + esc(p.dept) + ' · ' + esc(p.position) + '</div><div style="margin-top:6px">Employee ID: <b>' + esc(p.id) + '</b></div><div>PIN sementara: <span class="pin">' + esc(p.pin) + '</span></div><div class="muted" style="margin-top:6px">Buka ' + esc(url) + ' → login → buat PIN pribadi. Jangan bagikan PIN Anda.</div></div>'; }).join('') + '</div></div>');
+  $('#pp', bg).onclick = function () { window.print(); };
+  $('#pc', bg).onclick = function () { if (confirm('Sudah dicetak/dicatat? PIN tidak bisa ditampilkan lagi.')) bg.remove(); };
+  bg.onclick = null;
+}
+
+PAGES.adm_pin = function (m, pg) {
+  call('admMembers', {}, { quiet: true }).then(function (d) {
+    var act = d.members.filter(function (x) { return x.active; });
+    var stat = d.depts.map(function (dp) { var a = act.filter(function (x) { return x.dept === dp; }); return { dept: dp, total: a.length, nopin: a.filter(function (x) { return !x.punyaPin; }).length }; }).filter(function (s) { return s.total; });
+    m.innerHTML = head(pg, 'PIN Massal', 'Buat PIN awal 6 digit per departemen, cetak slip, lalu bagikan lewat HoD.') +
+      '<div class="card"><div class="grid" style="grid-template-columns:2fr 2fr 1fr;gap:10px;align-items:end"><div><label>Departemen</label><select id="pd"><option value="">— pilih —</option>' + stat.map(function (s) { return '<option value="' + esc(s.dept) + '">' + esc(s.dept) + ' (' + s.nopin + ' belum punya PIN dari ' + s.total + ')</option>'; }).join('') + '<option value="Semua">Semua departemen</option></select></div>' +
+      '<div><label>Untuk</label><select id="pmode"><option value="missing">Hanya yang belum punya PIN</option><option value="all">Semua (PIN lama tidak berlaku)</option></select></div><div><button class="btn gold" id="pgo" style="width:100%">Buat PIN</button></div></div><div id="pmsg"></div></div>' +
+      '<div class="card"><h2>Status per departemen</h2><div class="tbl"><table><tr><th>Departemen</th><th>Aktif</th><th>Belum punya PIN</th></tr>' + stat.map(function (s) { return '<tr><td>' + esc(s.dept) + '</td><td>' + s.total + '</td><td>' + (s.nopin ? '<span class="pill warn">' + s.nopin + '</span>' : '<span class="pill ok">0</span>') + '</td></tr>'; }).join('') + '</table></div></div>';
+    $('#pgo').onclick = function () {
+      var dp = $('#pd').value, mode = $('#pmode').value;
+      if (!dp) return fail(new Error('Pilih departemen.'), $('#pmsg'));
+      if (mode === 'all' && !confirm('Semua PIN di ' + dp + ' akan diganti, termasuk PIN pribadi yang sudah dibuat karyawan. Lanjutkan?')) return;
+      call('admPinBulk', { dept: dp, mode: mode }).then(function (list) {
+        if (!list.length) return fail(new Error('Tidak ada karyawan yang perlu dibuatkan PIN.'), $('#pmsg'));
+        pinSlips(list, 'PIN awal · ' + dp);
+        PAGES.adm_pin(m, pg);
+      }).catch(function (e) { fail(e, $('#pmsg')); });
     };
   }).catch(function (e) { fail(e, m); });
 };
 
-/* ===================== admin ===================== */
-PAGES.admin = function (m, p) {
-  var tab = p.tab || 'activity';
-  m.innerHTML = '<h1>Admin</h1><p class="sub">Kelola activity, pengguna, dan konten. Semua data juga tersimpan di Google Sheet dan bisa diedit langsung di sana.</p><div class="tabs">' +
-    [['activity', 'Activity'], ['pengguna', 'Pengguna'], ['konten', 'Pengumuman & Materi'], ['info', 'Info sistem']].map(function (t) { return '<a data-tab="' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + t[1] + '</a>'; }).join('') + '</div><div id="at"></div>';
-  $$('[data-tab]', m).forEach(function (a) { a.onclick = function () { go('admin', { tab: a.getAttribute('data-tab') }); }; });
-  ADMIN[tab]($('#at'));
+PAGES.adm_training = function (m, pg, month) {
+  call('admTraining', { bulan: month }, { quiet: true }).then(function (r) {
+    var tot = r.perDept.reduce(function (a, d) { a.s += d.sesi; a.t += d.terlaksana; a.jm += d.jamMelatihMenit; a.jp += d.jamPesertaMenit; a.p += d.peserta; return a; }, { s: 0, t: 0, jm: 0, jp: 0, p: 0 });
+    m.innerHTML = head(pg, 'Training Overview', 'Semua Training Plan dan Impromptu Training. Jam training diakui untuk departemen asal trainer.') +
+      '<div class="row" style="margin-bottom:12px">Bulan <input type="month" id="mo" value="' + r.bulan + '" style="width:auto"><button class="btn sm ghost" id="csv">Unduh CSV</button></div>' +
+      '<div class="kpis"><div class="kpi"><b>' + tot.s + '</b><span>Sesi direncanakan</span></div><div class="kpi"><b>' + tot.t + '</b><span>Sesi terlaksana</span></div><div class="kpi"><b>' + jam(tot.jm) + '</b><span>Jam melatih</span></div><div class="kpi"><b>' + jam(tot.jp) + '</b><span>Jam training peserta</span></div></div>' +
+      '<div class="card"><h2>Per departemen trainer</h2>' + (r.perDept.length ? '<div class="tbl"><table><tr><th>Departemen</th><th>Sesi</th><th>Terlaksana</th><th>Jam melatih</th><th>Kehadiran</th><th>Jam peserta</th></tr>' + r.perDept.map(function (d) { return '<tr><td>' + esc(d.dept) + '</td><td>' + d.sesi + '</td><td>' + d.terlaksana + '</td><td>' + jam(d.jamMelatihMenit) + '</td><td>' + d.peserta + '</td><td>' + jam(d.jamPesertaMenit) + '</td></tr>'; }).join('') + '</table></div>' : '<p class="muted">Belum ada training di bulan ini.</p>') + '</div>' +
+      '<div class="card"><h2>Daftar training</h2>' + (r.plans.length ? '<div class="tbl"><table><tr><th>Tanggal</th><th>Topik</th><th>Trainer</th><th>Jenis</th><th>Durasi</th><th>Terdaftar</th><th>Hadir</th><th>Status</th><th></th></tr>' + r.plans.map(function (p) { return '<tr><td>' + tgl(p.tanggal) + '</td><td>' + esc(p.judul) + '</td><td>' + esc(p.trainer) + '<div class="muted">' + esc(p.trainerDept) + '</div></td><td>' + esc(p.jenis) + '</td><td>' + dur(p.durasi) + '</td><td>' + p.jumlah + '</td><td>' + p.hadir + '</td><td>' + stPill(p.status) + '</td><td><button class="btn sm ghost" data-a="' + esc(p.id) + '">Kehadiran</button></td></tr>'; }).join('') + '</table></div>' : '<p class="muted">Belum ada training di bulan ini.</p>') + '</div>';
+    $('#mo').onchange = function () { PAGES.adm_training(m, pg, this.value); };
+    $('#csv').onclick = function () {
+      var rows = [['Tanggal', 'Topik', 'Jenis', 'Trainer', 'Departemen Trainer', 'Durasi (menit)', 'Terdaftar', 'Hadir', 'Status']].concat(r.plans.map(function (p) { return [p.tanggal, p.judul, p.jenis, p.trainer, p.trainerDept, p.durasi, p.jumlah, p.hadir, p.status]; }));
+      var csv = rows.map(function (x) { return x.map(function (c) { c = String(c == null ? '' : c); return /[",\n;]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\n');
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv' })); a.download = 'training-' + r.bulan + '.csv'; a.click();
+    };
+    $$('[data-a]', m).forEach(function (b) { b.onclick = function () { attendDialog(b.getAttribute('data-a'), function () { PAGES.adm_training(m, pg, r.bulan); }); }; });
+  }).catch(function (e) { fail(e, m); });
 };
 
-var ADMIN = {};
-ADMIN.activity = function (box) {
-  call('adminActivities', {}, { quiet: true }).then(function (l) {
-    box.innerHTML = '<div class="row between" style="margin-bottom:10px"><b>' + l.length + ' activity</b><button class="btn sm" id="na">+ Activity baru</button></div>' +
-      (l.length ? '<div class="card tbl"><table><tr><th>Tanggal</th><th>Judul</th><th>Status</th><th>RSVP hadir</th><th>Presensi</th><th></th></tr>' + l.map(function (a) {
-        return '<tr><td>' + tgl(a.tanggal) + '</td><td>' + esc(a.judul) + '</td><td>' + statusPill(a.status) + '</td><td>' + a.rsvpHadir + '</td><td>' + a.jumlahHadir + '</td><td><a class="btn sm ghost" data-r="' + esc(a.id) + '">Kelola</a></td></tr>';
-      }).join('') + '</table></div>' : '<div class="card empty">Belum ada activity.</div>');
-    $('#na').onclick = function () { actForm({}); };
-    $$('[data-r]', box).forEach(function (b) { b.onclick = function () { go('adminReport', { id: b.getAttribute('data-r') }); }; });
-  }).catch(function (e) { fail(e, box); });
-};
-
-function dtLocal(s) { return s ? String(s).replace(' ', 'T') : ''; }
-
-function actForm(a) {
-  var bg = modal('<h2>' + (a.id ? 'Ubah activity' : 'Activity baru') + '</h2>' +
-    '<label>Judul</label><input type="text" id="a1" value="' + esc(a.judul) + '">' +
-    '<label>Deskripsi / agenda</label><textarea id="a2">' + esc(a.deskripsi) + '</textarea>' +
-    '<div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:10px"><div><label>Tanggal</label><input type="date" id="a3" value="' + esc(a.tanggal) + '"></div><div><label>Mulai</label><input type="time" id="a4" value="' + esc(a.mulai) + '"></div><div><label>Selesai</label><input type="time" id="a5" value="' + esc(a.selesai) + '"></div></div>' +
-    '<label>Lokasi</label><input type="text" id="a6" value="' + esc(a.lokasi) + '"><label>Narasumber</label><input type="text" id="a7" value="' + esc(a.narasumber) + '">' +
-    '<label>Undangan</label><input type="text" id="a8" value="' + esc(a.undangan || 'Top Talent, HoD') + '"><p class="muted">Pisahkan dengan koma: Top Talent, HoD, GM, Semua, nama departemen, atau alamat email.</p>' +
-    '<div class="grid" style="grid-template-columns:1fr 1fr;gap:10px"><div><label>Batas konfirmasi (RSVP)</label><input type="datetime-local" id="a9" value="' + esc(dtLocal(a.batasRsvp)) + '"></div><div><label>Batas pertanyaan</label><input type="datetime-local" id="a10" value="' + esc(dtLocal(a.batasPertanyaan)) + '"></div></div>' +
-    '<div class="grid" style="grid-template-columns:1fr 1fr;gap:10px"><div><label>Status</label><select id="a11">' + opts(['Draft', 'Terbit', 'Selesai', 'Batal'], a.status || 'Draft') + '</select></div><div><label>Link materi / undangan (opsional)</label><input type="text" id="a12" value="' + esc(a.linkMateri) + '"></div></div>' +
-    '<p class="muted">Status "Draft" hanya terlihat oleh admin. Ubah ke "Terbit" agar undangan tampil bagi peserta.</p><div id="am"></div><div class="row"><button class="btn" id="aok">Simpan</button><button class="btn ghost" id="ax">Batal</button></div>');
-  $('#ax', bg).onclick = function () { bg.remove(); };
-  $('#aok', bg).onclick = function () {
-    var v = function (id) { return $('#' + id, bg).value; };
-    call('adminActivitySave', { activity: { id: a.id, judul: v('a1'), deskripsi: v('a2'), tanggal: v('a3'), mulai: v('a4'), selesai: v('a5'), lokasi: v('a6'), narasumber: v('a7'), undangan: v('a8'), batasRsvp: v('a9').replace('T', ' '), batasPertanyaan: v('a10').replace('T', ' '), status: v('a11'), linkMateri: v('a12') } })
-      .then(function (r) { bg.remove(); toast('Activity tersimpan.'); go('adminReport', { id: r.activity.id }); }).catch(function (e) { fail(e, $('#am', bg)); });
-  };
+function attendDialog(id, after) {
+  Promise.all([call('admAttendance', { id: id }), loadPeople()]).then(function (res) {
+    var d = res[0];
+    var bg = modal('<h2>Kehadiran · ' + esc(d.plan.judul) + '</h2><div class="muted">' + tgl(d.plan.tanggal) + ' · ' + esc(d.plan.trainer) + ' · ' + dur(d.plan.durasi) + '</div><div id="ab"></div>');
+    function draw(dd) {
+      d = dd;
+      $('#ab', bg).innerHTML = '<div class="tbl" style="margin-top:10px"><table><tr><th>Nama</th><th>Waktu</th><th>Metode</th><th></th></tr>' + d.hadir.map(function (h) { return '<tr><td>' + esc(h.nama) + '<div class="muted">' + esc(h.dept) + (h.terdaftar ? '' : ' · tidak terdaftar') + '</div></td><td>' + tgl(h.waktu) + '</td><td>' + esc(h.metode) + '</td><td><button class="btn sm danger" data-rm="' + esc(h.id) + '">Hapus</button></td></tr>'; }).join('') + '</table></div>' +
+        '<label>Catat kehadiran manual (mis. peserta tanpa HP)</label><div class="row"><input type="text" id="aq" list="apl" placeholder="Ketik nama / Employee ID" style="flex:1"><datalist id="apl">' + (PEOPLE || []).map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.name) + ' · ' + esc(p.dept) + '</option>'; }).join('') + '</datalist><button class="btn" id="aadd">Tambah</button></div><div id="amsg"></div>';
+      $$('[data-rm]', bg).forEach(function (b) { b.onclick = function () { if (confirm('Hapus catatan kehadiran ini?')) call('admAttendMark', { id: id, employeeId: b.getAttribute('data-rm'), hadir: false }).then(draw).catch(fail); }; });
+      $('#aadd', bg).onclick = function () { call('admAttendMark', { id: id, employeeId: $('#aq', bg).value.trim(), hadir: true }).then(function (x) { toast('Kehadiran ditambahkan.'); draw(x); }).catch(function (e) { fail(e, $('#amsg', bg)); }); };
+    }
+    draw(d);
+    bg.addEventListener('click', function (ev) { if (ev.target === bg && after) after(); });
+  }).catch(fail);
 }
 
-PAGES.adminReport = function (m, p) {
-  call('adminReport', { id: p.id }, { quiet: true }).then(function (r) { renderReport(m, r); }).catch(function (e) { fail(e, m); });
-};
-
-function renderReport(m, r) {
-  var a = r.activity, s = r.ringkasan;
-  var sw = function (key, label, on, hint) { return '<div class="switch"><div><b>' + label + '</b> ' + (on ? '<span class="pill ok">Dibuka</span>' : '<span class="pill">Ditutup</span>') + '<div class="muted">' + hint + '</div></div><button class="btn sm ' + (on ? 'danger' : '') + '" style="flex:none;min-width:76px;justify-content:center" data-tg="' + key + '" data-on="' + (on ? 1 : 0) + '">' + (on ? 'Tutup' : 'Buka') + '</button></div>'; };
-  var base = window.PORTAL_BASE || r.url;
-  var qrUrl = base ? base + '?act=' + encodeURIComponent(a.id) + '&kode=' + encodeURIComponent(a.kode) : '';
-  m.innerHTML = '<a class="muted" href="#" id="back">← Daftar activity</a><div class="row between" style="margin:10px 0"><div><h1>' + esc(a.judul) + '</h1><div class="muted">' + tgl(a.tanggal) + (a.mulai ? ', ' + esc(a.mulai) : '') + ' · ' + esc(a.lokasi) + ' · Undangan: ' + esc(a.undangan) + '</div></div><div class="row">' + statusPill(a.status) + '<button class="btn sm ghost" id="ed">Ubah detail</button></div></div>' +
-    '<div class="grid kpis">' +
-    [[s.diundang, 'Diundang'], [s.rsvpHadir, 'RSVP hadir'], [s.rsvpTidak, 'RSVP tidak hadir'], [s.hadir, 'Presensi'], [s.rataPre == null ? '-' : s.rataPre, 'Rata-rata pre'], [s.rataPost == null ? '-' : s.rataPost, 'Rata-rata post'], [s.naik == null ? '-' : (s.naik >= 0 ? '+' : '') + s.naik, 'Kenaikan (n=' + s.nPasangan + ')'], [s.feedback, 'Feedback masuk']]
-      .map(function (k) { return '<div class="card kpi"><b>' + k[0] + '</b><span>' + k[1] + '</span></div>'; }).join('') + '</div>' +
-    '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr))"><div class="card"><h2>Kendali sesi</h2>' +
-    sw('preTest', 'Pre-Test', a.preTest, a.soalPre + ' soal di tab "Soal Tes"') + sw('presensi', 'Presensi', a.presensi, 'Peserta memindai QR atau mengetik kode') + sw('postTest', 'Post-Test', a.postTest, a.soalPost + ' soal di tab "Soal Tes"') + sw('feedback', 'Feedback', a.feedback, 'Pertanyaan diatur di tab "Soal Feedback"') + '</div>' +
-    '<div class="card"><h2>Kode presensi</h2><div class="code-big">' + esc(a.kode || '-') + '</div><div id="qr"></div>' + (qrUrl ? '<p class="muted" style="text-align:center">Tampilkan di layar saat kegiatan. QR membuka portal dan mencatat kehadiran setelah login.</p>' : '<p class="muted">QR muncul setelah portal di-deploy.</p>') + '<div class="row" style="justify-content:center"><button class="btn sm ghost" id="nk">Buat kode baru</button><button class="btn sm ghost" id="fs">Layar penuh</button></div></div></div>' +
-    '<div class="card"><div class="row between"><h2>Peserta</h2><span class="muted">Centang untuk mencatat kehadiran secara manual</span></div><div class="tbl"><table><tr><th>Hadir</th><th>Nama</th><th>Departemen</th><th>RSVP</th><th>Pre</th><th>Post</th><th>Feedback</th></tr>' +
-    r.peserta.map(function (x) { return '<tr><td><input type="checkbox" data-att="' + esc(x.email) + '" ' + (x.hadir ? 'checked' : '') + ' title="' + esc(x.hadir ? x.hadir + ' · ' + x.metode : '') + '"></td><td>' + esc(x.nama) + '</td><td>' + esc(x.departemen) + '</td><td>' + (x.rsvp ? rsvpPill(x.rsvp) : '<span class="muted">-</span>') + (x.catatan ? '<div class="muted">' + esc(x.catatan) + '</div>' : '') + '</td><td>' + (x.pre == null ? '-' : x.pre) + '</td><td>' + (x.post == null ? '-' : x.post) + '</td><td>' + (x.feedback ? '✓' : '-') + '</td></tr>'; }).join('') + '</table></div></div>' +
-    '<div class="card"><div class="row between"><h2>Pertanyaan in advance (' + r.pertanyaan.length + ')</h2><button class="btn sm ghost" id="cpq">Salin semua</button></div>' + (r.pertanyaan.length ? r.pertanyaan.map(function (q, i) { return '<div style="padding:8px 0;border-top:1px solid var(--line)"><b>' + (i + 1) + '. ' + esc(q.nama) + '</b>' + (q.nama === 'Anonim' ? ' <span class="muted">(tercatat: ' + esc(q.namaAsli) + ')</span>' : '') + '<div class="pre">' + esc(q.teks) + '</div></div>'; }).join('') : '<p class="muted">Belum ada pertanyaan.</p>') + '</div>' +
-    '<div class="card"><h2>Ringkasan feedback</h2>' + r.feedback.map(function (f) { return f.jenis === 'Skala' ? '<div style="padding:6px 0"><div class="row between"><span>' + esc(f.pertanyaan) + '</span><b>' + (f.rata == null ? '-' : f.rata + ' / 5') + '</b></div>' + bar(f.rata ? f.rata / 5 * 100 : 0) + '</div>' : '<div style="padding:8px 0"><b>' + esc(f.pertanyaan) + '</b>' + (f.jawaban.length ? '<ul>' + f.jawaban.map(function (j) { return '<li class="pre">' + esc(j) + '</li>'; }).join('') + '</ul>' : '<p class="muted">Belum ada jawaban.</p>') + '</div>'; }).join('') + '</div>';
-
-  if (qrUrl && window.QRCode) new QRCode($('#qr'), { text: qrUrl, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M });
-  $('#back').onclick = function (ev) { ev.preventDefault(); go('admin', { tab: 'activity' }); };
-  $('#ed').onclick = function () { actForm(a); };
-  var reload = function (x) { renderReport(m, x); };
-  $$('[data-tg]', m).forEach(function (b) { b.onclick = function () { call('adminToggle', { id: a.id, field: b.getAttribute('data-tg'), buka: b.getAttribute('data-on') !== '1' }).then(reload).catch(fail); }; });
-  $('#nk').onclick = function () { if (confirm('Buat kode presensi baru? QR / kode lama tidak berlaku lagi.')) call('adminToggle', { id: a.id, field: 'presensi', buka: a.presensi, kodeBaru: true }).then(reload).catch(fail); };
-  $('#fs').onclick = function () {
-    var bg = modal('<div style="text-align:center"><h1>' + esc(a.judul) + '</h1><p class="muted">Pindai QR atau buka portal › Activity › Presensi, lalu ketik kode:</p><div class="code-big" style="font-size:64px">' + esc(a.kode) + '</div><div id="qr2" style="display:flex;justify-content:center;margin:16px 0"></div><button class="btn ghost" id="fx">Tutup</button></div>');
-    if (qrUrl && window.QRCode) new QRCode($('#qr2', bg), { text: qrUrl, width: 320, height: 320, correctLevel: QRCode.CorrectLevel.M });
-    $('#fx', bg).onclick = function () { bg.remove(); };
-  };
-  $$('[data-att]', m).forEach(function (c) { c.onchange = function () { call('adminMarkAttendance', { id: a.id, email: c.getAttribute('data-att'), hadir: c.checked }).then(reload).catch(fail); }; });
-  $('#cpq').onclick = function () {
-    var t = r.pertanyaan.map(function (q, i) { return (i + 1) + '. [' + q.nama + '] ' + q.teks; }).join('\n\n');
-    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast('Pertanyaan disalin.'); }).catch(function () { modal('<textarea style="min-height:300px">' + esc(t) + '</textarea>'); });
-  };
-}
-
-ADMIN.pengguna = function (box) {
-  call('adminUsers', {}, { quiet: true }).then(function (d) {
-    box.innerHTML = '<div class="row between" style="margin-bottom:10px"><input type="text" id="us" placeholder="Cari nama / departemen…" style="max-width:300px"><button class="btn sm" id="nu">+ Pengguna baru</button></div>' +
-      (d.tanpaEmail.length ? '<div class="alert info"><b>' + d.tanpaEmail.length + ' orang belum punya email</b> sehingga belum bisa login: ' + d.tanpaEmail.map(function (x) { return '<a href="#" data-ne="' + x.baris + '">' + esc(x.nama) + '</a>'; }).join(', ') + '</div>' : '') +
-      '<div class="card tbl"><table id="ut"><tr><th>Nama</th><th>Departemen</th><th>Peran</th><th>Status</th><th>Login</th><th></th></tr>' + d.users.map(function (u) {
-        return '<tr data-q="' + esc((u.nama + ' ' + u.departemen + ' ' + u.email).toLowerCase()) + '"><td>' + esc(u.nama) + '<div class="muted">' + esc(u.email) + '</div></td><td>' + esc(u.departemen) + '<div class="muted">' + esc(u.jabatan) + '</div></td><td>' + esc(u.peran.join(', ')) + '</td><td>' + (u.aktif ? '<span class="pill ok">Aktif</span>' : '<span class="pill bad">Nonaktif</span>') + '</td><td>' + (u.punyaPassword ? (u.loginTerakhir ? tgl(u.loginTerakhir) : '<span class="muted">belum pernah</span>') + (u.wajibGanti ? '<div class="muted">password sementara</div>' : '') : '<span class="pill warn">belum ada password</span>') + '</td><td><div class="row"><a class="btn sm ghost" data-eu="' + esc(u.email) + '">Ubah</a><a class="btn sm ghost" data-pw="' + esc(u.email) + '">Password sementara</a></div></td></tr>';
-      }).join('') + '</table></div>';
-    $('#us').oninput = function () { var q = this.value.toLowerCase(); $$('#ut tr[data-q]').forEach(function (tr) { tr.style.display = tr.getAttribute('data-q').indexOf(q) >= 0 ? '' : 'none'; }); };
-    $('#nu').onclick = function () { userForm({}, d.roles, box); };
-    $$('[data-ne]', box).forEach(function (a) { a.onclick = function (ev) { ev.preventDefault(); var x = d.tanpaEmail.filter(function (t) { return String(t.baris) === a.getAttribute('data-ne'); })[0]; userForm({ nama: x.nama, departemen: x.departemen, baris: x.baris, peran: [] }, d.roles, box); }; });
-    $$('[data-eu]', box).forEach(function (a) { a.onclick = function () { userForm(d.users.filter(function (u) { return u.email === a.getAttribute('data-eu'); })[0], d.roles, box); }; });
-    $$('[data-pw]', box).forEach(function (a) {
-      a.onclick = function () {
-        if (!confirm('Buat password sementara untuk ' + a.getAttribute('data-pw') + '? Password lama tidak berlaku lagi.')) return;
-        call('adminResetPassword', { email: a.getAttribute('data-pw') }).then(function (r) {
-          modal('<h2>Password sementara</h2><p>' + esc(r.nama) + '<br><span class="muted">' + esc(r.email) + '</span></p><div class="code-big" style="font-size:30px;letter-spacing:2px">' + esc(r.password) + '</div><p class="muted">Sampaikan secara pribadi (bukan di grup). Password ini hanya ditampilkan sekali; pengguna wajib menggantinya saat login pertama.</p>');
-          ADMIN.pengguna(box);
-        }).catch(fail);
-      };
-    });
-  }).catch(function (e) { fail(e, box); });
-};
-
-function userForm(u, roles, box) {
-  var bg = modal('<h2>' + (u.email ? 'Ubah pengguna' : 'Pengguna baru') + '</h2>' +
-    '<label>Email (dipakai untuk login)</label><input type="email" id="u1" value="' + esc(u.email) + '"><label>Nama lengkap</label><input type="text" id="u2" value="' + esc(u.nama) + '">' +
-    '<div class="grid" style="grid-template-columns:1fr 1fr;gap:10px"><div><label>Departemen</label><input type="text" id="u3" value="' + esc(u.departemen) + '"></div><div><label>Jabatan</label><input type="text" id="u4" value="' + esc(u.jabatan) + '"></div></div>' +
-    '<label>Peran</label>' + roles.map(function (r) { return '<label class="chk"><input type="checkbox" name="ur" value="' + r + '" ' + ((u.peran || []).indexOf(r) >= 0 ? 'checked' : '') + '> ' + r + '</label>'; }).join('') +
-    '<label>Email atasan / mentor (opsional)</label><input type="email" id="u5" value="' + esc(u.atasan) + '"><label>Mulai program</label><input type="date" id="u6" value="' + esc(u.mulai) + '">' +
-    '<label class="chk"><input type="checkbox" id="u7" ' + (u.aktif === false ? '' : 'checked') + '> Aktif (hapus centang jika keluar dari program / resign — data tetap tersimpan)</label><div id="um"></div><div class="row"><button class="btn" id="uok">Simpan</button><button class="btn ghost" id="ux">Batal</button></div>');
-  $('#ux', bg).onclick = function () { bg.remove(); };
-  $('#uok', bg).onclick = function () {
-    var v = function (id) { return $('#' + id, bg).value; };
-    call('adminUserSave', { user: { emailLama: u.email || '', baris: u.baris || '', email: v('u1'), nama: v('u2'), departemen: v('u3'), jabatan: v('u4'), peran: $$('input[name=ur]:checked', bg).map(function (x) { return x.value; }), atasan: v('u5'), mulai: v('u6'), aktif: $('#u7', bg).checked } })
-      .then(function () { bg.remove(); toast('Pengguna tersimpan.'); ADMIN.pengguna(box); }).catch(function (e) { fail(e, $('#um', bg)); });
-  };
-}
-
-ADMIN.konten = function (box) {
-  call('adminContent', {}, { quiet: true }).then(function (d) {
-    box.innerHTML = '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(340px,1fr))"><div><div class="row between"><h2>Pengumuman</h2><button class="btn sm" id="nan">+ Pengumuman</button></div>' +
-      (d.pengumuman.length ? d.pengumuman.map(function (a) { return '<div class="card"><div class="row between"><b>' + esc(a.judul) + '</b>' + (a.penting ? '<span class="pill gold">Penting</span>' : '') + '</div><div class="muted">' + tgl(a.tanggal) + (a.berakhir ? ' s.d. ' + tgl(a.berakhir) : '') + ' · Untuk: ' + esc(a.untuk) + '</div><div class="row" style="margin-top:8px"><a class="btn sm ghost" data-ea="' + esc(a.id) + '">Ubah</a><a class="btn sm danger" data-da="' + esc(a.id) + '">Hapus</a></div></div>'; }).join('') : '<div class="card empty">Belum ada.</div>') +
-      '</div><div><div class="row between"><h2>Materi Training</h2><button class="btn sm" id="nmt">+ Materi</button></div>' +
-      (d.materi.length ? d.materi.map(function (a) { return '<div class="card"><b>' + esc(a.judul) + '</b><div class="muted">' + esc(a.kategori) + ' · Untuk: ' + esc(a.untuk) + '</div><div class="row" style="margin-top:8px"><a class="btn sm ghost" data-em="' + esc(a.id) + '">Ubah</a><a class="btn sm danger" data-dm="' + esc(a.id) + '">Hapus</a></div></div>'; }).join('') : '<div class="card empty">Belum ada.</div>') + '</div></div>';
-    var after = function () { ADMIN.konten(box); };
-    $('#nan').onclick = function () { annForm({}, after); };
-    $('#nmt').onclick = function () { matForm({}, d.activities, after); };
-    $$('[data-ea]', box).forEach(function (b) { b.onclick = function () { annForm(d.pengumuman.filter(function (x) { return x.id === b.getAttribute('data-ea'); })[0], after); }; });
-    $$('[data-em]', box).forEach(function (b) { b.onclick = function () { matForm(d.materi.filter(function (x) { return x.id === b.getAttribute('data-em'); })[0], d.activities, after); }; });
-    $$('[data-da]', box).forEach(function (b) { b.onclick = function () { if (confirm('Hapus pengumuman ini?')) call('adminContentDelete', { jenis: 'pengumuman', id: b.getAttribute('data-da') }).then(after).catch(fail); }; });
-    $$('[data-dm]', box).forEach(function (b) { b.onclick = function () { if (confirm('Hapus materi ini?')) call('adminContentDelete', { jenis: 'materi', id: b.getAttribute('data-dm') }).then(after).catch(fail); }; });
-  }).catch(function (e) { fail(e, box); });
-};
-
-var UNTUK_HINT = '<p class="muted">Pisahkan dengan koma: Semua, Publik (tampil di halaman login), Top Talent, HoD, GM, nama departemen, atau email.</p>';
-
-function annForm(a, after) {
-  var bg = modal('<h2>' + (a.id ? 'Ubah' : 'Buat') + ' pengumuman</h2><label>Judul</label><input type="text" id="n1" value="' + esc(a.judul) + '"><label>Isi</label><textarea id="n2" style="min-height:140px">' + esc(a.isi) + '</textarea>' +
-    '<label>Untuk</label><input type="text" id="n3" value="' + esc(a.untuk || 'Semua') + '">' + UNTUK_HINT +
-    '<div class="grid" style="grid-template-columns:1fr 1fr;gap:10px"><div><label>Tanggal terbit</label><input type="date" id="n4" value="' + esc(a.tanggal) + '"></div><div><label>Berakhir (opsional)</label><input type="date" id="n5" value="' + esc(a.berakhir) + '"></div></div>' +
-    '<label class="chk"><input type="checkbox" id="n6" ' + (a.penting ? 'checked' : '') + '> Tandai penting (tampil paling atas)</label><div id="nm"></div><div class="row"><button class="btn" id="nok">Simpan</button><button class="btn ghost" id="nx">Batal</button></div>');
-  $('#nx', bg).onclick = function () { bg.remove(); };
-  $('#nok', bg).onclick = function () {
-    call('adminAnnouncementSave', { item: { id: a.id, judul: $('#n1', bg).value, isi: $('#n2', bg).value, untuk: $('#n3', bg).value, tanggal: $('#n4', bg).value, berakhir: $('#n5', bg).value, penting: $('#n6', bg).checked } })
-      .then(function () { bg.remove(); toast('Pengumuman tersimpan.'); after(); }).catch(function (e) { fail(e, $('#nm', bg)); });
-  };
-}
-
-function matForm(a, acts, after) {
-  var bg = modal('<h2>' + (a.id ? 'Ubah' : 'Tambah') + ' materi</h2><label>Judul</label><input type="text" id="t1" value="' + esc(a.judul) + '"><label>Kategori</label><input type="text" id="t2" value="' + esc(a.kategori || '') + '" placeholder="mis. Leadership, Service, Finance">' +
-    '<label>Deskripsi singkat</label><textarea id="t3">' + esc(a.deskripsi) + '</textarea><label>Link (Google Drive, YouTube, dll.)</label><input type="text" id="t4" value="' + esc(a.link) + '" placeholder="https://…"><p class="muted">Pastikan file Drive dibagikan ke peserta (mis. "Siapa saja di organisasi dengan link").</p>' +
-    '<label>Untuk</label><input type="text" id="t5" value="' + esc(a.untuk || 'Semua') + '">' + UNTUK_HINT +
-    '<label>Terkait activity (opsional)</label><select id="t6"><option value="">-</option>' + acts.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === a.activityId ? ' selected' : '') + '>' + tgl(x.tanggal) + ' · ' + esc(x.judul) + '</option>'; }).join('') + '</select>' +
-    '<div id="tm"></div><div class="row" style="margin-top:10px"><button class="btn" id="tok">Simpan</button><button class="btn ghost" id="tx">Batal</button></div>');
-  $('#tx', bg).onclick = function () { bg.remove(); };
-  $('#tok', bg).onclick = function () {
-    call('adminMaterialSave', { item: { id: a.id, judul: $('#t1', bg).value, kategori: $('#t2', bg).value, deskripsi: $('#t3', bg).value, link: $('#t4', bg).value, untuk: $('#t5', bg).value, activityId: $('#t6', bg).value, tanggal: a.tanggal } })
-      .then(function () { bg.remove(); toast('Materi tersimpan.'); after(); }).catch(function (e) { fail(e, $('#tm', bg)); });
-  };
-}
-
-ADMIN.info = function (box) {
-  call('adminInfo', {}, { quiet: true }).then(function (d) {
-    box.innerHTML = '<div class="card"><h2>Info sistem</h2><table><tr><td class="muted" style="width:170px">Alamat portal</td><td>' + (d.webUrl ? '<a href="' + esc(d.webUrl) + '" target="_blank">' + esc(d.webUrl) + '</a>' : '-') + '</td></tr><tr><td class="muted">Database (Google Sheet)</td><td><a href="' + esc(d.sheetUrl) + '" target="_blank">Buka Google Sheet</a></td></tr><tr><td class="muted">Versi</td><td>' + esc(d.versi) + '</td></tr></table>' +
-      '<p class="muted" style="margin-top:12px">Soal pre/post-test diisi di tab "Soal Tes" (kolom Activity ID diisi ID activity, mis. ' + 'ACT-…). Pertanyaan feedback di tab "Soal Feedback". Teks di halaman login di tab "Pengaturan". Panduan lengkap ada di tab "Panduan".</p></div>';
-  }).catch(function (e) { fail(e, box); });
+PAGES.adm_settings = function (m, pg) {
+  call('admInfo', {}, { quiet: true }).then(function (d) {
+    m.innerHTML = head(pg, 'Pengaturan & Info', '') +
+      '<div class="card"><h2>Aturan</h2><div class="grid" style="grid-template-columns:1fr 1fr;gap:10px"><div><label>Jendela Training Plan</label><select id="sj"><option value="Ketat"' + (d.window.mode === 'Ketat' ? ' selected' : '') + '>Ketat — hanya 10 hari terakhir bulan berjalan</option><option value="Bebas"' + (d.window.mode === 'Bebas' ? ' selected' : '') + '>Bebas — kapan saja</option></select></div><div><label>Masa berlaku QR (menit)</label><input type="number" id="sq" min="5" max="240" value="' + d.qrMenit + '"></div></div><div id="sm"></div><button class="btn" id="ss" style="margin-top:10px">Simpan</button>' +
+      '<p class="muted" style="margin-top:10px">Jendela bulan ini: ' + tgl(d.window.opens) + '–' + tgl(d.window.closes) + ' untuk training bulan ' + bln(d.window.targetMonth) + '.</p></div>' +
+      '<div class="card"><h2>Info sistem</h2><table><tr><td class="muted" style="width:200px">Portal (untuk karyawan)</td><td><a href="' + esc(portalBase()) + '" target="_blank">' + esc(portalBase()) + '</a></td></tr><tr><td class="muted">Database (Google Sheet)</td><td><a href="' + esc(d.sheetUrl) + '" target="_blank">Buka Google Sheet</a></td></tr><tr><td class="muted">Karyawan aktif</td><td>' + d.jumlahKaryawan + '</td></tr><tr><td class="muted">Versi</td><td>' + esc(d.versi) + ' (skema ' + esc(d.skema) + ')</td></tr></table></div>';
+    $('#ss').onclick = function () { call('admSettingsSave', { jendela: $('#sj').value, qrMenit: $('#sq').value }).then(function () { toast('Pengaturan tersimpan.'); S.boot.qrMenit = Number($('#sq').value); PAGES.adm_settings(m, pg); }).catch(function (e) { fail(e, $('#sm')); }); };
+  }).catch(function (e) { fail(e, m); });
 };
 
 /* ===================== boot ===================== */
 (function init() {
   var boot = function (params) {
-    S.deep = { act: params.act || '', kode: params.kode || '' };
-    S.token = store('tt_token');
-    if (S.token) start(); else renderLogin(S.deep.act ? 'Silakan login untuk membuka activity.' : '');
+    var q = (params.qr || '').replace(/[^A-Za-z0-9]/g, '');
+    if (q) { S.pendingQr = q; try { history.replaceState(null, '', location.pathname); } catch (e) { /* abaikan */ } }
+    S.token = store('ld_token');
+    if (S.token) start(); else renderLogin(q ? 'Login untuk mencatat kehadiran training.' : '');
   };
   try { google.script.url.getLocation(function (loc) { boot((loc && loc.parameter) || {}); }); } catch (e) { boot({}); }
 })();
