@@ -246,15 +246,15 @@ table.mx td.c{text-align:center;font-weight:800;cursor:pointer;border-radius:6px
 .chipsel{margin-bottom:6px}.prev{background:#f3f0fe;border:1px solid #d4c9fb;border-radius:10px;padding:10px;margin-top:10px;font-size:13px}
 #nav a.solo{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:11px 12px;border-radius:14px;background:var(--acl);color:var(--ac);font-weight:700;border:1px solid var(--acm);cursor:pointer;text-decoration:none}#nav a.solo .fic{display:flex}#nav a.solo.on{background:var(--ac);color:#fff}
 .c-S.dt,.c-K.dt{font-size:10.5px;font-weight:700;white-space:nowrap}
-@media screen{#print{position:absolute;left:-10000px;top:0;width:1000px}}
-#print{font-size:11px;color:#000;background:#fff}#print .pr-g{margin-bottom:18px}#print .pr-g.brk{break-before:page;page-break-before:always}
-#print .pr-h{display:flex;align-items:center;gap:14px;border-bottom:2px solid #1f3864;padding-bottom:8px;margin-bottom:8px}#print .pr-h img{height:56px;width:auto}
-#print .pr-t{font-size:17px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#1f3864}#print .pr-s{color:#555}
-#print table{width:100%;border-collapse:collapse}#print .pr-i td{padding:2px 6px;border:0;vertical-align:top}#print .pr-i td:first-child{width:120px;color:#555}
-#print table.pt th,#print table.pt td{border:1px solid #999;padding:4px 6px;font-size:10.5px;background:#fff}#print table.pt th{background:#e8edf5;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-transform:none;letter-spacing:0;color:#000}
-#print thead{display:table-header-group}#print tr{break-inside:avoid;page-break-inside:avoid}#print .tbl{overflow:visible}
-#print .pr-sig{display:flex;gap:50px;margin-top:20px;break-inside:avoid}#print .pr-sig div{width:200px;text-align:center}#print .pr-sig span{display:block;color:#555;margin-bottom:48px}#print .pr-sig b{display:block;border-top:1px solid #000;padding-top:3px}
-#print .pr-f{margin-top:10px;color:#666;font-size:9.5px}#print .muted{color:#666;font-size:9px}
+@media screen{#print.rep{position:absolute;left:-10000px;top:0;width:1000px}}
+#print.rep{font-size:11px;color:#000;background:#fff}#print.rep .pr-g{margin-bottom:18px}#print.rep .pr-g.brk{break-before:page;page-break-before:always}
+#print.rep .pr-h{display:flex;align-items:center;gap:14px;border-bottom:2px solid #1f3864;padding-bottom:8px;margin-bottom:8px}#print.rep .pr-h img{height:56px;width:auto}
+#print.rep .pr-t{font-size:17px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#1f3864}#print.rep .pr-s{color:#555}
+#print.rep table{width:100%;border-collapse:collapse}#print.rep .pr-i td{padding:2px 6px;border:0;vertical-align:top}#print.rep .pr-i td:first-child{width:120px;color:#555}
+#print.rep table.pt th,#print.rep table.pt td{border:1px solid #999;padding:4px 6px;font-size:10.5px;background:#fff}#print.rep table.pt th{background:#e8edf5;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-transform:none;letter-spacing:0;color:#000}
+#print.rep thead{display:table-header-group}#print.rep tr{break-inside:avoid;page-break-inside:avoid}#print.rep .tbl{overflow:visible}
+#print.rep .pr-sig{display:flex;gap:50px;margin-top:20px;break-inside:avoid}#print.rep .pr-sig div{width:200px;text-align:center}#print.rep .pr-sig span{display:block;color:#555;margin-bottom:48px}#print.rep .pr-sig b{display:block;border-top:1px solid #000;padding-top:3px}
+#print.rep .pr-f{margin-top:10px;color:#666;font-size:9.5px}#print.rep .muted{color:#666;font-size:9px}
 @media (max-width:1100px){.hgrid{grid-template-columns:1fr 1fr}.hgrid.two{grid-template-columns:1fr}}
 @media (max-width:860px){.hgrid{grid-template-columns:1fr}.drow{grid-template-columns:110px 1fr 44px}}
 /*LEARN-CSS:END*/
@@ -1516,7 +1516,7 @@ function printReport(d, groups, opt) {
   var ps = document.getElementById('pagesz'); if (ps) ps.remove();
   var st = document.createElement('style'); st.id = 'pagesz'; st.textContent = '@page{size:A4 ' + (opt.land ? 'landscape' : 'portrait') + ';margin:12mm}'; document.head.appendChild(st);
   var f = d.filter;
-  var box = document.createElement('div'); box.id = 'print';
+  var box = document.createElement('div'); box.id = 'print'; box.className = 'rep';
   box.innerHTML = groups.map(function (g, i) {
     return '<section class="pr-g' + (opt.page && i ? ' brk' : '') + '"><div class="pr-h"><img src="' + LOGO_DARK + '" alt=""><div><div class="pr-t">Daftar Hadir Training</div><div class="pr-s">' + esc(d.hotel) + ' · Learning &amp; Development</div></div></div>' +
       '<table class="pr-i"><tr><td>Training / kursus</td><td><b>' + esc(g.judul) + '</b></td></tr><tr><td>' + (g.sumber === 'HU' ? 'Sumber' : 'Tanggal') + '</td><td>' + (g.sumber === 'HU' ? 'Hilton University · Course ID ' + esc(g.kode) + ' · diselesaikan ' + tgl(g.tanggal) + (g.sampai !== g.tanggal ? ' – ' + tgl(g.sampai) : '') : tgl(g.tanggal) + (g.mulai ? ', ' + esc(g.mulai) : '') + ' · ' + jam(g.durasi) + ' · ' + esc(g.jenis) + ' · ' + esc(g.kode)) + '</td></tr>' +
