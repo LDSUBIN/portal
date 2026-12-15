@@ -203,8 +203,10 @@ video#cam{width:100%;max-width:420px;border-radius:14px;background:#000}
   .brand{font-size:14px}.brand small{display:none}
   .top{padding:8px 12px;gap:10px}.top .emb{height:32px}
   .acct{padding:3px;max-width:none}.acct .who{display:none}
-  nav.side{position:fixed;top:0;left:0;bottom:0;width:300px;max-width:86vw;max-height:none;min-height:100vh;background:var(--bg);z-index:50;transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:8px 0 30px rgba(0,0,0,.18);padding-top:16px}
+  nav.side{position:fixed;top:0;left:0;bottom:0;width:300px;max-width:86vw;align-self:stretch;height:100vh;height:100dvh;max-height:none;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(40px + env(safe-area-inset-bottom));background:var(--bg);z-index:50;transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:8px 0 30px rgba(0,0,0,.18);padding-top:16px}
   nav.side.open{transform:none}
+  html.navlock,html.navlock body{overflow:hidden;overscroll-behavior:none}
+  .scrim.on{touch-action:none}
   .scrim.on{display:block;position:fixed;inset:0;background:rgba(15,29,53,.4);z-index:45;animation:fade .2s ease both}
   main{padding:16px 12px 80px}
   .kpis{grid-template-columns:repeat(2,1fr)}
@@ -572,7 +574,7 @@ function renderShell() {
     '<button class="acct" id="acct"><span class="av">' + esc(initials(u.name)) + '</span><span class="who"><b>' + esc(u.name) + '</b>' + esc(u.id) + ' · ' + esc(u.dept) + '</span></button></div>' +
     '<div class="shell"><nav class="side" id="nav">' + nav + '</nav><div class="scrim" id="scrim"></div><main id="main"></main></div>';
   $('#rfb').onclick = function () { var b = this; b.classList.add('spin'); b.disabled = true; setTimeout(function () { location.reload(); }, 150); };
-  var closeDrawer = function () { $('#nav').classList.remove('open'); $('#scrim').classList.remove('on'); };
+  var closeDrawer = function () { $('#nav').classList.remove('open'); $('#scrim').classList.remove('on'); document.documentElement.classList.remove('navlock'); };
   $$('#nav .fhead').forEach(function (h) {
     h.onclick = function () {
       var sec = h.parentNode, fn = sec.getAttribute('data-fn'), o = navOpen() || {};
@@ -590,7 +592,7 @@ function renderShell() {
   };
   syncToggleAll();
   $$('#nav a[data-k]').forEach(function (a) { a.onclick = function () { closeDrawer(); go({ key: a.getAttribute('data-k'), label: a.getAttribute('data-l'), fn: a.getAttribute('data-f') }); }; });
-  $('#mb').onclick = function () { var on = !$('#nav').classList.contains('open'); $('#nav').classList.toggle('open', on); $('#scrim').classList.toggle('on', on); };
+  $('#mb').onclick = function () { var on = !$('#nav').classList.contains('open'); $('#nav').classList.toggle('open', on); $('#scrim').classList.toggle('on', on); document.documentElement.classList.toggle('navlock', on); };
   $('#scrim').onclick = closeDrawer;
   $('#acct').onclick = function (ev) {
     ev.stopPropagation();
