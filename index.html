@@ -1660,14 +1660,14 @@ function deadlineCard(d) {
 }
 
 /* ===================== Brand Required (BR-xx), Sumber modul, Jenis Kepegawaian & Fungsi Tambahan ===================== */
-var SRC_STYLE = { 'QA Audit': ['#e7eefc', '#1f4fb5'], 'HR Audit': ['#e6f6f1', '#12805c'], 'Brand Required': ['#f3eefe', '#6a3fd8'], 'Audit Departemen': ['#fdf1dc', '#9a5b00'], 'Regulasi Lokal': ['#fde8e4', '#b42318'] };
+var SRC_STYLE = { 'QA Audit': ['#e7eefc', '#1f4fb5'], 'HR Audit': ['#e6f6f1', '#12805c'], 'Brand Required': ['#f3eefe', '#6a3fd8'], 'Audit Departemen': ['#fdf1dc', '#9a5b00'], 'Regulasi Lokal': ['#fde8e4', '#b42318'], 'Safety & Security': ['#fff4e5', '#b54708'] };
 function srcBadge(s) {
   var c = SRC_STYLE[s] || (/^Audit Departemen/.test(s) ? SRC_STYLE['Audit Departemen'] : ['#eef1f6', '#475467']);
   return '<span class="pill src" style="background:' + c[0] + ';color:' + c[1] + '">' + esc(s) + '</span>';
 }
 function srcBadges(list) { return (list || []).map(srcBadge).join(''); }
 function srcOf(x) { return x.sumberL && x.sumberL.length ? x.sumberL : ['Lainnya']; }
-function srcList(mods) { var o = {}; mods.forEach(function (x) { srcOf(x).forEach(function (s) { o[s] = 1; }); }); var order = ['QA Audit', 'HR Audit', 'Brand Required']; return Object.keys(o).sort(function (a, b) { var ia = order.indexOf(a), ib = order.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b); }); }
+function srcList(mods) { var o = {}; mods.forEach(function (x) { srcOf(x).forEach(function (s) { o[s] = 1; }); }); var order = ['QA Audit', 'HR Audit', 'Brand Required', 'Safety & Security']; return Object.keys(o).sort(function (a, b) { var ia = order.indexOf(a), ib = order.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b); }); }
 function hasSrc(x, s) { return !s || srcOf(x).indexOf(s) >= 0; }
 
 /* ---------- Team Member (Admin): baris & form ---------- */
