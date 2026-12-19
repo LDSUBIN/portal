@@ -460,7 +460,7 @@ function isAdmin() { return S.boot && S.boot.user.flags.admin; }
 function renderLogin(msg) {
   clearTimers();
   var sel = null, last = [], seq = 0, tm = null;
-  try { sel = JSON.parse(store('ld_acct') || 'null'); } catch (e) { sel = null; }
+  try { if (store('ld_acct')) store('ld_acct', null); sel = JSON.parse(store('ld_acct2') || 'null'); } catch (e) { sel = null; }  // ld_acct (ID lama sebelum 19 Des 2026) tidak dipakai lagi
   $('#app').innerHTML = '<div class="login-wrap">' + langSwitch('float') + '<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>' +
     '<div class="login-card"><div class="login-hero"><img class="logo" src="' + LOGO + '" alt="DoubleTree by Hilton Surabaya"><div class="line"></div><div class="tag">Learning &amp; Development</div><p>Learn · Grow · Lead</p></div>' +
     '<div class="login"><div id="pubhead"><h1>Selamat datang</h1></div><div class="gold"></div>' +
@@ -476,7 +476,7 @@ function renderLogin(msg) {
     if (sel && sel.id) {
       $('#lacct').innerHTML = '<label>Akun</label><div class="lacc"><div class="av">' + esc(ini(sel.name || sel.id)) + '</div><div class="nm"><b>' + esc(sel.name || sel.id) + '</b><div class="muted">' + esc([sel.dept, sel.id].filter(String).join(' · ')) + '</div></div><a href="#" id="lchg">Bukan Anda?</a></div>';
       $('#lfind').style.display = 'none';
-      $('#lchg').onclick = function (ev) { ev.preventDefault(); sel = null; store('ld_acct', null); showAcct(); $('#le').value = ''; $('#le').focus(); };
+      $('#lchg').onclick = function (ev) { ev.preventDefault(); sel = null; store('ld_acct2', null); showAcct(); $('#le').value = ''; $('#le').focus(); };
     } else { $('#lacct').innerHTML = ''; $('#lfind').style.display = ''; }
   }
   function hideSug() { $('#lsug').classList.remove('on'); $('#lsug').innerHTML = ''; }
@@ -513,7 +513,7 @@ function renderLogin(msg) {
     }
     var rem = $('#lrem').checked;
     call('login', { id: id, pin: $('#lp').value }).then(function (d) {
-      store('ld_acct', rem ? JSON.stringify(d.akun || sel || { id: id }) : null);
+      store('ld_acct2', rem ? JSON.stringify(d.akun || sel || { id: id }) : null);
       S.lastPin = d.mustChange ? $('#lp').value : null;
       S.token = d.token; store('ld_token', d.token); start();
     }).catch(function (e) { fail(e, $('#lmsg')); });
