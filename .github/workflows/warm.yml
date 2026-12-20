@@ -1,0 +1,17 @@
+# PERF-08: hangatkan cache server L&D Portal tiap 4 jam (05:30, 09:30, 13:30, 17:30, 21:30, 01:30 WIB)
+# agar pengguna pertama tidak menunggu perhitungan dari nol. Tidak membaca/mengirim data pribadi.
+name: warm-cache
+on:
+  schedule:
+    - cron: "30 22,2,6,10,14,18 * * *"
+  workflow_dispatch: {}
+jobs:
+  warm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Warm Apps Script cache
+        run: |
+          URL=$(curl -s https://ldsubin.github.io/portal/ | grep -o 'https://script.google.com/macros/s/[A-Za-z0-9_-]*/exec' | head -1)
+          echo "endpoint found: ${URL:+yes}"
+          curl -s -L --max-time 280 -H 'Content-Type: text/plain' -d '{"action":"warm"}' "$URL" | head -c 200; echo
