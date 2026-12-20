@@ -271,6 +271,11 @@ table.mx td.c{text-align:center;font-weight:800;cursor:pointer;border-radius:6px
 #print.rep thead{display:table-header-group}#print.rep tr{break-inside:avoid;page-break-inside:avoid}#print.rep .tbl{overflow:visible}
 #print.rep .pr-sig{display:flex;gap:50px;margin-top:20px;break-inside:avoid}#print.rep .pr-sig div{width:200px;text-align:center}#print.rep .pr-sig span{display:block;color:#555;margin-bottom:48px}#print.rep .pr-sig b{display:block;border-top:1px solid #000;padding-top:3px}
 #print.rep .pr-f{margin-top:10px;color:#666;font-size:9.5px}#print.rep .muted{color:#666;font-size:9px}
+/* PERF-05: garis tipis saat memperbarui data di latar */
+#swrbar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#b07d2b,#e9c46a);z-index:9999;opacity:0;transition:opacity .3s}
+#swrbar.on{opacity:1;width:100%;animation:swrgo 1.6s ease-in-out infinite}
+@keyframes swrgo{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){#swrbar.on{animation:none;width:100%}}
 /* Job Skill Checklist (JSC) */
 .jsinfo{flex:1;min-width:260px;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}.jsinfo div{font-size:13px}.jsinfo>div>span{display:block;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.4px;font-weight:700}.jsinfo b{font-weight:600}
 .jsbar{background:#eef1f6;border-radius:6px;height:9px;overflow:hidden;margin:2px 0}.jsbar i{display:block;height:100%;border-radius:6px;transform-origin:left;animation:growx .8s cubic-bezier(.2,.8,.2,1) both}
@@ -463,8 +468,12 @@ function toast(msg) { var t = document.createElement('div'); t.className = 'toas
 function busy(on) { $('#loading').classList.toggle('hidden', !on); }
 function clearTimers() { S.timers.forEach(function (t) { clearInterval(t); clearTimeout(t); }); S.timers = []; }
 
+var READ_ACTIONS = { publicInfo: 1, loginFind: 1, bootstrap: 1, home: 1, myModules: 1, compliance: 1, complianceDetail: 1, jscMine: 1, jscSession: 1, jscTeam: 1, jscActions: 1, jscReport: 1, myPlans: 1, myReport: 1,
+  attendanceReport: 1, trModules: 1, trModuleGap: 1, trPeople: 1, trPlans: 1, trToday: 1, trQrStatus: 1, trReport: 1, admMembers: 1, admTraining: 1, admAttendance: 1, admInfo: 1, admModules: 1,
+  admModulePreview: 1, admBrand: 1, admBrandPreview: 1, admHu: 1, admHuPreview: 1, admHuRecords: 1, logout: 1 };
 function call(action, payload, opts) {
   opts = opts || {};
+  if (!READ_ACTIONS[action]) swrClear(true);   // aksi tulis: data yang tersimpan di perangkat tidak lagi dipercaya
   if (!opts.quiet) busy(true);
   return new Promise(function (resolve, reject) {
     google.script.run
@@ -478,6 +487,39 @@ function call(action, payload, opts) {
       })
       .withFailureHandler(function () { if (!opts.quiet) busy(false); reject(new Error('Koneksi gagal. Periksa internet Anda lalu coba lagi.')); })
       .api(action, S.token, payload || {});
+  });
+}
+/* PERF-05: tampilkan data terakhir yang tersimpan di perangkat seketika, lalu perbarui diam-diam dari server.
+   Kunci per akun + versi aplikasi; dihapus saat keluar / sesi berakhir. */
+var SWR_MAX = 450000, SWR_DAYS = 7, INFLIGHT = {};
+function swrUid() { return (S.boot && S.boot.user && S.boot.user.id) || S.uid || store('ldc:uid') || ''; }
+function swrKey(a, p) { return 'ldc:' + swrUid() + ':' + a + ':' + JSON.stringify(p || {}); }
+function swrGet(k) { try { var v = localStorage.getItem(k); if (!v) return null; var o = JSON.parse(v); if ((S.boot && o.v !== S.boot.versi) || Date.now() - o.t > SWR_DAYS * 864e5) return null; return o.d; } catch (e) { return null; } }
+function swrPut(k, d) { if (!S.token) return; try { var s = JSON.stringify({ v: S.boot ? S.boot.versi : '', t: Date.now(), d: d }); if (s.length < SWR_MAX) localStorage.setItem(k, s); } catch (e) { swrClear(true); } }
+function swrClear(keepUid) { try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('ldc:') === 0 && !(keepUid && k === 'ldc:uid')) localStorage.removeItem(k); }); } catch (e) { /* abaikan */ } }
+function swrBar(on) { var b = document.getElementById('swrbar'); if (!b) { b = document.createElement('div'); b.id = 'swrbar'; document.body.appendChild(b); } b.className = on ? 'on' : ''; }
+function fetchOnce(action, payload) {
+  var k = swrKey(action, payload);
+  if (INFLIGHT[k]) return INFLIGHT[k];
+  var pr = call(action, payload, { quiet: true });
+  INFLIGHT[k] = pr;
+  var done = function () { delete INFLIGHT[k]; };
+  pr.then(done, done);
+  return pr;
+}
+function callSWR(action, payload, render, onErr) {
+  var k = swrKey(action, payload), c = swrGet(k), shown = '', seq = S.navSeq;
+  if (c) { try { render(c, true); shown = JSON.stringify(c); } catch (e) { c = null; } }
+  swrBar(true);
+  return fetchOnce(action, payload).then(function (d) {
+    swrBar(false); swrPut(k, d);
+    if (seq !== S.navSeq) return d;          // pengguna sudah pindah halaman
+    if (JSON.stringify(d) !== shown) render(d, false);
+    return d;
+  }, function (e) {
+    swrBar(false);
+    if (c) { if (seq === S.navSeq) toast(e.message); return c; }
+    if (onErr) onErr(e); else throw e;
   });
 }
 function fail(e, box) { var m = (e && e.message) || String(e); if (box) box.innerHTML = '<div class="alert err">' + esc(m) + '</div>'; else toast(m); }
@@ -548,6 +590,8 @@ function renderLogin(msg) {
     call('login', { id: id, pin: $('#lp').value }).then(function (d) {
       store('ld_acct2', rem ? JSON.stringify(d.akun || sel || { id: id }) : null);
       S.lastPin = d.mustChange ? $('#lp').value : null;
+      if (d.akun && d.akun.id !== store('ldc:uid')) swrClear();   // perangkat hanya menyimpan data satu akun
+      if (d.akun) { S.uid = d.akun.id; store('ldc:uid', d.akun.id); }
       S.token = d.token; store('ld_token', d.token); start();
     }).catch(function (e) { fail(e, $('#lmsg')); });
   };
@@ -561,13 +605,20 @@ function renderLogin(msg) {
 
 /* ===================== shell ===================== */
 function start() {
-  call('bootstrap').then(function (b) {
-    S.boot = b;
+  var bk = 'ldc:' + swrUid() + ':boot', cb = swrUid() ? swrGet(bk) : null, early = false;
+  if (swrUid()) fetchOnce('home', {});   // PERF-05: Beranda dimuat bersamaan dengan menu, tidak menunggu
+  if (cb && !cb.mustChange && !S.pendingQr) { S.boot = cb; document.title = cb.nama; renderShell(); go(firstPage()); early = true; }
+  call('bootstrap', {}, { quiet: early }).then(function (b) {
+    if (!S.token) return;   // sudah keluar saat menunggu
+    var same = early && JSON.stringify([cb.menus, cb.user, cb.versi]) === JSON.stringify([b.menus, b.user, b.versi]);
+    S.boot = b; S.uid = b.user.id; store('ldc:uid', b.user.id);
+    swrPut('ldc:' + b.user.id + ':boot', b);
     document.title = b.nama;
     if (b.mustChange) return renderMustChange();
+    if (same) return;
     renderShell();
     if (S.pendingQr) { var t = S.pendingQr; S.pendingQr = ''; doAttend(t, false); }
-    else go(firstPage());
+    else go(early && S.page ? S.page : firstPage());
   }).catch(function (e) { if (S.token) renderLogin(e.message); });
 }
 
@@ -606,7 +657,11 @@ function renderShell() {
   $('#app').innerHTML = '<div class="top"><button class="menu-btn" id="mb" aria-label="Menu">' + icon('menu', 20) + '</button><img class="emb" src="' + EMBLEM + '" alt="DoubleTree"><div class="brand">' + esc(b.nama) + '<small>' + esc(b.hotel) + '</small></div><div class="sp"></div>' + '<button type="button" class="rfb" id="rfb" title="Muat ulang halaman" aria-label="Muat ulang halaman">' + icon('sync', 18) + '<span>Muat ulang</span></button>' + langSwitch() +
     '<button class="acct" id="acct"><span class="av">' + esc(initials(u.name)) + '</span><span class="who"><b>' + esc(u.name) + '</b>' + esc(u.id) + ' · ' + esc(u.dept) + '</span></button></div>' +
     '<div class="shell"><nav class="side" id="nav">' + nav + '</nav><div class="scrim" id="scrim"></div><main id="main"></main></div>';
-  $('#rfb').onclick = function () { var b = this; b.classList.add('spin'); b.disabled = true; setTimeout(function () { location.reload(); }, 150); };
+  $('#rfb').onclick = function () {   // PERF: Admin -> sekaligus kosongkan cache server (setelah edit manual di Sheet)
+    var b = this; b.classList.add('spin'); b.disabled = true; swrClear(true);
+    var rl = function () { setTimeout(function () { location.reload(); }, 150); };
+    if (isAdmin()) call('cacheFlush', {}, { quiet: true }).then(rl, rl); else rl();
+  };
   var closeDrawer = function () { $('#nav').classList.remove('open'); $('#scrim').classList.remove('on'); document.documentElement.classList.remove('navlock'); };
   $$('#nav .fhead').forEach(function (h) {
     h.onclick = function () {
@@ -639,7 +694,7 @@ function renderShell() {
   };
 }
 
-function logout() { call('logout', {}, { quiet: true }).catch(function () {}); store('ld_token', null); S.token = null; S.boot = null; renderLogin('Anda sudah keluar.'); }
+function logout() { call('logout', {}, { quiet: true }).catch(function () {}); store('ld_token', null); swrClear(); S.uid = ''; S.token = null; S.boot = null; renderLogin('Anda sudah keluar.'); }
 
 function changeDialog() {
   var adm = isAdmin();
@@ -653,7 +708,7 @@ function changeDialog() {
 
 function go(pg) {
   clearTimers();
-  S.page = pg;
+  S.page = pg; S.navSeq = (S.navSeq || 0) + 1;
   $$('#nav a[data-k]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-l') === pg.label && a.getAttribute('data-f') === pg.fn); });
   var sec = $$('#nav .fgrp').filter(function (x) { return x.getAttribute('data-fn') === pg.fn; })[0];
   if (sec && !sec.classList.contains('open')) { sec.classList.add('open'); $('.fhead', sec).setAttribute('aria-expanded', true); var o = navOpen() || {}; o[pg.fn] = 1; navOpen(o); }
@@ -877,7 +932,7 @@ PAGES.tr_report = function (m, pg, yr) {
 
 /* ---------- Learner ---------- */
 PAGES.my_plan = function (m, pg) {
-  call('myPlans', {}, { quiet: true }).then(function (list) {
+  callSWR('myPlans', {}, function (list) {
     var t = todayStr();
     var up = list.filter(function (p) { return p.tanggal >= t && p.status !== 'Hadir'; });
     var past = list.filter(function (p) { return !(p.tanggal >= t && p.status !== 'Hadir'); }).reverse();
@@ -885,7 +940,7 @@ PAGES.my_plan = function (m, pg) {
     m.innerHTML = head(pg, 'My Training Plan', 'Training yang dijadwalkan untuk Anda oleh Departmental Trainer.') +
       '<h2>Akan datang</h2>' + (up.length ? up.map(card).join('') : '<div class="card empty">Belum ada training yang dijadwalkan untuk Anda.</div>') +
       (past.length ? '<h2 style="margin-top:22px">Sebelumnya</h2>' + past.map(card).join('') : '');
-  }).catch(function (e) { fail(e, m); });
+  }, function (e) { fail(e, m); });
 };
 
 PAGES.scan = function (m, pg) {
@@ -927,7 +982,7 @@ function doAttend(token, viaKode, box) {
 function findMenu(key) { var out = null; (S.boot.menus || []).forEach(function (g) { g.items.forEach(function (it) { if (!out && it.key === key) out = { key: it.key, label: it.label, fn: g.fn }; }); }); return out; }
 
 PAGES.my_report = function (m, pg, yr) {
-  call('myReport', { tahun: yr }, { quiet: true }).then(function (r) {
+  callSWR('myReport', { tahun: yr }, function (r) {
     var cur = todayStr().slice(0, 7);
     m.innerHTML = head(pg, 'Personal Training Report', 'Training hours dan topik training yang sudah Anda ikuti.') +
       '<div class="row" style="margin-bottom:12px">Tahun ' + yearSel(r.tahun, r.tahunTersedia) + '</div>' +
@@ -935,7 +990,7 @@ PAGES.my_report = function (m, pg, yr) {
       '<div class="card"><h2>Training hours per bulan</h2>' + bars(r.perBulan, function (x) { return Math.round(x.menit / 6) / 10; }, function (x) { return BULAN[+x.bulan.slice(5) - 1]; }, function (x) { return x.bulan === cur; }) + '</div>' +
       '<div class="card"><h2>Topik yang sudah diikuti</h2>' + (r.topik.length ? '<div class="tbl"><table><tr><th>Tanggal</th><th>Topik</th><th>Trainer</th><th>Durasi</th></tr>' + r.topik.map(function (t) { return '<tr><td>' + tgl(t.tanggal) + '</td><td>' + esc(t.judul) + (t.jenis === 'Impromptu' ? ' <span class="pill">impromptu</span>' : '') + (t.jenis === 'Hilton University' ? ' <span class="pill gold">Hilton University</span>' + (t.kode ? '<div class="muted">' + esc(t.kode) + '</div>' : '') : '') + '</td><td>' + (t.jenis === 'Hilton University' ? '<span class="muted">eLearning / HU</span>' : esc(t.trainer) + '<div class="muted">' + esc(t.trainerDept) + '</div>') + '</td><td>' + dur(t.durasi) + (t.estimasi ? '<div class="muted" title="Waktu tidak tercatat di Hilton University; memakai rata-rata kursus">estimasi</div>' : '') + '</td></tr>'; }).join('') + '</table></div>' : '<p class="muted">Belum ada training yang tercatat di tahun ini.</p>') + '</div>';
     $('#yr').onchange = function () { PAGES.my_report(m, pg, this.value); };
-  }).catch(function (e) { fail(e, m); });
+  }, function (e) { fail(e, m); });
 };
 
 /* ---------- Admin ---------- */
@@ -1154,7 +1209,7 @@ function csvDownload(rows, name) {
 
 /* ---------- Beranda ---------- */
 PAGES.home = function (m, pg, key) {
-  call('home', { periode: key }, { quiet: true }).then(function (h) {
+  callSWR('home', { periode: key }, function (h) {
     var u = S.boot.user, me = h.saya, tMin = h.target.jam * 60;
     var sel = '<select id="hp" style="width:auto">' + h.periods.map(function (k) { return '<option value="' + k + '"' + (k === h.key ? ' selected' : '') + '>' + esc(periodLabel(k)) + '</option>'; }).join('') + '</select>';
     var gap = Math.max(0, tMin - me.menit);
@@ -1190,12 +1245,12 @@ PAGES.home = function (m, pg, key) {
       jsHomeCards(h.jsc) + tren + '<div class="hgrid two">' + (perDept || '') + comp + '</div>';
     $('#hp').onchange = function () { PAGES.home(m, pg, this.value); };
     wireGo(m);
-  }).catch(function (e) { fail(e, m); });
+  }, function (e) { fail(e, m); });
 };
 
 /* ---------- Mandatory Training (karyawan) ---------- */
 PAGES.my_modules = function (m, pg) {
-  call('myModules', {}, { quiet: true }).then(function (d) { renderMyModules(m, pg, d); }).catch(function (e) { fail(e, m); });
+  callSWR('myModules', {}, function (d) { renderMyModules(m, pg, d); }, function (e) { fail(e, m); });
 };
 function renderMyModules(m, pg, d) {
     var F = S.mmF = S.mmF || { s: 'all', src: '' };
@@ -1240,7 +1295,7 @@ function renderMyModules(m, pg, d) {
 /* ---------- Kepatuhan (Leaders / GM / Admin) ---------- */
 PAGES.compliance = function (m, pg, f) {
   f = f || S.cmpF || { dept: '', mod: '', st: '', q: '', src: '' }; S.cmpF = f;
-  call('compliance', { dept: f.dept }, { quiet: true }).then(function (d) { renderCompliance(m, pg, d, f); }).catch(function (e) { fail(e, m); });
+  callSWR('compliance', { dept: f.dept }, function (d) { renderCompliance(m, pg, d, f); }, function (e) { fail(e, m); });
 };
 function renderCompliance(m, pg, d0, f) {
   var srcs = srcList(d0.modules);
@@ -1949,7 +2004,7 @@ function jsOpenSession(m, pg, sid, backLabel, backFn) {
 
 /* ---------- Team Member / Internship: Job Skill Checklist ---------- */
 PAGES.jsc = function (m, pg) {
-  call('jscMine', {}, { quiet: true }).then(function (d) { renderJsc(m, pg, d); }).catch(function (e) { fail(e, m); });
+  callSWR('jscMine', {}, function (d) { renderJsc(m, pg, d); }, function (e) { fail(e, m); });
 };
 function renderJsc(m, pg, d) {
   var T = S.jsT = S.jsT || { tab: 'mine', sid: '' };
@@ -2024,7 +2079,7 @@ function jsOpenModal(t, people, done) {
 }
 PAGES.jsc_team = function (m, pg, f) {
   f = f || S.jtF || { dept: '', st: '', q: '' }; S.jtF = f;
-  call('jscTeam', { dept: f.dept }, { quiet: true }).then(function (t) {
+  callSWR('jscTeam', { dept: f.dept }, function (t) {
     f.dept = t.dept;
     var c = t.counts, sel = {};
     var pri = { 'Menunggu Validasi Akhir': 0, 'Berjalan': 1, 'Perlu mentor': 2, 'Selesai': 3 };
@@ -2063,7 +2118,7 @@ PAGES.jsc_team = function (m, pg, f) {
     $$('[data-p]', m).forEach(function (b) { b.onclick = function () { jsOpenModal(t, [byId[b.getAttribute('data-p')]], reload); }; });
     $$('[data-r]', m).forEach(function (b) { b.onclick = function () { var p = Object.assign({}, byId[b.getAttribute('data-r')]); jsOpenModal(t, [p], reload); }; });
     $$('[data-o]', m).forEach(function (b) { b.onclick = function () { jsOpenSession(m, pg, b.getAttribute('data-o'), 'Kembali ke daftar tim', reload); }; });
-  }).catch(function (e) { fail(e, m); });
+  }, function (e) { fail(e, m); });
 };
 function jsTip(s) { return s.jenis + ' · ' + s.posisiForm; }
 function uniqArr(a) { var s = {}; return a.filter(function (x) { if (s[x]) return false; s[x] = 1; return true; }); }
@@ -2078,7 +2133,7 @@ var JS_ACT = {
   tenggat: { t: 'Tenggat', d: 'Sesi yang terlambat atau tenggatnya dalam waktu dekat.', col: '#7d8ba3', b: 'Buka' },
 };
 PAGES.actions = function (m, pg) {
-  call('jscActions', {}, { quiet: true }).then(function (a) {
+  callSWR('jscActions', {}, function (a) {
     var groups = ['final', 'uji', 'setuju', 'mentor_ganti', 'mentor', 'tenggat'].filter(function (k) { return a.counts[k]; });
     var open = S.anOpen = S.anOpen || {};
     m.innerHTML = head(pg, pg.label, 'Hal-hal yang menunggu tindakan Anda karena berkaitan dengan validasi Team Member lain atau tenggat tertentu.') +
@@ -2105,7 +2160,7 @@ PAGES.actions = function (m, pg) {
         jsOpenSession(m, pg, x.sesi, 'Kembali ke Action Needed', back);
       };
     });
-  }).catch(function (e) { fail(e, m); });
+  }, function (e) { fail(e, m); });
 };
 
 /* ---------- Beranda (HOME-06) ---------- */
