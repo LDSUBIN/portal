@@ -2745,7 +2745,7 @@ var LNA_BANK = {
       { k: "ment", id: "Mentoring / buddy", en: "Mentoring / buddy system" }, { k: "cross", id: "Cross-training / rotasi", en: "Cross-training / job rotation" },
       { k: "acting", id: "Acting / relief role", en: "Acting or relief assignments" }, { k: "proj", id: "Penugasan proyek", en: "Project assignments" },
       { k: "hu", id: "Kurikulum Hilton University (mis. People Leader Essentials)", en: "Hilton University curriculum (e.g. People Leader Essentials)" },
-      { k: "tt", id: "Program Top Talent portal", en: "Top Talent programme" }, { k: "none", id: "Belum ada", en: "Nothing in place yet" }],
+      { k: "tt", id: "Program Top Talent portal", en: "Top Talent programme" }, { k: "none", ex: true, id: "Belum ada", en: "Nothing in place yet" }],
     partner: [
       { k: "idp", id: "Individual Development Plan bersama L&D", en: "Individual Development Plans with L&D" }, { k: "ws", id: "Workshop kepemimpinan", en: "Leadership workshops" },
       { k: "coach", id: "Sesi coaching rutin", en: "Regular coaching sessions" }, { k: "ttt", id: "Sertifikasi Departmental Trainer (TTT)", en: "Departmental Trainer certification (TTT)" },
@@ -3368,7 +3368,12 @@ function lnSugFill(w) {
   $$('.ln-sc', box).forEach(function (b) {
     b.onclick = function () {
       var tgt = lnTarget(t, b.getAttribute('data-n')), k = b.getAttribute('data-k');
-      if (b.getAttribute('data-m') === '1') { var cur = (tgt.get() || []).slice(), mx = +b.getAttribute('data-max'); if (mx && cur.length >= mx) return toast(L_('Maksimal') + ' ' + mx); cur.push(k); tgt.set(cur); }
+      if (b.getAttribute('data-m') === '1') {
+        var g0 = lnSugGroups(w.getAttribute('data-sg')).filter(function (x) { return x.n === b.getAttribute('data-n'); })[0];
+        var exk = g0 ? g0.opts.filter(function (o) { return o.ex; }).map(function (o) { return o.k; }) : [];
+        var cur = (tgt.get() || []).filter(function (x) { return exk.indexOf(x) < 0; }), mx = +b.getAttribute('data-max');   // saran melepas pilihan penetral
+        if (mx && cur.length >= mx) return toast(L_('Maksimal') + ' ' + mx); cur.push(k); tgt.set(cur);
+      }
       else tgt.set(k);
       lnChanged(true);
     };
