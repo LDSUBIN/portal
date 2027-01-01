@@ -184,7 +184,7 @@ var TX = {
     kTot: 'Total jam belajar', kTotS: function (a, b) { return 'Offline ' + a + ' · Hilton University ' + b; },
     kAvg: 'Rata-rata per Team Member', kAvgS: function (t, p) { return p + '% dari target ' + t + ' jam/tahun'; },
     kReach: 'Team Member terlatih', kReachS: function (a, b) { return a + ' dari ' + b + ' Team Member aktif'; },
-    kSes: 'Sesi & kursus', kSesS: function (a, b) { return a + ' sesi departemen · ' + b + ' kursus online selesai'; },
+    kSes: 'Sesi & kursus', kSesS: function (a, b, c) { return a + ' sesi departemen · ' + b + ' kursus online selesai' + (c ? ' · ' + c + ' kelas tatap muka' : ''); },
     mine: 'Kartu Belajar Saya', mineS: 'hanya terlihat oleh Anda', mJam: 'Jam belajar', mOff: 'Offline', mOn: 'Hilton University', mMod: 'Sesi + kursus', mBln: 'Bulan aktif', mRank: function (r, n) { return 'Peringkat jam #' + r + ' dari ' + n; }, mNone: 'Belum ada jam belajar tercatat untuk Anda pada tahun ini.',
     mTarget: function (p, t) { return p + '% dari target ' + t + ' jam'; },
     sec2: 'Scorecard', sec2S: 'angka kunci tahun ini', gEff: 'Jangkauan', gQual: 'Kualitas & kepatuhan', gDel: 'Penyampaian',
@@ -209,8 +209,9 @@ var TX = {
     secS: 'Peserta di luar peringkat', secSS: 'masuk total hotel, tidak ikut peringkat & award', sO: 'Outsource', sM: 'Sudah keluar', sB: 'Belum tertaut ke portal', people: 'orang',
     secN: 'Catatan data & metodologi', secNS: 'dibaca sebelum memakai angka', prio: 'Prioritas 2027',
     q: [
-      ['h', 'Tinggi', function (D) { return 'Jam Hilton University: dari laporan Hilton University yang diimpor ke portal (aturan jam sama dengan Beranda: maks. 240 menit per kursus; durasi kosong = median kursus).'; }],
+      ['h', 'Tinggi', function (D) { return 'Jam Hilton University: dari laporan Hilton University yang diimpor ke portal (aturan jam sama dengan Beranda: maks. 240 menit per kursus; durasi kosong = median kursus). Kursus yang ditandai kelas tatap muka tidak dihitung lagi sebagai jam online.'; }],
       ['h', 'Tinggi', function (D) { return 'Kepatuhan modul wajib: mesin kepatuhan portal (sama dengan menu Kepatuhan Modul Wajib).'; }],
+      ['m', 'Sedang', function (D) { var h = D.hotel; if (!h.kelas) return ''; var top = (D.kelas || []).slice(0, 4).map(function (x) { return x.t + ' (' + nf(x.n, 0) + ')'; }).join(', '); return 'Kelas tatap muka yang dicatat di Hilton University dan New Hire Orientation: ' + nf(h.kelas, 0) + ' penyelesaian oleh ' + nf(h.kelasOrang, 0) + ' Team Member, ' + nf(h.kelasJam) + ' jam, dihitung di sisi Offline dengan durasi standar per kursus (Sheet olahan, kolom Tatap muka) dan sebagai modul. Terbanyak: ' + top + '.'; }],
       ['m', 'Sedang', function (D) { return 'Jam offline per orang: matriks peserta pada Training Attendance Record manual (daftar hadir kertas, diketik ulang admin). Belum ada verifikasi QR; mulai 2027 setiap sesi dicatat lewat QR portal.'; }],
       ['m', 'Sedang', function (D) { return 'Pembersihan: durasi 0,3 dibaca 30 menit dan 0,45 dibaca 45 menit; sheet Executive Office & Rooms Februari–September (salinan 2025) dan baris rekap bertanggal di luar ' + D.tahun + ' dikeluarkan; ' + D.hotel.sesiDup + ' sesi lintas departemen yang tercatat ganda dihitung sekali.'; }],
       ['m', 'Sedang', function (D) { return 'Nama: ' + D.kualitas.tertaut + ' nama daftar hadir tertaut ke Team Member portal (' + D.kualitas.persis + ' cocok persis, ' + D.kualitas.diperiksa + ' dipilih saat pemeriksaan). ' + D.sep.BELUM.n + ' nama (' + nf(D.sep.BELUM.jam) + ' jam) belum tertaut.'; }],
@@ -236,7 +237,7 @@ var TX = {
     kTot: 'Total learning hours', kTotS: function (a, b) { return 'Offline ' + a + ' · Hilton University ' + b; },
     kAvg: 'Average per Team Member', kAvgS: function (t, p) { return p + '% of the ' + t + '-hour annual target'; },
     kReach: 'Team Members trained', kReachS: function (a, b) { return a + ' of ' + b + ' active Team Members'; },
-    kSes: 'Sessions & courses', kSesS: function (a, b) { return a + ' departmental sessions · ' + b + ' online completions'; },
+    kSes: 'Sessions & courses', kSesS: function (a, b, c) { return a + ' departmental sessions · ' + b + ' online completions' + (c ? ' · ' + c + ' face-to-face classes' : ''); },
     mine: 'My Learning Card', mineS: 'visible to you only', mJam: 'Learning hours', mOff: 'Offline', mOn: 'Hilton University', mMod: 'Sessions + courses', mBln: 'Active months', mRank: function (r, n) { return 'Hours rank #' + r + ' of ' + n; }, mNone: 'No learning hours have been recorded for you this year yet.',
     mTarget: function (p, t) { return p + '% of the ' + t + '-hour target'; },
     sec2: 'Scorecard', sec2S: 'this year\'s key figures', gEff: 'Reach', gQual: 'Quality & compliance', gDel: 'Delivery',
@@ -261,8 +262,9 @@ var TX = {
     secS: 'Learners outside the ranking', secSS: 'counted in the hotel total, not ranked or awarded', sO: 'Outsourced', sM: 'Former staff', sB: 'Not yet linked to the portal', people: 'people',
     secN: 'Data notes & methodology', secNS: 'read before using the figures', prio: '2027 priorities',
     q: [
-      ['h', 'High', function (D) { return 'Hilton University hours: from the Hilton University reports imported into the portal (same hour rules as the Home page: max. 240 minutes per course; a blank duration = the course median).'; }],
+      ['h', 'High', function (D) { return 'Hilton University hours: from the Hilton University reports imported into the portal (same hour rules as the Home page: max. 240 minutes per course; a blank duration = the course median). Courses marked as face-to-face classes are not counted again as online hours.'; }],
       ['h', 'High', function (D) { return 'Mandatory training compliance: the portal compliance engine (same as the Mandatory Module Compliance menu).'; }],
+      ['m', 'Medium', function (D) { var h = D.hotel; if (!h.kelas) return ''; var top = (D.kelas || []).slice(0, 4).map(function (x) { return x.t + ' (' + nf(x.n, 0) + ')'; }).join(', '); return 'Face-to-face classes recorded on Hilton University and New Hire Orientation: ' + nf(h.kelas, 0) + ' completions by ' + nf(h.kelasOrang, 0) + ' Team Members, ' + nf(h.kelasJam) + ' hours, counted on the Offline side with a standard duration per course (staging sheet, Tatap muka column) and as modules. Most attended: ' + top + '.'; }],
       ['m', 'Medium', function (D) { return 'Offline hours per person: participant matrix of the manual Training Attendance Record (paper sign-in sheets re-typed by the admin). Not QR-verified; from 2027 every session is recorded through the portal QR.'; }],
       ['m', 'Medium', function (D) { return 'Cleaning: a duration of 0.3 is read as 30 minutes and 0.45 as 45 minutes; the Executive Office & Rooms sheets for February–September (a 2025 copy) and recap rows dated outside ' + D.tahun + ' are excluded; ' + D.hotel.sesiDup + ' cross-department sessions recorded twice are counted once.'; }],
       ['m', 'Medium', function (D) { return 'Names: ' + D.kualitas.tertaut + ' sign-in names are linked to portal Team Members (' + D.kualitas.persis + ' exact matches, ' + D.kualitas.diperiksa + ' chosen during review). ' + D.sep.BELUM.n + ' names (' + nf(D.sep.BELUM.jam) + ' hours) are not linked yet.'; }],
@@ -370,7 +372,7 @@ function blocks() {
   out.push({ h: '<div class="kpis"><div class="kpi ring">' + ring(S.pctTarget, 78) + '<div><small>' + L.kAvg + '</small><b>' + nf(S.avg) + '<i> ' + L.unit.jam + '</i></b><span>' + L.kAvgS(tg.jam, S.pctTarget) + '</span></div></div>' +
     '<div class="kpi"><small>' + L.kTot + '</small><b>' + nf(S.jam, 0) + '</b><span>' + L.kTotS(nf(S.off, 0), nf(S.on, 0)) + '</span></div>' +
     '<div class="kpi"><small>' + L.kReach + '</small><b>' + S.pctT + '%</b><span>' + L.kReachS(S.terlatih, S.tm) + '</span></div>' +
-    '<div class="kpi"><small>' + L.kSes + '</small><b>' + nf(h.sesi, 0) + '<i> · ' + nf(h.onSelesai, 0) + '</i></b><span>' + L.kSesS(nf(h.sesi, 0), nf(h.onSelesai, 0)) + '</span></div></div>' });
+    '<div class="kpi"><small>' + L.kSes + '</small><b>' + nf(h.sesi, 0) + '<i> · ' + nf(h.onSelesai, 0) + '</i></b><span>' + L.kSesS(nf(h.sesi, 0), nf(h.onSelesai, 0), h.kelas ? nf(h.kelas, 0) : '') + '</span></div></div>' });
   // my card
   if (D.saya || D.akses === 'pribadi') {
     var m = D.saya;
@@ -453,7 +455,7 @@ function blocks() {
     '<div class="kpi"><small>' + L.sO + '</small><b>' + nf(sp.OUTSOURCE.jam, 0) + '<i> ' + L.unit.jam + '</i></b><span>' + sp.OUTSOURCE.n + ' ' + L.people + '</span></div>' +
     '<div class="kpi"><small>' + L.sM + '</small><b>' + nf(sp.MANTAN.jam + (sp.MANTAN.jamOn || 0), 0) + '<i> ' + L.unit.jam + '</i></b><span>' + sp.MANTAN.n + ' ' + L.people + ' (offline) · ' + nf(sp.MANTAN.jamOn || 0, 0) + ' online</span></div>' +
     '<div class="kpi"><small>' + L.sB + '</small><b>' + nf(sp.BELUM.jam, 0) + '<i> ' + L.unit.jam + '</i></b><span>' + sp.BELUM.n + ' ' + L.people + '</span></div></div></div>' });
-  out.push({ h: '<div class="sec"><h2 class="h2">' + L.secN + ' <small>' + L.secNS + '</small></h2><div class="card qn">' + L.q.map(function (x) { return '<div class="qi"><i class="' + x[0] + '">' + x[1] + '</i><span>' + esc(x[2](D)) + '</span></div>'; }).join('') + '</div></div>' });
+  out.push({ h: '<div class="sec"><h2 class="h2">' + L.secN + ' <small>' + L.secNS + '</small></h2><div class="card qn">' + L.q.map(function (x) { var t = x[2](D); return t ? '<div class="qi"><i class="' + x[0] + '">' + x[1] + '</i><span>' + esc(t) + '</span></div>' : ''; }).join('') + '</div></div>' });
   if (N.prioritas && !DEPT) out.push({ h: '<div class="sec"><h2 class="h2">' + L.prio + drf('prioritas') + ' ' + edit('prioritas') + '</h2><div class="sum">' + esc(T(N.prioritas)) + '</div></div>' });
   else if (D.admin && !DEPT) out.push({ h: '<div class="sec"><h2 class="h2">' + L.prio + ' ' + edit('prioritas') + '</h2></div>' });
   if (D.admin && !DEPT && !st.length) out.push({ h: '<div class="sec"><h2 class="h2">' + L.sec9 + ' ' + edit('cerita1') + edit('cerita2') + edit('cerita3') + '</h2></div>' });
