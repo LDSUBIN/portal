@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<script>window.API_URL = "https://script.google.com/macros/s/AKfycbwkq1FZZ_bCitFwDcqORHk8n6BqAFF8l0VMgIX3c5g4MASvbc06la_lI36seHys7cVDNQ/exec";</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Training Report</title>
+<!--
+  Training Report (TR-01..TR-08) — static page /training-report/?lang=id|en  (built by build_static.py → web/training-report/index.html)
+  - Reads the portal session (localStorage 'ld_token', same origin) and calls route tyReport; the server filters by role (TR-04).
+  - A4 pages laid out on screen = PDF preview; "Unduh PDF" prints them. Every text is in ONE language (ID or EN).
+  - Admin: re-import, confirm/replace award nominees, edit narratives. Posters: 2 PNGs (1080 × 1350 × 2) via html-to-image (loaded on demand).
+  - Style follows the L&D Management Recruitment Report (Eza's reference). Decisions: research/training-report-2026/KEPUTUSAN.md.
+-->
+<style>
+@font-face{font-family:'PSans';src:url(jakarta.woff2) format('woff2');font-weight:200 800;font-display:block}
+:root{--ink:#14213d;--ink2:#46506a;--mut:#7a8299;--line:#e4e7ef;--bg:#f4f6fa;--navy:#1f3a5f;--navy2:#2c5282;--gold:#b08d57;--gold2:#d9c29b;--ok:#1f8a5b;--warn:#b7791f;--bad:#c0392b;--on:#2c7a7b;--off:#1f3a5f}
+*{box-sizing:border-box}
+html,body{margin:0;background:#dfe4ec;font-family:'PSans',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:#14213d;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.bar b{font-size:14px;margin-right:auto}.bar a,.bar button,.bar select{font:600 13px 'PSans',system-ui,sans-serif;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;text-decoration:none}
+.bar select option{color:#14213d}
+.bar .on{background:#fff;color:#14213d;border-color:#fff}.bar .pri{background:var(--gold);border-color:var(--gold);color:#fff}
+.bar .lg{display:flex;border:1px solid rgba(255,255,255,.28);border-radius:10px;overflow:hidden}.bar .lg button{border:0;border-radius:0}
+.bar button:disabled{opacity:.55;cursor:wait}
+.menu{position:relative}.menu .dd{display:none;position:absolute;right:0;top:40px;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:6px;min-width:230px;z-index:9}
+.menu.open .dd{display:block}.menu .dd button{display:block;width:100%;text-align:left;color:var(--ink);border:0;border-radius:8px;padding:9px 12px;background:#fff}.menu .dd button:hover{background:#f1f4f9}
+.menu .dd small{display:block;font-weight:500;color:var(--mut);font-size:11px}
+.msg{max-width:560px;margin:60px auto;background:#fff;border-radius:16px;padding:24px;text-align:center;color:var(--ink2);line-height:1.5}
+.pages{display:flex;flex-direction:column;align-items:center;gap:18px;padding:18px 0 40px}
+.page{position:relative;width:794px;height:1123px;background:#fff;box-shadow:0 6px 24px rgba(20,33,61,.16);overflow:hidden;flex:none}
+.pb{position:absolute;left:44px;right:44px;top:44px;bottom:64px;display:flex;flex-direction:column;gap:13px}.pb>*{flex:none}
+.p1 .pb{top:166px}
+.ft{position:absolute;left:44px;right:44px;bottom:22px;display:flex;justify-content:space-between;gap:12px;font-size:9.5px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px}
+.ft b{color:var(--ink2);font-weight:650}.ft span:last-child{white-space:nowrap}
+.hd{position:absolute;left:0;right:0;top:0;height:146px;background:linear-gradient(120deg,#14213d 0%,#1f3a5f 62%,#2c5282 100%);color:#fff;padding:22px 44px 0;display:flex;gap:26px;align-items:flex-start}
+.hd:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--gold),#e8d3ad,var(--gold))}
+.hd .rip{position:absolute;inset:0;background:repeating-radial-gradient(circle at 105% -20%,rgba(255,255,255,.06) 0 1px,transparent 1px 26px);pointer-events:none}
+.hd img{height:84px;width:auto;flex:none;position:relative}
+.hd .tx{position:relative;flex:1;min-width:0;padding-top:4px}
+.hd .k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);font-weight:700}
+.hd h1{margin:4px 0 3px;font-size:26px;line-height:1.15;font-weight:750;letter-spacing:-.01em}
+.hd .sub{font-size:12.5px;color:#d7e0ee;line-height:1.45}
+.hd .st{position:absolute;right:44px;top:22px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+.upd{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:space-between;background:#f7f3ec;border:1px solid #eadfcb;border-radius:12px;padding:9px 14px;font-size:11px;color:#6b5434}
+.upd b{color:#4a3a22;font-weight:700}
+.sec{display:flex;flex-direction:column;gap:8px}
+.h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;margin:0;font-size:14.5px;font-weight:750;color:var(--navy)}
+.h2:before{content:"";width:4px;height:14px;border-radius:2px;background:var(--gold);align-self:center;flex:none}
+.h2 small{font-size:10.5px;font-weight:500;color:var(--mut)}.h2 .no{color:var(--gold);font-weight:800}
+.sum{background:linear-gradient(180deg,#f4f7fb,#fff);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:12px;padding:12px 16px;font-size:12px;line-height:1.6;color:var(--ink2);white-space:pre-line}
+.sum b{color:var(--ink)}.sum .sig{display:block;margin-top:6px;font-size:10.5px;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:10px}.kpis.k4{grid-template-columns:repeat(4,1fr)}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:11px 13px;display:flex;flex-direction:column;gap:2px;background:#fff;min-width:0}
+.kpi small{font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:650}
+.kpi b{font-size:24px;line-height:1.1;font-weight:750;color:var(--ink)}.kpi b i{font-style:normal;font-size:13px;color:var(--mut);font-weight:600}
+.kpi span{font-size:10px;color:var(--ink2);line-height:1.35}
+.kpi.ring{flex-direction:row;align-items:center;gap:12px;background:#14213d;border-color:#14213d;color:#fff}.kpi.ring>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kpi.ring small{color:var(--gold2)}.kpi.ring b{color:#fff}.kpi.ring span{color:#cfd8e6}
+.grp{font-size:9.5px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:2px 0 -4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.w60{grid-template-columns:1.35fr 1fr}
+.card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+.bar2{height:11px;border-radius:6px;background:#eef1f6;overflow:hidden;position:relative;display:flex}.bar2 u{display:block;height:100%}
+.bar2 .tg{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--bad)}
+.leg{display:flex;gap:12px;font-size:9.5px;color:var(--mut);flex-wrap:wrap}.leg span{display:flex;gap:4px;align-items:center}.leg i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.note{font-size:9.5px;color:var(--ink2);margin-top:4px;line-height:1.45}
+table.pt{width:100%;border-collapse:separate;border-spacing:0;font-size:10.5px}
+.pt th{font-size:8.8px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:700;text-align:right;padding:6px 6px;border-bottom:1.5px solid var(--navy);vertical-align:bottom}
+.pt th.l,.pt td.l{text-align:left}
+.pt td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;color:var(--ink2);white-space:nowrap}
+.pt td.n{text-align:left;color:var(--ink);font-weight:650;white-space:normal}.pt td.n small{display:block;font-weight:500;color:var(--mut);font-size:9px}
+.pt td.t{font-weight:750;color:var(--ink)}.pt tr.me td{background:#fff8e8}.pt tr.dg td{background:#f6f8fb}
+.pt td .bar2{width:90px;display:inline-flex;vertical-align:middle;height:8px}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:9.5px;font-weight:700;white-space:nowrap}
+.pill.ok{background:#e6f4ec;color:#17603f}.pill.go{background:#e8eef8;color:#1f3a5f}.pill.no{background:#fdecea;color:#9b2c1f}.pill.na{background:#f1f3f7;color:#64748b}.pill.gd{background:#f7efe1;color:#7a5a24}
+/* charts */
+.mb{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:128px;padding-top:6px}
+.mb div{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;position:relative}
+.mb u{display:block;border-radius:3px 3px 0 0}.mb u+u{border-radius:0}
+.mb em{position:static;order:-1;margin-bottom:2px;text-align:center;font-style:normal;font-size:8.5px;color:var(--ink2);font-weight:700}
+.mbl{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;font-size:8.5px;color:var(--mut);text-align:center;margin-top:3px}
+.hm{width:100%;border-collapse:separate;border-spacing:2px;font-size:9px}.hm th{font-weight:650;color:var(--mut);font-size:8.5px}.hm th.l{text-align:left;white-space:nowrap;color:var(--ink);font-size:9.5px;padding-right:4px}
+.hm td{height:20px;text-align:center;border-radius:4px;font-weight:700;color:#14213d}.hm td.x{color:#fff}.hm tr.sel th.l{color:var(--gold)}
+.dn{display:flex;gap:14px;align-items:center}.dn ul{list-style:none;margin:0;padding:0;font-size:11px;display:flex;flex-direction:column;gap:6px}.dn li b{display:block;font-size:16px}
+.cr{display:grid;grid-template-columns:150px 1fr 78px;gap:8px;align-items:center;font-size:10.5px;padding:3px 0}.cr em{font-style:normal;text-align:right;font-weight:700;color:var(--ink)}.cr em i{font-style:normal;color:var(--mut);font-weight:500;font-size:9px;display:block}
+.lr{display:grid;grid-template-columns:112px 1fr 96px;gap:8px;align-items:center;font-size:10.5px;padding:3px 0}.lr b{font-weight:700}.lr em{font-style:normal;text-align:right;color:var(--ink2);font-size:10px}.lr em b{color:var(--ink);font-size:11px}
+.lr.sel b{color:var(--gold)}
+/* awards */
+.aw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ac{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;background:linear-gradient(180deg,#fffdf8,#fff)}
+.ac h3{margin:0;font-size:11.5px;color:var(--navy);display:flex;align-items:center;gap:7px}.ac h3 i{font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.04em;color:#fff;background:linear-gradient(135deg,var(--gold),#8a6a36);border-radius:6px;padding:3px 5px}
+.ac .d{font-size:9.5px;color:var(--mut);line-height:1.35}
+.wr{display:grid;grid-template-columns:20px 1fr auto auto;gap:6px;align-items:center;font-size:10.5px}.wr .r{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff;background:var(--gold)}
+.wr .r.r2{background:#8a94a6}.wr .r.r3{background:#b7794a}.wr b{display:block;font-weight:700;color:var(--ink);line-height:1.2;font-size:10px}.wr small{display:block;color:var(--mut);font-size:9px}.wr em{font-style:normal;font-weight:700;color:var(--ink);white-space:nowrap}
+.wr .st{display:flex;gap:3px;align-items:center;justify-content:flex-end}.wr .st .pill{padding:1px 6px;font-size:8.5px}
+.act.ic{padding:2px 6px;min-width:22px}
+.act{font:600 10px 'PSans',system-ui,sans-serif;border:1px solid var(--navy);color:var(--navy);background:#fff;border-radius:8px;padding:3px 8px;cursor:pointer}
+.act.pri{background:var(--navy);color:#fff}.act.red{border-color:var(--bad);color:var(--bad)}
+.chg{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 14px}.chg .wr{grid-template-columns:1fr auto}
+.emp{font-size:10.5px;color:var(--mut);padding:4px 0}
+.qn{display:flex;flex-direction:column;gap:6px}.qi{display:flex;gap:9px;align-items:flex-start;font-size:10.5px;line-height:1.45;color:var(--ink2)}
+.qi i{flex:none;min-width:58px;text-align:center;border-radius:999px;font-style:normal;font-size:9px;font-weight:800;padding:2px 6px;margin-top:1px}
+.qi i.h{background:#e6f4ec;color:#17603f}.qi i.m{background:#fdf3e1;color:#8a5a12}.qi i.l{background:#fdecea;color:#9b2c1f}
+.story{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.story div{border-radius:12px;background:#f6f8fb;padding:10px 12px;font-size:10.5px;line-height:1.5;color:var(--ink2)}
+.story b{display:block;color:var(--navy);font-size:11.5px;margin-bottom:3px}
+.edit{float:right;font:600 10px 'PSans',system-ui,sans-serif;border:1px dashed var(--gold);color:#7a5a24;background:#fffaf0;border-radius:8px;padding:2px 8px;cursor:pointer;margin-left:6px}
+.drf{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8a5a12;background:#fdf3e1;border-radius:6px;padding:1px 6px;margin-left:6px}
+.card.me{border-color:var(--gold);background:linear-gradient(180deg,#fffaf0,#fff)}
+.mine{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.mine div{font-size:9.5px;color:var(--mut)}.mine b{display:block;font-size:17px;color:var(--ink)}
+/* modal */
+.mod{position:fixed;inset:0;background:rgba(20,33,61,.55);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.mod .bx{background:#fff;border-radius:16px;padding:18px;width:min(640px,100%);max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.mod h3{margin:0;color:var(--navy)}.mod label{font-size:12px;font-weight:650;color:var(--ink2);display:flex;flex-direction:column;gap:4px}
+.mod textarea,.mod select,.mod input{font:13px 'PSans',system-ui,sans-serif;border:1px solid #cdd4e0;border-radius:10px;padding:8px 10px;width:100%}
+.mod textarea{min-height:110px}.mod .row{display:flex;gap:8px;justify-content:flex-end}.mod .row button{font:650 13px 'PSans',system-ui,sans-serif;border-radius:10px;padding:9px 14px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.mod .row .pri{background:var(--navy);color:#fff}.mod .err{color:var(--bad);font-size:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#14213d;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+/* posters (1080 × 1350) */
+#pst{position:fixed;left:-20000px;top:0}
+.ps{width:1080px;height:1350px;position:relative;overflow:hidden;background:#fff;font-family:'PSans',system-ui,sans-serif;color:#14213d}
+.ps .top{position:absolute;left:0;right:0;top:0;height:372px;background:linear-gradient(135deg,#14213d 0%,#1f3a5f 60%,#2c5282 100%);color:#fff;padding:54px 72px}
+.ps .top:after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,var(--gold),#e8d3ad,var(--gold))}
+.ps .rip{position:absolute;inset:0;background:repeating-radial-gradient(circle at 110% -30%,rgba(255,255,255,.07) 0 2px,transparent 2px 46px)}
+.ps .top img{position:absolute;right:72px;top:56px;height:150px}
+.ps .kk{font-size:24px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);font-weight:750;position:relative}
+.ps h1{font-size:88px;line-height:.98;margin:14px 0 0;font-weight:800;letter-spacing:-.02em;position:relative}
+.ps h1 span{color:var(--gold2)}
+.ps .sb{font-size:24px;color:#d7e0ee;margin-top:14px;position:relative}
+.ps .body{position:absolute;left:72px;right:72px;top:412px;bottom:112px;display:flex;flex-direction:column;gap:20px}
+.ps .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}
+.ps .big{font-size:128px;font-weight:800;line-height:.9;color:#14213d;letter-spacing:-.03em}.ps .big small{display:block;font-size:23px;font-weight:650;color:#7a8299;letter-spacing:0;margin-top:14px;line-height:1.3}
+.ps .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ps .g3 div,.ps .g2 div{border-radius:24px;background:#f4f6fa;padding:18px 22px}.ps .g3 b,.ps .g2 b{display:block;font-size:48px;font-weight:800;line-height:1}.ps .g3 span,.ps .g2 span{font-size:21px;color:#46506a;display:block;margin-top:8px;line-height:1.25}
+.ps .g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ps .mbp{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;align-items:end;height:124px}.ps .mbp div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}.ps .mbp u{display:block;border-radius:6px 6px 0 0}
+.ps .mbl{font-size:17px;gap:10px;margin-top:6px}
+.ps .foot{position:absolute;left:72px;right:72px;bottom:44px;display:flex;justify-content:space-between;align-items:center;font-size:19px;color:#7a8299;border-top:2px solid #e4e7ef;padding-top:18px}
+.ps .foot b{color:#14213d}
+.ps .wn{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ps .wc{border-radius:22px;background:linear-gradient(180deg,#fffaf0,#fff);border:2px solid #eadfcb;padding:16px 18px}
+.ps .wc h3{margin:0 0 8px;font-size:19px;color:#1f3a5f;letter-spacing:.02em;display:flex;gap:12px;align-items:center}.ps .wc h3 i{font-style:normal;font-size:14px;font-weight:800;color:#fff;background:linear-gradient(135deg,#b08d57,#8a6a36);border-radius:8px;padding:5px 8px}
+.ps .wc p{margin:7px 0;font-size:19px;line-height:1.2;display:flex;gap:10px;align-items:baseline}.ps .wc p i{font-style:normal;font-weight:800;color:#b08d57;width:18px;flex:none}
+.ps .wc p small{color:#7a8299;font-size:14.5px;display:block}
+.ps .wc.cw{grid-column:span 3}
+.ps .ch{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;font-size:17px;line-height:1.3}.ps .ch p{margin:0;display:block}.ps .ch b{color:#1f3a5f}
+@media(max-width:820px){.pages{zoom:calc(100vw / 820px)}}
+@page{size:A4;margin:0}
+@media print{
+  html,body{background:#fff}.bar,.edit,.act,.toast,.mod{display:none!important}.pages{padding:0;gap:0;zoom:1!important;display:block}
+  .page{box-shadow:none;width:210mm;height:297mm;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page:last-child{page-break-after:auto;break-after:auto}
+}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"><b id="bt">Training Report</b></div>
+<div id="out"><div class="msg">Menyiapkan laporan…</div></div>
+<div id="pst" aria-hidden="true"></div>
+<script>
+(function () {
+var $ = function (id) { return document.getElementById(id); };
+var Q = new URLSearchParams(location.search);
+var LANG = Q.get('lang') === 'en' || Q.get('lang') === 'id' ? Q.get('lang') : (function () { try { return localStorage.getItem('ld_lang') === 'en' ? 'en' : 'id'; } catch (e) { return 'id'; } })();
+var TOKEN = ''; try { TOKEN = localStorage.getItem('ld_token') || ''; } catch (e) {}
+var DATA = null, DEPT = Q.get('dept') || '';
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+/* ---------- texts ---------- */
+var CAT_EN = { 'Brand & Service': 'Brand & Service', 'Keterampilan Teknis Departemen': 'Departmental Technical Skills', 'Keselamatan, Keamanan & Kepatuhan': 'Safety, Security & Compliance', 'Kepemimpinan & Pengembangan Diri': 'Leadership & Personal Growth', 'Orientasi & Onboarding': 'Orientation & Onboarding', 'Sistem & Digital': 'Systems & Digital', 'Tanpa topik': 'No topic recorded' };
+var CAT_C = { 'Brand & Service': '#1f3a5f', 'Keterampilan Teknis Departemen': '#2c7a7b', 'Keselamatan, Keamanan & Kepatuhan': '#c0392b', 'Kepemimpinan & Pengembangan Diri': '#b08d57', 'Orientasi & Onboarding': '#6b8fc7', 'Sistem & Digital': '#7c3aed', 'Tanpa topik': '#b8bfcc' };
+var TX = {
+  id: {
+    doc: 'Training Report', back: '‹ Portal', dl: 'Unduh PDF', png: 'Poster PNG', pngBusy: 'Membuat PNG…', imp: 'Impor ulang', impBusy: 'Mengimpor…', allDept: 'Semua departemen',
+    pYear: 'Year in Learning', pYearS: 'Infografis angka kunci hotel', pAw: 'Learning Awards', pAwS: 'Pemenang yang sudah dikonfirmasi', pAwNone: 'Belum ada pemenang yang dikonfirmasi. Konfirmasi nominasi di bagian Learning Awards terlebih dahulu.',
+    login: 'Sesi portal tidak ditemukan. Masuk ke L&D Portal terlebih dahulu, lalu buka menu Information → Training Report.', openPortal: 'Buka portal',
+    empty: 'Data Training Report belum diimpor.', emptyAdm: 'Tekan "Impor ulang" untuk menghitung laporan dari Sheet olahan Training Attendance Record.',
+    kicker: 'Learning & Development · Laporan Tahunan', title: function (y) { return 'Training Report ' + y; }, sub: 'Training departemen (Training Attendance Record) + Hilton University',
+    period: function (a, b) { return 'Periode: offline Januari–' + a + ' · online Januari–' + b; }, access: { penuh: 'Laporan lengkap', departemen: 'Ringkasan + departemen Anda', pribadi: 'Ringkasan + kartu pribadi' },
+    updated: 'Diperbarui', by: 'Disusun oleh', conf: 'Internal', page: 'Halaman',
+    months: ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'], mon3: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+    days: ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', "Jum'at", 'Sabtu'], time: function (h, m) { return h + '.' + m + ' WIB'; },
+    s1: 'Sambutan General Manager', draft: 'Draf', edit: 'Edit',
+    kTot: 'Total jam belajar', kTotS: function (a, b) { return 'Offline ' + a + ' · Hilton University ' + b; },
+    kAvg: 'Rata-rata per Team Member', kAvgS: function (t, p) { return p + '% dari target ' + t + ' jam/tahun'; },
+    kReach: 'Team Member terlatih', kReachS: function (a, b) { return a + ' dari ' + b + ' Team Member aktif'; },
+    kSes: 'Sesi & kursus', kSesS: function (a, b) { return a + ' sesi departemen · ' + b + ' kursus online selesai'; },
+    mine: 'Kartu Belajar Saya', mineS: 'hanya terlihat oleh Anda', mJam: 'Jam belajar', mOff: 'Offline', mOn: 'Hilton University', mMod: 'Sesi + kursus', mBln: 'Bulan aktif', mRank: function (r, n) { return 'Peringkat jam #' + r + ' dari ' + n; }, mNone: 'Belum ada jam belajar tercatat untuk Anda pada tahun ini.',
+    mTarget: function (p, t) { return p + '% dari target ' + t + ' jam'; },
+    sec2: 'Scorecard', sec2S: 'angka kunci tahun ini', gEff: 'Jangkauan', gQual: 'Kualitas & kepatuhan', gDel: 'Penyampaian',
+    c1: 'TM mencapai target', c1S: function (t) { return '≥ ' + t + ' jam setahun'; }, c2: 'Kepatuhan modul wajib', c2S: 'status saat laporan dibuat', c3: 'Porsi online', c3S: 'jam Hilton University', c4: 'Jam peserta (rekap)', c4S: 'durasi × peserta di rekap sesi',
+    c5: 'Departmental Trainer aktif', c5S: 'trainer internal tertaut portal', c6: 'Jam melatih DT', c6S: function (t) { return 'target ' + t + ' jam/trainer/tahun'; }, c7: 'Penyampaian internal', c7S: 'jam sesi oleh trainer hotel', c8: 'Topik offline', c8S: 'judul training berbeda',
+    sec3: 'Jangkauan sepanjang tahun', sec3S: 'jam belajar per bulan (offline + online) dan rata-rata jam per Team Member per departemen', lOff: 'Offline (departemen)', lOn: 'Hilton University', hm: 'Rata-rata jam per Team Member', hmNote: 'Warna lebih gelap = lebih banyak jam. Kosong = belum ada catatan. Desember offline belum diinput.',
+    sec4: 'Komposisi belajar', sec4S: 'offline vs online dan jenis training', mix: 'Offline vs online', cat: 'Per kategori (jam)', catNote: 'Offline = jam peserta di rekap sesi; online = jam Hilton University. Kategori dikelompokkan otomatis dari judul training dan dapat dikoreksi L&D.', topT: 'Topik offline dengan peserta terbanyak', colTopic: 'Topik', colSes: 'Sesi', colPes: 'Peserta',
+    sec5: 'Liga departemen', sec5S: function (t) { return 'rata-rata jam belajar per Team Member aktif · garis merah = target ' + t + ' jam'; }, colDept: 'Departemen', colTm: 'TM', colAvg: 'Jam/TM', colPct: '% target', colTrained: 'Terlatih', colHit: 'Capai target',
+    sec6: 'Jaringan Departmental Trainer', sec6S: 'jam melatih = durasi sesi (sesi lintas departemen dihitung sekali)', colTr: 'Trainer', colJam: 'Jam melatih', colJp: 'Jam peserta', colBln: 'Bulan', fac: 'Fasilitator hotel & eksternal', facS: 'L&D, GM, dan vendor/brand (tidak diperingkat)', unl: 'Nama trainer belum tertaut ke portal', unlS: 'diperiksa L&D di Sheet olahan',
+    jenis: { 'L&D': 'L&D', 'GM': 'GM', 'Eksternal': 'Eksternal', 'Departmental Trainer': 'Departmental Trainer' },
+    sec7: 'Kepatuhan training wajib', sec7S: function (n) { return 'status saat ini · ' + n + ' modul wajib aktif'; }, lowMods: 'Modul dengan kepatuhan terendah', colMod: 'Modul', colDone: 'Selesai',
+    sec8: 'Kepemimpinan & pengembangan', sec8S: 'leaders = Team Leader ke atas', p1: 'Leaders aktif', p2: 'Leaders dengan jam belajar', p3: 'Peserta kursus kepemimpinan online', p4: 'Jam kepemimpinan', p4S: function (a, b) { return 'offline ' + a + ' · online ' + b; }, progs: 'Program kepemimpinan offline terbanyak peserta',
+    sec9: 'Cerita dampak', sec10: 'Learning Awards ' , sec10S: 'nominasi dihitung otomatis; diumumkan setelah dikonfirmasi L&D', sec10Sp: 'pemenang yang sudah dikonfirmasi L&D',
+    aw: {
+      learner: ['Top Learner', 'jam belajar terbanyak (offline + online); minimal target tahunan', 'TL'], module: ['Top Module Achiever', 'sesi offline diikuti + kursus Hilton University berbeda yang selesai', 'MA'],
+      consistent: ['Consistent Learner', 'aktif belajar di ≥ 10 dari 12 bulan', 'CL'], trainer: ['Top Departmental Trainer', 'jam melatih terbanyak; minimal 6 sesi di 4 bulan berbeda', 'DT'],
+      champion: ['Learning Champion', 'jam belajar tertinggi di departemennya', 'LC'], department: ['Department of the Year', 'rata-rata jam per Team Member terhadap target (≥ 3 TM)', 'DY'] },
+    nom: 'Nominasi', win: 'Pemenang', none: 'Belum ada yang memenuhi syarat.', conf2: 'Konfirmasi', chg: 'Ganti…', cancel: 'Batalkan', confirmed: 'Dikonfirmasi', waiting: 'Menunggu konfirmasi', noWin: 'Pemenang akan diumumkan setelah dikonfirmasi L&D.',
+    tie: 'Tie-breaker: bulan aktif → keragaman kategori → kepatuhan modul wajib → bulan terakhir belajar paling awal.',
+    unit: { jam: 'jam', modul: 'modul', bulan: 'bulan', 'jam/TM': 'jam/TM' },
+    secP: 'Detail Team Member', secPS: function (d) { return d ? 'departemen ' + d : 'seluruh hotel (peringkat jam)'; }, colName: 'Nama', colOff: 'Offline', colOn: 'Online', colTot: 'Total', colMod2: 'Sesi+kursus', colCp: 'Kepatuhan',
+    secS: 'Peserta di luar peringkat', secSS: 'masuk total hotel, tidak ikut peringkat & award', sO: 'Outsource', sM: 'Sudah keluar', sB: 'Belum tertaut ke portal', people: 'orang',
+    secN: 'Catatan data & metodologi', secNS: 'dibaca sebelum memakai angka', prio: 'Prioritas 2027',
+    q: [
+      ['h', 'Tinggi', function (D) { return 'Jam Hilton University: dari laporan Hilton University yang diimpor ke portal (aturan jam sama dengan Beranda: maks. 240 menit per kursus; durasi kosong = median kursus).'; }],
+      ['h', 'Tinggi', function (D) { return 'Kepatuhan modul wajib: mesin kepatuhan portal (sama dengan menu Kepatuhan Modul Wajib).'; }],
+      ['m', 'Sedang', function (D) { return 'Jam offline per orang: matriks peserta pada Training Attendance Record manual (daftar hadir kertas, diketik ulang admin). Belum ada verifikasi QR; mulai 2027 setiap sesi dicatat lewat QR portal.'; }],
+      ['m', 'Sedang', function (D) { return 'Pembersihan: durasi 0,3 dibaca 30 menit dan 0,45 dibaca 45 menit; sheet Executive Office & Rooms Februari–September (salinan 2025) dan baris rekap bertanggal di luar ' + D.tahun + ' dikeluarkan; ' + D.hotel.sesiDup + ' sesi lintas departemen yang tercatat ganda dihitung sekali.'; }],
+      ['m', 'Sedang', function (D) { return 'Nama: ' + D.kualitas.tertaut + ' nama daftar hadir tertaut ke Team Member portal (' + D.kualitas.persis + ' cocok persis, ' + D.kualitas.diperiksa + ' dipilih saat pemeriksaan). ' + D.sep.BELUM.n + ' nama (' + nf(D.sep.BELUM.jam) + ' jam) belum tertaut.'; }],
+      ['l', 'Rendah', function (D) { return 'Kategori training dikelompokkan otomatis dari judul; ' + nf((D.kats.filter(function (k) { return k.k === 'Tanpa topik'; })[0] || { off: 0 }).off) + ' jam peserta offline tanpa judul topik. Jam peserta rekap (durasi × jumlah peserta) lebih besar dari jam matriks karena rekap juga menghitung peserta lintas departemen yang tidak tercatat di matriks.'; }],
+    ],
+    rank: function (n) { return '#' + n; }, pick: 'Pilih pemenang', reason: 'Alasan (wajib bila berbeda dari nominasi)', save: 'Simpan', close: 'Tutup', status: 'Status', approved: 'Disetujui (tampil untuk semua)', draftOpt: 'Draf (hanya Admin)', textId: 'Teks Bahasa Indonesia', textEn: 'Teks English',
+    nar: { sambutan: 'Sambutan General Manager', cerita1: 'Cerita dampak 1', cerita2: 'Cerita dampak 2', cerita3: 'Cerita dampak 3', prioritas: 'Prioritas 2027' },
+    impDone: function (r) { return 'Impor selesai: ' + nf(r.jam) + ' jam · ' + r.tm + ' TM aktif · ' + r.belum + ' nama belum tertaut.'; }, saved: 'Tersimpan.',
+    pTitle: 'Year in<br><span>Learning</span> ', pStat: function (y) { return 'DoubleTree by Hilton Surabaya · ' + y; }, pHours: 'jam belajar', pAvg: 'jam rata-rata per Team Member', pReach: 'Team Member terlatih', pSes: 'sesi training departemen', pHu: 'kursus Hilton University selesai', pDt: 'jam melatih Departmental Trainer', pTop: 'Departemen teladan', pCat: 'Kategori terbanyak', pMonth: 'Jam belajar per bulan',
+    awTitle: 'Learning<br><span>Awards</span> ', awSub: 'Terima kasih telah menjadikan belajar sebagai kebiasaan.', champ: 'Learning Champions',
+  },
+  en: {
+    doc: 'Training Report', back: '‹ Portal', dl: 'Download PDF', png: 'Poster PNG', pngBusy: 'Creating PNG…', imp: 'Re-import', impBusy: 'Importing…', allDept: 'All departments',
+    pYear: 'Year in Learning', pYearS: 'Infographic of the hotel key figures', pAw: 'Learning Awards', pAwS: 'Confirmed winners', pAwNone: 'No winner has been confirmed yet. Confirm the nominees in the Learning Awards section first.',
+    login: 'No portal session found. Sign in to the L&D Portal first, then open Information → Training Report.', openPortal: 'Open portal',
+    empty: 'The Training Report data has not been imported yet.', emptyAdm: 'Press "Re-import" to calculate the report from the Training Attendance Record staging sheet.',
+    kicker: 'Learning & Development · Annual Report', title: function (y) { return 'Training Report ' + y; }, sub: 'Departmental training (Training Attendance Record) + Hilton University',
+    period: function (a, b) { return 'Period: offline January–' + a + ' · online January–' + b; }, access: { penuh: 'Full report', departemen: 'Summary + your department', pribadi: 'Summary + personal card' },
+    updated: 'Updated', by: 'Prepared by', conf: 'Internal', page: 'Page',
+    months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], mon3: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], time: function (h, m) { return h + ':' + m + ' WIB'; },
+    s1: 'Message from the General Manager', draft: 'Draft', edit: 'Edit',
+    kTot: 'Total learning hours', kTotS: function (a, b) { return 'Offline ' + a + ' · Hilton University ' + b; },
+    kAvg: 'Average per Team Member', kAvgS: function (t, p) { return p + '% of the ' + t + '-hour annual target'; },
+    kReach: 'Team Members trained', kReachS: function (a, b) { return a + ' of ' + b + ' active Team Members'; },
+    kSes: 'Sessions & courses', kSesS: function (a, b) { return a + ' departmental sessions · ' + b + ' online completions'; },
+    mine: 'My Learning Card', mineS: 'visible to you only', mJam: 'Learning hours', mOff: 'Offline', mOn: 'Hilton University', mMod: 'Sessions + courses', mBln: 'Active months', mRank: function (r, n) { return 'Hours rank #' + r + ' of ' + n; }, mNone: 'No learning hours have been recorded for you this year yet.',
+    mTarget: function (p, t) { return p + '% of the ' + t + '-hour target'; },
+    sec2: 'Scorecard', sec2S: 'this year\'s key figures', gEff: 'Reach', gQual: 'Quality & compliance', gDel: 'Delivery',
+    c1: 'TMs meeting the target', c1S: function (t) { return '≥ ' + t + ' hours a year'; }, c2: 'Mandatory training compliance', c2S: 'status when the report was built', c3: 'Online share', c3S: 'Hilton University hours', c4: 'Learner-hours (recap)', c4S: 'duration × attendees in the session recap',
+    c5: 'Active Departmental Trainers', c5S: 'internal trainers linked to the portal', c6: 'DT delivery hours', c6S: function (t) { return 'target ' + t + ' hours/trainer/year'; }, c7: 'Internal delivery', c7S: 'session hours by hotel trainers', c8: 'Offline topics', c8S: 'distinct training titles',
+    sec3: 'Reach throughout the year', sec3S: 'learning hours per month (offline + online) and average hours per Team Member by department', lOff: 'Offline (departmental)', lOn: 'Hilton University', hm: 'Average hours per Team Member', hmNote: 'Darker = more hours. Blank = nothing recorded. Offline December has not been entered yet.',
+    sec4: 'Learning mix', sec4S: 'offline vs online and type of training', mix: 'Offline vs online', cat: 'By category (hours)', catNote: 'Offline = learner-hours in the session recap; online = Hilton University hours. Categories are grouped automatically from the training titles and can be corrected by L&D.', topT: 'Offline topics with the most attendees', colTopic: 'Topic', colSes: 'Sessions', colPes: 'Attendees',
+    sec5: 'Department league', sec5S: function (t) { return 'average learning hours per active Team Member · red line = ' + t + '-hour target'; }, colDept: 'Department', colTm: 'TMs', colAvg: 'Hrs/TM', colPct: '% target', colTrained: 'Trained', colHit: 'Met target',
+    sec6: 'Departmental Trainer network', sec6S: 'delivery hours = session duration (a session shared by departments counts once)', colTr: 'Trainer', colJam: 'Delivery hrs', colJp: 'Learner-hrs', colBln: 'Months', fac: 'Hotel & external facilitators', facS: 'L&D, GM, and vendors/brand (not ranked)', unl: 'Trainer names not yet linked to the portal', unlS: 'reviewed by L&D in the staging sheet',
+    jenis: { 'L&D': 'L&D', 'GM': 'GM', 'Eksternal': 'External', 'Departmental Trainer': 'Departmental Trainer' },
+    sec7: 'Mandatory training compliance', sec7S: function (n) { return 'current status · ' + n + ' active mandatory modules'; }, lowMods: 'Modules with the lowest compliance', colMod: 'Module', colDone: 'Completed',
+    sec8: 'Leadership & development', sec8S: 'leaders = Team Leader and above', p1: 'Active leaders', p2: 'Leaders with learning hours', p3: 'Online leadership learners', p4: 'Leadership hours', p4S: function (a, b) { return 'offline ' + a + ' · online ' + b; }, progs: 'Offline leadership programmes with the most attendees',
+    sec9: 'Impact stories', sec10: 'Learning Awards ', sec10S: 'nominees are calculated automatically; announced after L&D confirms', sec10Sp: 'winners confirmed by L&D',
+    aw: {
+      learner: ['Top Learner', 'most learning hours (offline + online); at least the annual target', 'TL'], module: ['Top Module Achiever', 'offline sessions attended + distinct Hilton University courses completed', 'MA'],
+      consistent: ['Consistent Learner', 'learned in ≥ 10 of 12 months', 'CL'], trainer: ['Top Departmental Trainer', 'most delivery hours; at least 6 sessions in 4 different months', 'DT'],
+      champion: ['Learning Champion', 'highest learning hours in the department', 'LC'], department: ['Department of the Year', 'average hours per Team Member against the target (≥ 3 TMs)', 'DY'] },
+    nom: 'Nominee', win: 'Winner', none: 'Nobody meets the criteria yet.', conf2: 'Confirm', chg: 'Replace…', cancel: 'Cancel', confirmed: 'Confirmed', waiting: 'Awaiting confirmation', noWin: 'Winners will be announced once L&D confirms them.',
+    tie: 'Tie-breakers: active months → category breadth → mandatory compliance → earliest last learning month.',
+    unit: { jam: 'hrs', modul: 'modules', bulan: 'months', 'jam/TM': 'hrs/TM' },
+    secP: 'Team Member detail', secPS: function (d) { return d ? 'department ' + d : 'whole hotel (hours ranking)'; }, colName: 'Name', colOff: 'Offline', colOn: 'Online', colTot: 'Total', colMod2: 'Sessions+courses', colCp: 'Compliance',
+    secS: 'Learners outside the ranking', secSS: 'counted in the hotel total, not ranked or awarded', sO: 'Outsourced', sM: 'Former staff', sB: 'Not yet linked to the portal', people: 'people',
+    secN: 'Data notes & methodology', secNS: 'read before using the figures', prio: '2027 priorities',
+    q: [
+      ['h', 'High', function (D) { return 'Hilton University hours: from the Hilton University reports imported into the portal (same hour rules as the Home page: max. 240 minutes per course; a blank duration = the course median).'; }],
+      ['h', 'High', function (D) { return 'Mandatory training compliance: the portal compliance engine (same as the Mandatory Module Compliance menu).'; }],
+      ['m', 'Medium', function (D) { return 'Offline hours per person: participant matrix of the manual Training Attendance Record (paper sign-in sheets re-typed by the admin). Not QR-verified; from 2027 every session is recorded through the portal QR.'; }],
+      ['m', 'Medium', function (D) { return 'Cleaning: a duration of 0.3 is read as 30 minutes and 0.45 as 45 minutes; the Executive Office & Rooms sheets for February–September (a 2025 copy) and recap rows dated outside ' + D.tahun + ' are excluded; ' + D.hotel.sesiDup + ' cross-department sessions recorded twice are counted once.'; }],
+      ['m', 'Medium', function (D) { return 'Names: ' + D.kualitas.tertaut + ' sign-in names are linked to portal Team Members (' + D.kualitas.persis + ' exact matches, ' + D.kualitas.diperiksa + ' chosen during review). ' + D.sep.BELUM.n + ' names (' + nf(D.sep.BELUM.jam) + ' hours) are not linked yet.'; }],
+      ['l', 'Low', function (D) { return 'Training categories are grouped automatically from titles; ' + nf((D.kats.filter(function (k) { return k.k === 'Tanpa topik'; })[0] || { off: 0 }).off) + ' offline learner-hours have no topic title. Recap learner-hours (duration × attendees) exceed matrix hours because the recap also counts attendees from other departments who are not in the matrix.'; }],
+    ],
+    rank: function (n) { return '#' + n; }, pick: 'Choose the winner', reason: 'Reason (required when different from the nominee)', save: 'Save', close: 'Close', status: 'Status', approved: 'Approved (visible to everyone)', draftOpt: 'Draft (Admin only)', textId: 'Indonesian text', textEn: 'English text',
+    nar: { sambutan: 'Message from the General Manager', cerita1: 'Impact story 1', cerita2: 'Impact story 2', cerita3: 'Impact story 3', prioritas: '2027 priorities' },
+    impDone: function (r) { return 'Import complete: ' + nf(r.jam) + ' hours · ' + r.tm + ' active TMs · ' + r.belum + ' names not linked.'; }, saved: 'Saved.',
+    pTitle: 'Year in<br><span>Learning</span> ', pStat: function (y) { return 'DoubleTree by Hilton Surabaya · ' + y; }, pHours: 'learning hours', pAvg: 'average hours per Team Member', pReach: 'Team Members trained', pSes: 'departmental training sessions', pHu: 'Hilton University completions', pDt: 'Departmental Trainer delivery hours', pTop: 'Role-model department', pCat: 'Top category', pMonth: 'Learning hours by month',
+    awTitle: 'Learning<br><span>Awards</span> ', awSub: 'Thank you for making learning a habit.', champ: 'Learning Champions',
+  },
+};
+var L = TX[LANG];
+var DEPT_EN = {};
+function cat(k) { return LANG === 'en' ? (CAT_EN[k] || k) : k; }
+function nf(x, d) {
+  var v = Number(x) || 0; d = d === undefined ? (Math.abs(v) >= 100 ? 0 : 1) : d;
+  var s = v.toFixed(d); if (d && /\.0+$/.test(s)) s = s.replace(/\.0+$/, '');
+  var p = s.split('.'), i = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, LANG === 'en' ? ',' : '.');
+  return p[1] ? i + (LANG === 'en' ? '.' : ',') + p[1] : i;
+}
+function pct(p) { return p === null || p === undefined ? '<span class="pill na">–</span>' : '<span class="pill ' + (p >= 100 ? 'ok' : p >= 60 ? 'go' : p >= 30 ? 'gd' : 'no') + '">' + p + '%</span>'; }
+function col(p) { return p >= 100 ? '#1f8a5b' : p >= 60 ? '#2c7a7b' : p >= 30 ? '#d97706' : '#c0392b'; }
+function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 3800); }
+function T(o, k) { return o && (LANG === 'en' ? (o.en || o.id) : (o.id || o.en)) || ''; }
+
+/* ---------- API ---------- */
+function call(action, payload) {
+  if (!window.API_URL) return Promise.reject(new Error('API'));
+  payload = payload || {}; payload._rid = Math.random().toString(36).slice(2) + Date.now().toString(36);
+  return fetch(window.API_URL, { method: 'POST', credentials: 'omit', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: action, token: TOKEN, payload: payload }) })
+    .then(function (r) { return r.text(); }).then(function (t) { var r = JSON.parse(t); if (!r.ok) { var e = new Error(r.error || 'Error'); e.code = r.code; throw e; } return r.data; });
+}
+
+/* ---------- toolbar ---------- */
+function toolbar() {
+  var full = DATA && DATA.akses === 'penuh' && DATA.people;
+  var depts = DATA && DATA.depts ? DATA.depts.map(function (d) { return d.nama; }).sort() : [];
+  $('bar').innerHTML = '<a href="../">' + L.back + '</a><b>' + esc(L.doc) + (DATA ? ' ' + DATA.tahun : '') + '</b>' +
+    (full ? '<select id="dsel" title="' + esc(L.allDept) + '"><option value="">' + esc(L.allDept) + '</option>' + depts.map(function (d) { return '<option' + (d === DEPT ? ' selected' : '') + '>' + esc(d) + '</option>'; }).join('') + '</select>' : '') +
+    '<span class="lg"><button data-l="id" class="' + (LANG === 'id' ? 'on' : '') + '">Bahasa Indonesia</button><button data-l="en" class="' + (LANG === 'en' ? 'on' : '') + '">English</button></span>' +
+    (DATA && DATA.admin ? '<button id="imp">' + L.imp + '</button>' : '') +
+    (DATA && !DATA.kosong ? '<span class="menu" id="pm"><button id="png">' + L.png + ' ▾</button><span class="dd"><button data-p="year">' + L.pYear + '<small>' + L.pYearS + '</small></button><button data-p="awards">' + L.pAw + '<small>' + L.pAwS + '</small></button></span></span>' +
+      '<button class="pri" id="dl">' + L.dl + '</button>' : '');
+  document.querySelectorAll('[data-l]').forEach(function (b) { b.onclick = function () {
+    LANG = b.dataset.l; L = TX[LANG]; Q.set('lang', LANG); try { history.replaceState(null, '', '?' + Q.toString()); localStorage.setItem('ld_lang', LANG); } catch (e) {}
+    toolbar(); if (DATA) render();
+  }; });
+  if ($('dsel')) $('dsel').onchange = function () { DEPT = this.value; if (DEPT) Q.set('dept', DEPT); else Q.delete('dept'); try { history.replaceState(null, '', '?' + Q.toString()); } catch (e) {} render(); };
+  if ($('dl')) $('dl').onclick = function () { window.print(); };
+  if ($('imp')) $('imp').onclick = doImport;
+  if ($('png')) { $('png').onclick = function (e) { e.stopPropagation(); $('pm').classList.toggle('open'); }; document.querySelectorAll('[data-p]').forEach(function (b) { b.onclick = function () { $('pm').classList.remove('open'); poster(b.dataset.p); }; }); }
+}
+document.addEventListener('click', function () { var m = $('pm'); if (m) m.classList.remove('open'); });
+
+/* ---------- data ---------- */
+function load() {
+  toolbar();
+  if (!TOKEN) { $('out').innerHTML = '<div class="msg">' + esc(L.login) + '<br><br><a href="../">' + esc(L.openPortal) + '</a></div>'; return; }
+  call('tyReport', {}).then(function (d) { DATA = d; toolbar(); render(); })
+    .catch(function (e) { $('out').innerHTML = '<div class="msg">' + esc(e.code === 'AUTH' || /sesi|login/i.test(e.message) ? L.login : e.message) + '<br><br><a href="../">' + esc(L.openPortal) + '</a></div>'; });
+}
+function reload(msg) { return call('tyReport', {}).then(function (d) { DATA = d; toolbar(); render(); if (msg) toast(msg); }); }
+function doImport() {
+  var b = $('imp'); b.disabled = true; b.textContent = L.impBusy;
+  call('tyImport', {}).then(function (r) { return reload(L.impDone(r)); }).catch(function (e) { alert(e.message); }).then(function () { if ($('imp')) { $('imp').disabled = false; $('imp').textContent = L.imp; } });
+}
+
+/* ---------- helpers for scope ---------- */
+function scopePeople() { var P = DATA.people || []; return DEPT ? P.filter(function (p) { return p.dept === DEPT; }) : P; }
+function scopeTotals() {
+  var D = DATA, h = D.hotel;
+  if (!DEPT) return { tm: h.tm, terlatih: h.terlatih, pctT: h.pctTerlatih, avg: h.avg, pctTarget: h.pctTarget, jam: h.jam, off: h.jamOff, on: h.jamOn, capai: h.capai };
+  var d = D.depts.filter(function (x) { return x.nama === DEPT; })[0] || { tm: 0, terlatih: 0, avg: 0, pct: 0, off: 0, on: 0, capai: 0 };
+  return { tm: d.tm, terlatih: d.terlatih, pctT: d.tm ? Math.round(d.terlatih / d.tm * 100) : 0, avg: d.avg, pctTarget: d.pct, jam: d.off + d.on, off: d.off, on: d.on, capai: d.capai };
+}
+function ring(p, size) {
+  var r = size / 2 - 7, c = 2 * Math.PI * r, v = Math.max(0, Math.min(100, p || 0));
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" style="flex:none"><circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="9"/>' +
+    '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="#d9c29b" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + (c * v / 100) + ' ' + c + '" transform="rotate(-90 ' + size / 2 + ' ' + size / 2 + ')"/>' +
+    '<text x="50%" y="53%" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="' + (size / 4.2) + '" font-weight="750">' + (p || 0) + '%</text></svg>';
+}
+function donut(parts, size) {
+  var r = size / 2 - 10, c = 2 * Math.PI * r, tot = parts.reduce(function (a, p) { return a + p.v; }, 0) || 1, off = 0;
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '"><circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="#eef1f6" stroke-width="16"/>' + parts.map(function (p) {
+    var l = c * p.v / tot, s = '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="' + p.c + '" stroke-width="16" stroke-dasharray="' + l + ' ' + c + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 ' + size / 2 + ' ' + size / 2 + ')"/>'; off += l; return s;
+  }).join('') + '<text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="800" fill="#14213d">' + Math.round(parts[0].v / tot * 100) + '%</text></svg>';
+}
+function sbar(parts, max, target) {
+  return '<span class="bar2">' + parts.map(function (p) { return '<u style="width:' + Math.max(0, p.v / max * 100) + '%;background:' + p.c + '"></u>'; }).join('') + (target ? '<span class="tg" style="left:' + Math.min(99.5, target / max * 100) + '%"></span>' : '') + '</span>';
+}
+function heatC(v, t) { if (!v) return '#f6f8fb'; var k = Math.min(1, v / t); var a = [232, 238, 248], b = [31, 58, 95]; return 'rgb(' + a.map(function (x, i) { return Math.round(x + (b[i] - x) * Math.pow(k, .7)); }).join(',') + ')'; }
+function stamp() { var t = DATA.dibuat.iso, p = t.slice(0, 10).split('-').map(Number), d = new Date(Date.UTC(p[0], p[1] - 1, p[2])); return L.days[d.getUTCDay()] + ', ' + p[2] + ' ' + L.months[p[1] - 1] + ' ' + p[0] + ', ' + L.time(t.slice(11, 13), t.slice(14, 16)); }
+function awName(k) { return L.aw[k] ? L.aw[k][0] : k; }
+function edit(k) { return DATA.admin ? '<button class="edit" data-nar="' + k + '">✎ ' + L.edit + '</button>' : ''; }
+function drf(k) { var n = DATA.narasi[k]; return n && n.status !== 'Disetujui' ? '<span class="drf">' + L.draft + '</span>' : ''; }
+
+/* ---------- blocks ---------- */
+function blocks() {
+  var D = DATA, h = D.hotel, tg = D.target, out = [], S = scopeTotals(), full = D.akses === 'penuh', N = D.narasi || {};
+  var offEnd = L.months[Math.max(0, D.periode.offAkhir)], onEnd = L.months[Math.max(0, D.periode.onAkhir)];
+  // 1 sambutan + 4 KPI
+  if (N.sambutan && !DEPT) out.push({ h: '<div class="sec"><h2 class="h2">' + L.s1 + drf('sambutan') + ' ' + edit('sambutan') + '</h2><div class="sum">' + esc(T(N.sambutan)) + '<span class="sig">— General Manager, DoubleTree by Hilton Surabaya</span></div></div>' });
+  else if (D.admin && !DEPT) out.push({ h: '<div class="sec"><h2 class="h2">' + L.s1 + ' ' + edit('sambutan') + '</h2></div>' });
+  out.push({ h: '<div class="kpis"><div class="kpi ring">' + ring(S.pctTarget, 78) + '<div><small>' + L.kAvg + '</small><b>' + nf(S.avg) + '<i> ' + L.unit.jam + '</i></b><span>' + L.kAvgS(tg.jam, S.pctTarget) + '</span></div></div>' +
+    '<div class="kpi"><small>' + L.kTot + '</small><b>' + nf(S.jam, 0) + '</b><span>' + L.kTotS(nf(S.off, 0), nf(S.on, 0)) + '</span></div>' +
+    '<div class="kpi"><small>' + L.kReach + '</small><b>' + S.pctT + '%</b><span>' + L.kReachS(S.terlatih, S.tm) + '</span></div>' +
+    '<div class="kpi"><small>' + L.kSes + '</small><b>' + nf(h.sesi, 0) + '<i> · ' + nf(h.onSelesai, 0) + '</i></b><span>' + L.kSesS(nf(h.sesi, 0), nf(h.onSelesai, 0)) + '</span></div></div>' });
+  // my card
+  if (D.saya || D.akses === 'pribadi') {
+    var m = D.saya;
+    out.push({ h: '<div class="card me sec"><h2 class="h2">' + L.mine + ' <small>' + (m ? esc(m.nama) + ' · ' + esc(m.dept) + ' · ' : '') + L.mineS + '</small></h2>' + (m && m.jam > 0 ?
+      '<div class="mine"><div><b>' + nf(m.jam) + '</b>' + L.mJam + '</div><div><b>' + nf(m.off) + '</b>' + L.mOff + '</div><div><b>' + nf(m.on) + '</b>' + L.mOn + '</div><div><b>' + m.mod + '</b>' + L.mMod + '</div><div><b>' + m.bln + '</b>' + L.mBln + '</div></div>' +
+      sbar([{ v: m.off, c: 'var(--off)' }, { v: m.on, c: 'var(--on)' }], Math.max(tg.jam, m.jam), tg.jam) + '<div class="note">' + L.mTarget(Math.round(m.jam / tg.jam * 100), tg.jam) + (m.rJam ? ' · ' + L.mRank(m.rJam, m.dari) : '') + '</div>'
+      : '<div class="emp">' + L.mNone + '</div>') + '</div>' });
+  }
+  // 2 scorecard
+  var intern = h.internalPct, onShare = h.jam ? Math.round(h.jamOn / h.jam * 100) : 0;
+  out.push({ h: '<div class="sec"><h2 class="h2"><span class="no">2</span> ' + L.sec2 + ' <small>' + L.sec2S + (DEPT ? ' · ' + esc(DEPT) : '') + '</small></h2>' +
+    '<div class="kpis k4"><div class="kpi"><small>' + L.c1 + '</small><b>' + S.capai + '<i> / ' + S.tm + '</i></b><span>' + L.c1S(tg.jam) + '</span></div>' +
+    '<div class="kpi"><small>' + L.c2 + '</small><b>' + (h.kepatuhan === null ? '–' : h.kepatuhan + '%') + '</b><span>' + L.c2S + '</span></div>' +
+    '<div class="kpi"><small>' + L.c3 + '</small><b>' + (DEPT ? (S.jam ? Math.round(S.on / S.jam * 100) : 0) : onShare) + '%</b><span>' + L.c3S + '</span></div>' +
+    '<div class="kpi"><small>' + L.c4 + '</small><b>' + nf(h.jamPeserta, 0) + '</b><span>' + L.c4S + '</span></div>' +
+    '<div class="kpi"><small>' + L.c5 + '</small><b>' + h.dt + '</b><span>' + L.c5S + '</span></div>' +
+    '<div class="kpi"><small>' + L.c6 + '</small><b>' + nf(h.jamMelatih) + '</b><span>' + L.c6S(tg.melatih) + '</span></div>' +
+    '<div class="kpi"><small>' + L.c7 + '</small><b>' + intern + '%</b><span>' + L.c7S + '</span></div>' +
+    '<div class="kpi"><small>' + L.c8 + '</small><b>' + nf(h.topik, 0) + '</b><span>' + L.c8S + '</span></div></div></div>' });
+  // 3 reach: monthly bars + heatmap
+  var mx = (Math.max.apply(null, D.bulan.map(function (b) { return b.off + b.on; })) || 1) * 1.14;
+  var mb = '<div class="mb">' + D.bulan.map(function (b) { var t = b.off + b.on; return '<div><em>' + (t ? nf(t, 0) : '') + '</em><u style="height:' + (b.on / mx * 100) + '%;background:var(--on)"></u><u style="height:' + (b.off / mx * 100) + '%;background:var(--off)"></u></div>'; }).join('') + '</div>' +
+    '<div class="mbl">' + L.mon3.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>';
+  var hm = '<table class="hm"><thead><tr><th></th>' + L.mon3.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + D.depts.map(function (d) {
+    return '<tr' + (d.nama === DEPT || (D.akses === 'departemen' && d.nama === D.dept) ? ' class="sel"' : '') + '><th class="l">' + esc(d.nama) + '</th>' + d.heat.map(function (v) { var c = heatC(v, tg.bulanan); return '<td class="' + (v >= tg.bulanan * .55 ? 'x' : '') + '" style="background:' + c + '">' + (v ? nf(v) : '') + '</td>'; }).join('') + '</tr>';
+  }).join('') + '</tbody></table>';
+  out.push({ h: '<div class="sec"><h2 class="h2"><span class="no">3</span> ' + L.sec3 + ' <small>' + L.sec3S + '</small></h2><div class="card">' + mb + '<div class="leg" style="margin-top:6px"><span><i style="background:var(--off)"></i>' + L.lOff + '</span><span><i style="background:var(--on)"></i>' + L.lOn + '</span></div></div>' +
+    '<div class="card"><div class="note" style="margin:0 0 4px;font-weight:700;color:var(--navy)">' + L.hm + '</div>' + hm + '<div class="note">' + L.hmNote + '</div></div></div>' });
+  // 4 mix
+  var kx = D.kats.filter(function (k) { return k.off + k.on > 0; }), kmax = Math.max.apply(null, kx.map(function (k) { return Math.max(k.off, k.on); })) || 1;
+  var tt = (D.topTopik || []).slice(0, 7);
+  out.push({ h: '<div class="sec"><h2 class="h2"><span class="no">4</span> ' + L.sec4 + ' <small>' + L.sec4S + '</small></h2><div class="two w60"><div class="card"><div class="note" style="margin:0 0 6px;font-weight:700;color:var(--navy)">' + L.cat + '</div>' + kx.map(function (k) {
+      return '<div class="cr"><span>' + esc(cat(k.k)) + '</span><span style="display:flex;flex-direction:column;gap:2px">' + sbar([{ v: k.off, c: 'var(--off)' }], kmax) + sbar([{ v: k.on, c: 'var(--on)' }], kmax) + '</span><em>' + nf(k.off, 0) + '<i>' + nf(k.on, 0) + ' online</i></em></div>';
+    }).join('') + '<div class="note">' + L.catNote + '</div></div>' +
+    '<div class="card"><div class="note" style="margin:0 0 6px;font-weight:700;color:var(--navy)">' + L.mix + '</div><div class="dn">' + donut([{ v: S.off, c: '#1f3a5f' }, { v: S.on, c: '#2c7a7b' }], 104) + '<ul><li><b>' + nf(S.off, 0) + '</b>' + L.lOff + '</li><li><b>' + nf(S.on, 0) + '</b>' + L.lOn + '</li></ul></div>' +
+    '<div class="note" style="margin:10px 0 4px;font-weight:700;color:var(--navy)">' + L.topT + '</div><table class="pt"><tbody>' + tt.map(function (x) { return '<tr><td class="n">' + esc(x.t) + '<small>' + esc(cat(x.kat)) + '</small></td><td>' + x.pes + '</td></tr>'; }).join('') + '</tbody></table></div></div></div>' });
+  // 5 league
+  var dmax = Math.max.apply(null, D.depts.map(function (d) { return d.avg; }).concat([tg.jam])) * 1.05;
+  var lrow = function (d) {
+    return '<tr' + (d.nama === DEPT || (D.akses === 'departemen' && d.nama === D.dept) ? ' class="me"' : '') + '><td class="n">' + esc(d.nama) + '</td><td>' + d.tm + '</td><td class="l">' + sbar([{ v: d.off / Math.max(d.tm, 1), c: 'var(--off)' }, { v: d.on / Math.max(d.tm, 1), c: 'var(--on)' }], dmax, tg.jam) + '</td><td class="t">' + nf(d.avg) + '</td><td>' + pct(d.pct) + '</td><td>' + (d.tm ? Math.round(d.terlatih / d.tm * 100) : 0) + '%</td><td>' + d.capai + '</td></tr>';
+  };
+  out.push({ table: true, head: '<div class="sec"><h2 class="h2"><span class="no">5</span> ' + L.sec5 + ' <small>' + L.sec5S(tg.jam) + '</small></h2><table class="pt"><thead><tr><th class="l">' + L.colDept + '</th><th>' + L.colTm + '</th><th class="l">' + L.lOff + ' / ' + L.lOn + '</th><th>' + L.colAvg + '</th><th>' + L.colPct + '</th><th>' + L.colTrained + '</th><th>' + L.colHit + '</th></tr></thead><tbody>', rows: D.depts.map(lrow), tail: '</tbody></table></div>' });
+  // 6 trainers
+  if (D.trainers) {
+    var tl = D.trainers.filter(function (t) { return t.layak && (!DEPT || t.dept === DEPT); });
+    var trow = function (t, i) { return '<tr><td>' + (i + 1) + '</td><td class="n">' + esc(t.nama) + '<small>' + esc(t.dept) + '</small></td><td>' + t.ses + '</td><td class="t">' + nf(t.jam) + '</td><td>' + nf(t.jp) + '</td><td>' + t.bln + '</td><td>' + pct(Math.round(t.jam / tg.melatih * 100)) + '</td></tr>'; };
+    out.push({ table: true, newPage: true, head: '<div class="sec"><h2 class="h2"><span class="no">6</span> ' + L.sec6 + ' <small>' + L.sec6S + '</small></h2><table class="pt"><thead><tr><th>#</th><th class="l">' + L.colTr + '</th><th>' + L.colSes + '</th><th>' + L.colJam + '</th><th>' + L.colJp + '</th><th>' + L.colBln + '</th><th>' + L.colPct + '</th></tr></thead><tbody>', rows: tl.map(trow), tail: '</tbody></table></div>' });
+    if (full) {
+      var fx = D.trainers.filter(function (t) { return !t.layak && t.jenis !== 'Departmental Trainer'; }).slice(0, 12);
+      var ux = D.trainers.filter(function (t) { return !t.layak && t.jenis === 'Departmental Trainer'; }).slice(0, 12);
+      var li = function (t) { return '<div class="wr"><span><b>' + esc(t.nama) + '</b><small>' + esc(L.jenis[t.jenis] || t.jenis) + ' · ' + esc(t.dept) + ' · ' + t.ses + ' ' + L.colSes.toLowerCase() + '</small></span><em>' + nf(t.jam) + ' ' + L.unit.jam + '</em></div>'; };
+      out.push({ h: '<div class="two"><div class="card sec"><h2 class="h2">' + L.fac + ' <small>' + L.facS + '</small></h2><div class="chg" style="grid-template-columns:1fr">' + fx.map(li).join('') + '</div></div>' +
+        '<div class="card sec"><h2 class="h2">' + L.unl + ' <small>' + L.unlS + '</small></h2><div class="chg" style="grid-template-columns:1fr">' + (ux.length ? ux.map(li).join('') : '<div class="emp">–</div>') + '</div></div></div>' });
+    }
+  }
+  // 7 compliance + 8 leadership
+  var P8 = D.pipeline;
+  out.push({ h: '<div class="two"><div class="card sec"><h2 class="h2"><span class="no">7</span> ' + L.sec7 + ' <small>' + L.sec7S(D.modsAll) + '</small></h2>' +
+    '<div class="dn">' + donut([{ v: h.kepatuhan || 0, c: '#1f8a5b' }, { v: 100 - (h.kepatuhan || 0), c: '#eef1f6' }], 96) + '<ul><li><b>' + (h.kepatuhan === null ? '–' : h.kepatuhan + '%') + '</b>' + L.c2 + '</li></ul></div>' +
+    '<div class="note" style="margin:8px 0 2px;font-weight:700;color:var(--navy)">' + L.lowMods + '</div><table class="pt"><tbody>' + D.mods.slice(0, 7).map(function (m) { return '<tr><td class="n">' + esc(m.nama) + '</td><td>' + m.s + '/' + m.n + '</td><td>' + pct(m.pct) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+    '<div class="card sec"><h2 class="h2"><span class="no">8</span> ' + L.sec8 + ' <small>' + L.sec8S + '</small></h2><div class="kpis k4" style="grid-template-columns:1fr 1fr">' +
+    '<div class="kpi"><small>' + L.p1 + '</small><b>' + P8.leaders + '</b></div><div class="kpi"><small>' + L.p2 + '</small><b>' + P8.leadersTerlatih + '</b></div>' +
+    '<div class="kpi"><small>' + L.p3 + '</small><b>' + P8.pesertaOnline + '</b></div><div class="kpi"><small>' + L.p4 + '</small><b>' + nf(P8.jamOffline + P8.jamOnline, 0) + '</b><span>' + L.p4S(nf(P8.jamOffline, 0), nf(P8.jamOnline, 0)) + '</span></div></div>' +
+    '<div class="note" style="margin:8px 0 2px;font-weight:700;color:var(--navy)">' + L.progs + '</div><table class="pt"><tbody>' + (P8.program || []).slice(0, 5).map(function (x) { return '<tr><td class="n">' + esc(x.t) + '</td><td>' + x.pes + '</td></tr>'; }).join('') + '</tbody></table></div></div>' });
+  // 9 stories
+  var st = ['cerita1', 'cerita2', 'cerita3'].filter(function (k) { return N[k]; });
+  if (st.length && !DEPT) out.push({ h: '<div class="sec"><h2 class="h2"><span class="no">9</span> ' + L.sec9 + '</h2><div class="story">' + st.map(function (k) { var t = T(N[k]), i = t.indexOf('. '); return '<div>' + edit(k) + drf(k) + '<b>' + esc(i > 0 ? t.slice(0, i) : '') + '</b>' + esc(i > 0 ? t.slice(i + 2) : t) + '</div>'; }).join('') + '</div></div>' });
+  // 10 awards
+  awardBlocks().forEach(function (x) { out.push(x); });
+  // people detail (full / leader)
+  if (D.people && D.akses !== 'pribadi') {
+    var pp = scopePeople().slice().sort(function (a, b) { return b.jam - a.jam || a.nama.localeCompare(b.nama); });
+    if (full && !DEPT) pp = pp.filter(function (p) { return p.jam > 0; });
+    var prow = function (p, i) { return '<tr' + (DATA.saya && p.id === DATA.saya.id ? ' class="me"' : '') + '><td>' + (i + 1) + '</td><td class="n">' + esc(p.nama) + '<small>' + esc(p.pos) + (DEPT || D.akses === 'departemen' ? '' : ' · ' + esc(p.dept)) + '</small></td><td>' + nf(p.off) + '</td><td>' + nf(p.on) + '</td><td class="t">' + nf(p.jam) + '</td><td>' + p.mod + '</td><td>' + p.bln + '</td><td>' + pct(p.cp) + '</td></tr>'; };
+    out.push({ table: true, newPage: true, head: '<div class="sec"><h2 class="h2">' + L.secP + ' <small>' + L.secPS(DEPT || (D.akses === 'departemen' ? D.dept : '')) + '</small></h2><table class="pt"><thead><tr><th>#</th><th class="l">' + L.colName + '</th><th>' + L.colOff + '</th><th>' + L.colOn + '</th><th>' + L.colTot + '</th><th>' + L.colMod2 + '</th><th>' + L.colBln + '</th><th>' + L.colCp + '</th></tr></thead><tbody>', rows: pp.map(prow), tail: '</tbody></table></div>' });
+  }
+  // outside ranking + data notes + priorities
+  var sp = D.sep;
+  out.push({ h: '<div class="sec"><h2 class="h2">' + L.secS + ' <small>' + L.secSS + '</small></h2><div class="kpis k4" style="grid-template-columns:repeat(3,1fr)">' +
+    '<div class="kpi"><small>' + L.sO + '</small><b>' + nf(sp.OUTSOURCE.jam, 0) + '<i> ' + L.unit.jam + '</i></b><span>' + sp.OUTSOURCE.n + ' ' + L.people + '</span></div>' +
+    '<div class="kpi"><small>' + L.sM + '</small><b>' + nf(sp.MANTAN.jam + (sp.MANTAN.jamOn || 0), 0) + '<i> ' + L.unit.jam + '</i></b><span>' + sp.MANTAN.n + ' ' + L.people + ' (offline) · ' + nf(sp.MANTAN.jamOn || 0, 0) + ' online</span></div>' +
+    '<div class="kpi"><small>' + L.sB + '</small><b>' + nf(sp.BELUM.jam, 0) + '<i> ' + L.unit.jam + '</i></b><span>' + sp.BELUM.n + ' ' + L.people + '</span></div></div></div>' });
+  out.push({ h: '<div class="sec"><h2 class="h2">' + L.secN + ' <small>' + L.secNS + '</small></h2><div class="card qn">' + L.q.map(function (x) { return '<div class="qi"><i class="' + x[0] + '">' + x[1] + '</i><span>' + esc(x[2](D)) + '</span></div>'; }).join('') + '</div></div>' });
+  if (N.prioritas && !DEPT) out.push({ h: '<div class="sec"><h2 class="h2">' + L.prio + drf('prioritas') + ' ' + edit('prioritas') + '</h2><div class="sum">' + esc(T(N.prioritas)) + '</div></div>' });
+  else if (D.admin && !DEPT) out.push({ h: '<div class="sec"><h2 class="h2">' + L.prio + ' ' + edit('prioritas') + '</h2></div>' });
+  if (D.admin && !DEPT && !st.length) out.push({ h: '<div class="sec"><h2 class="h2">' + L.sec9 + ' ' + edit('cerita1') + edit('cerita2') + edit('cerita3') + '</h2></div>' });
+  return out;
+}
+
+function awardBlocks() {
+  var D = DATA, W = D.pemenang || [], NOM = D.nominasi, adm = D.admin;
+  var won = function (k, dept, r) { return W.filter(function (w) { return w.k === k && (w.dept || '') === (dept || '') && w.rank === r; })[0]; };
+  var unit = function (u) { return L.unit[u] || u; };
+  var acts = function (k, dept, r, w, x) {
+    if (!NOM) return '';
+    if (w) return '<span class="st"><span class="pill ok">' + L.win + '</span>' + (adm ? '<button class="act ic red" title="' + esc(L.cancel) + '" data-aw="' + k + '|' + esc(dept) + '|' + r + '|cancel">×</button>' : '') + '</span>';
+    return '<span class="st">' + (adm ? '' : '<span class="pill na">' + L.nom + '</span>') + (adm ? '<button class="act ic pri" title="' + esc(L.conf2) + '" data-aw="' + k + '|' + esc(dept) + '|' + r + '|ok|' + esc(x.id) + '">✓</button><button class="act ic" title="' + esc(L.chg) + '" data-aw="' + k + '|' + esc(dept) + '|' + r + '|chg">⇄</button>' : '') + '</span>';
+  };
+  var row = function (k, dept, r, x, u) {
+    var w = won(k, dept, r); if (!w && !(NOM && x)) return '';
+    var nm = w ? w.nama : x.nama, dp = w ? w.unit : x.dept, v = w ? Number(w.nilai) : x.nilai;
+    return '<div class="wr"><span class="r r' + r + '">' + r + '</span><span><b>' + esc(nm) + '</b><small>' + esc(dp) + '</small></span><em>' + nf(v) + ' ' + unit(u) + '</em>' + acts(k, dept, r, w, x) + '</div>';
+  };
+  var card = function (k) {
+    var c = NOM ? NOM.filter(function (x) { return x.k === k; })[0] : null, A = L.aw[k];
+    var u = k === 'module' ? 'modul' : k === 'consistent' ? 'bulan' : k === 'department' ? 'jam/TM' : 'jam';
+    var list = [1, 2, 3].map(function (r) { return row(k, '', r, c && c.list[r - 1], u); }).join('');
+    return '<div class="ac"><h3><i>' + A[2] + '</i>' + A[0] + '</h3><div class="d">' + A[1] + '</div>' + (list || '<div class="emp">' + (NOM ? L.none : L.noWin) + '</div>') + '</div>';
+  };
+  var out = [{ h: '<div class="sec"><h2 class="h2"><span class="no">10</span> ' + L.sec10 + D.tahun + ' <small>' + (NOM ? L.sec10S : L.sec10Sp) + '</small></h2><div class="aw">' +
+    ['learner', 'module', 'trainer', 'consistent', 'department'].map(card).join('') +
+    '<div class="ac"><h3><i>' + L.aw.champion[2] + '</i>' + L.aw.champion[0] + '</h3><div class="d">' + L.aw.champion[1] + '. ' + (LANG === 'en' ? 'One per department, listed below.' : 'Satu per departemen, lihat tabel di bawah.') + '</div>' +
+    (NOM ? '<div class="note">' + L.tie + '</div>' : '') + '</div></div></div>', newPage: true }];
+  var champs = NOM ? NOM.filter(function (x) { return x.k === 'champion'; }) : D.depts.map(function (d) { return { dept: d.nama, list: [] }; });
+  var rows = champs.map(function (c) {
+    var x = c.list[0], w = won('champion', c.dept, 1); if (!w && !(NOM && x)) return '';
+    var nm = w ? w.nama : x.nama, v = w ? Number(w.nilai) : x.nilai;
+    return '<tr><td class="n">' + esc(c.dept) + '</td><td class="n">' + esc(nm) + '</td><td class="t">' + nf(v) + ' ' + L.unit.jam + '</td>' + (NOM ? '<td>' + acts('champion', c.dept, 1, w, x) + '</td>' : '') + '</tr>';
+  }).filter(String);
+  out.push({ table: true, head: '<div class="sec"><h2 class="h2">' + L.aw.champion[0] + ' <small>' + L.aw.champion[1] + '</small></h2><table class="pt"><thead><tr><th class="l">' + L.colDept + '</th><th class="l">' + L.colName + '</th><th>' + L.colTot + '</th>' + (NOM ? '<th></th>' : '') + '</tr></thead><tbody>',
+    rows: rows.length ? rows : ['<tr><td class="n" colspan="4">' + (NOM ? L.none : L.noWin) + '</td></tr>'], tail: '</tbody></table></div>' });
+  return out;
+}
+
+/* ---------- pages ---------- */
+function header() {
+  var D = DATA, offEnd = L.months[Math.max(0, D.periode.offAkhir)], onEnd = L.months[Math.max(0, D.periode.onAkhir)];
+  return '<div class="hd"><div class="rip"></div><img src="logo-white.png" alt="DoubleTree by Hilton Surabaya"><div class="tx"><div class="k">' + L.kicker + '</div><h1>' + L.title(D.tahun) + (DEPT ? ' · ' + esc(DEPT) : '') + '</h1>' +
+    '<div class="sub">' + L.sub + '<br>' + L.period(offEnd, onEnd) + '</div></div><span class="st">' + esc(L.access[D.akses] || '') + '</span></div>';
+}
+function updBox() { return '<div class="upd"><span>⟳ ' + L.updated + ': <b>' + stamp() + '</b></span><span>' + L.by + ': <b>' + esc(DATA.dibuat.oleh || 'Learning & Development') + '</b> · Learning & Development</span></div>'; }
+function newPage(first) {
+  var p = document.createElement('div'); p.className = 'page' + (first ? ' p1' : '');
+  p.innerHTML = (first ? header() : '') + '<div class="pb"></div><div class="ft"><span><b>DoubleTree by Hilton Surabaya</b> · ' + L.doc + ' ' + DATA.tahun + ' · ' + L.conf + '</span><span>' + L.updated + ' ' + stamp() + ' · <b class="pn"></b></span></div>';
+  $('pages').appendChild(p); return p.querySelector('.pb');
+}
+function fits(box) { return box.scrollHeight <= box.clientHeight; }
+function render() {
+  document.documentElement.lang = LANG;
+  if (DATA.kosong) { $('out').innerHTML = '<div class="msg">' + esc(L.empty) + (DATA.admin ? '<br><br>' + esc(L.emptyAdm) : '') + '</div>'; return; }
+  document.title = L.doc + ' ' + DATA.tahun + (DEPT ? ' - ' + DEPT : '') + ' - ' + DATA.dibuat.iso.slice(0, 10);
+  $('out').innerHTML = '<div class="pages" id="pages"></div>';
+  var box = newPage(true); box.insertAdjacentHTML('beforeend', updBox());
+  blocks().forEach(function (bk) {
+    if (!bk.table) {
+      if (bk.newPage && box.children.length > 1) { var u = box.lastElementChild.offsetTop + box.lastElementChild.offsetHeight; if (u > box.clientHeight * 0.55) box = newPage(); }
+      box.insertAdjacentHTML('beforeend', bk.h);
+      if (!fits(box) && box.children.length > 1) { box.lastElementChild.remove(); box = newPage(); box.insertAdjacentHTML('beforeend', bk.h); }
+      return;
+    }
+    if (bk.newPage && box.children.length > 1) { var used = box.lastElementChild.offsetTop + box.lastElementChild.offsetHeight; if (used > box.clientHeight * 0.6) box = newPage(); }
+    var i = 0;
+    if (!bk.rows.length) return;
+    while (i < bk.rows.length) {
+      box.insertAdjacentHTML('beforeend', bk.head + bk.tail);
+      var tb = box.lastElementChild.querySelector('tbody'), n = 0;
+      while (i < bk.rows.length) { tb.insertAdjacentHTML('beforeend', bk.rows[i]); if (!fits(box)) { tb.lastElementChild.remove(); break; } i++; n++; }
+      if (i < bk.rows.length) { if (!n) box.lastElementChild.remove(); box = newPage(); }
+    }
+  });
+  var ps = document.querySelectorAll('.page');
+  ps.forEach(function (p, k) { p.querySelector('.pn').textContent = L.page + ' ' + (k + 1) + '/' + ps.length; });
+  wire();
+}
+
+/* ---------- admin actions ---------- */
+function modal(html, onSave) {
+  var m = document.createElement('div'); m.className = 'mod'; m.innerHTML = '<div class="bx">' + html + '<div class="err" id="merr"></div><div class="row"><button id="mx">' + L.close + '</button><button class="pri" id="ms">' + L.save + '</button></div></div>';
+  document.body.appendChild(m);
+  var close = function () { m.remove(); };
+  m.querySelector('#mx').onclick = close; m.onclick = function (e) { if (e.target === m) close(); };
+  m.querySelector('#ms').onclick = function () { var b = this; b.disabled = true; Promise.resolve(onSave(m)).then(close).catch(function (e) { m.querySelector('#merr').textContent = e.message; b.disabled = false; }); };
+  return m;
+}
+function wire() {
+  document.querySelectorAll('[data-nar]').forEach(function (b) { b.onclick = function () {
+    var k = b.dataset.nar, n = DATA.narasi[k] || { id: '', en: '', status: 'Draf' };
+    modal('<h3>' + esc(L.nar[k]) + '</h3><label>' + L.textId + '<textarea id="tid">' + esc(n.id) + '</textarea></label><label>' + L.textEn + '<textarea id="ten">' + esc(n.en) + '</textarea></label>' +
+      '<label>' + L.status + '<select id="tst"><option value="Draf">' + L.draftOpt + '</option><option value="Disetujui"' + (n.status === 'Disetujui' ? ' selected' : '') + '>' + L.approved + '</option></select></label>', function (m) {
+      return call('tyNarasi', { k: k, id: m.querySelector('#tid').value, en: m.querySelector('#ten').value, status: m.querySelector('#tst').value }).then(function () { return reload(L.saved); });
+    });
+  }; });
+  document.querySelectorAll('[data-aw]').forEach(function (b) { b.onclick = function () {
+    var a = b.dataset.aw.split('|'), k = a[0], dept = a[1], r = Number(a[2]), act = a[3];
+    if (act === 'ok') { b.disabled = true; return call('tyAward', { k: k, dept: dept, rank: r, id: a[4] }).then(function () { return reload(L.saved); }).catch(function (e) { alert(e.message); b.disabled = false; }); }
+    if (act === 'cancel') { b.disabled = true; return call('tyAward', { k: k, dept: dept, rank: r, batal: true }).then(function () { return reload(L.saved); }).catch(function (e) { alert(e.message); b.disabled = false; }); }
+    var opts = k === 'department' ? DATA.depts.map(function (d) { return ['D:' + d.nama, d.nama + ' · ' + nf(d.avg) + ' ' + L.unit['jam/TM']]; })
+      : k === 'trainer' ? DATA.trainers.filter(function (t) { return t.layak; }).map(function (t) { return [t.id, t.nama + ' · ' + t.dept + ' · ' + nf(t.jam) + ' ' + L.unit.jam]; })
+      : DATA.people.filter(function (p) { return p.jam > 0 && (k !== 'champion' || p.dept === dept); }).sort(function (x, y) { return y.jam - x.jam; }).map(function (p) { return [p.id, p.nama + ' · ' + p.dept + ' · ' + nf(p.jam) + ' ' + L.unit.jam]; });
+    modal('<h3>' + esc(awName(k)) + (dept ? ' · ' + esc(dept) : '') + ' · ' + L.rank(r) + '</h3><label>' + L.pick + '<select id="aid">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join('') + '</select></label><label>' + L.reason + '<input id="ars" maxlength="300"></label>', function (m) {
+      return call('tyAward', { k: k, dept: dept, rank: r, id: m.querySelector('#aid').value, alasan: m.querySelector('#ars').value }).then(function () { return reload(L.saved); });
+    });
+  }; });
+}
+
+/* ---------- posters (PNG) ---------- */
+function loadLib() {
+  if (window.htmlToImage) return Promise.resolve();
+  return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'html-to-image.min.js'; s.onload = ok; s.onerror = function () { no(new Error('PNG library')); }; document.head.appendChild(s); });
+}
+function posterHtml(kind) {
+  var D = DATA, h = D.hotel, best = D.depts[0] || { nama: '–', avg: 0 };
+  var foot = '<div class="foot"><span><b>DoubleTree by Hilton Surabaya</b> · Learning & Development</span><span>' + L.doc + ' ' + D.tahun + '</span></div>';
+  if (kind === 'year') {
+    var topK = D.kats.filter(function (k) { return k.k !== 'Tanpa topik'; }).sort(function (a, b) { return (b.off + b.on) - (a.off + a.on); })[0] || {};
+    var mx = Math.max.apply(null, D.bulan.map(function (b) { return b.off + b.on; })) || 1;
+    return '<div class="ps" id="psx"><div class="top"><div class="rip"></div><img src="logo-white.png" alt=""><div class="kk">' + L.pStat(D.tahun) + '</div><h1>' + L.pTitle + D.tahun + '</h1><div class="sb">' + L.sub + '</div></div>' +
+      '<div class="body"><div class="hero"><div class="big">' + nf(h.jam, 0) + '<small>' + L.pHours + '<br>offline ' + nf(h.jamOff, 0) + ' · online ' + nf(h.jamOn, 0) + '</small></div><div class="g2" style="grid-template-columns:1fr"><div><b>' + nf(h.avg) + '</b><span>' + L.pAvg + '</span></div><div><b>' + h.pctTerlatih + '%</b><span>' + L.pReach + '</span></div></div></div>' +
+      '<div class="g3"><div><b>' + nf(h.sesi, 0) + '</b><span>' + L.pSes + '</span></div><div><b>' + nf(h.onSelesai, 0) + '</b><span>' + L.pHu + '</span></div><div><b>' + nf(h.jamMelatih, 0) + '</b><span>' + L.pDt + '</span></div></div>' +
+      '<div><div style="font-size:22px;font-weight:750;color:#1f3a5f;margin-bottom:8px">' + L.pMonth + '</div><div class="mbp">' + D.bulan.map(function (b) { return '<div><u style="height:' + (b.on / mx * 100) + '%;background:#2c7a7b"></u><u style="height:' + (b.off / mx * 100) + '%;background:#1f3a5f"></u></div>'; }).join('') + '</div><div class="mbl">' + L.mon3.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div></div>' +
+      '<div class="g2"><div><span>' + L.pTop + '</span><b style="font-size:36px;margin-top:6px">' + esc(best.nama) + '</b><span>' + nf(best.avg) + ' ' + L.unit['jam/TM'] + '</span></div>' +
+      '<div><span>' + L.pCat + '</span><b style="font-size:30px;margin-top:6px;line-height:1.1">' + esc(cat(topK.k || '')) + '</b><span>' + nf((topK.off || 0) + (topK.on || 0), 0) + ' ' + L.unit.jam + '</span></div></div></div>' + foot + '</div>';
+  }
+  var W = D.pemenang || [];
+  var grp = function (k) { return W.filter(function (w) { return w.k === k; }).sort(function (a, b) { return a.rank - b.rank; }); };
+  var wc = function (k) { var g = grp(k); if (!g.length) return ''; return '<div class="wc"><h3><i>' + L.aw[k][2] + '</i>' + L.aw[k][0] + '</h3>' + g.map(function (w) { return '<p><i>' + w.rank + '</i><span>' + esc(w.nama) + '<small>' + (k === 'department' ? nf(w.nilai) + ' ' + L.unit['jam/TM'] : esc(w.unit)) + '</small></span></p>'; }).join('') + '</div>'; };
+  var champ = grp('champion');
+  return '<div class="ps" id="psx"><div class="top"><div class="rip"></div><img src="logo-white.png" alt=""><div class="kk">' + L.pStat(D.tahun) + '</div><h1>' + L.awTitle + D.tahun + '</h1><div class="sb">' + L.awSub + '</div></div>' +
+    '<div class="body"><div class="wn">' + ['learner', 'module', 'trainer', 'consistent', 'department'].map(wc).join('') +
+    (champ.length ? '<div class="wc cw"><h3><i>LC</i>' + L.champ + '</h3><div class="ch">' + champ.map(function (w) { return '<p><b>' + esc(w.dept) + '</b> · ' + esc(w.nama) + '</p>'; }).join('') + '</div></div>' : '') + '</div></div>' + foot + '</div>';
+}
+function poster(kind) {
+  if (kind === 'awards' && !(DATA.pemenang || []).length) { alert(L.pAwNone); return; }
+  var b = $('png'); b.disabled = true; b.textContent = L.pngBusy;
+  $('pst').innerHTML = posterHtml(kind);
+  var node = $('psx'), done = function () { b.disabled = false; b.textContent = L.png + ' ▾'; $('pst').innerHTML = ''; };
+  loadLib().then(function () { return document.fonts && document.fonts.ready; })
+    .then(function () { return Promise.all([].map.call(node.querySelectorAll('img'), function (im) { return im.complete ? 0 : new Promise(function (ok) { im.onload = im.onerror = ok; }); })); })
+    .then(function () {
+      /* img.decode() and requestAnimationFrame stall in hidden tabs (same fix as the L&D Management poster): fall back to load events / timers */
+      var IP = HTMLImageElement.prototype, dec = IP.decode, raf = window.requestAnimationFrame;
+      IP.decode = function () { var im = this; return new Promise(function (ok) { if (im.complete && im.naturalWidth) return ok(); im.addEventListener('load', function () { ok(); }, { once: true }); im.addEventListener('error', function () { ok(); }, { once: true }); }); };
+      window.requestAnimationFrame = function (cb) { var on = true, f = function (t) { if (on) { on = false; cb(t || performance.now()); } }; raf.call(window, f); setTimeout(f, 50); return 0; };
+      var undo = function (x) { IP.decode = dec; window.requestAnimationFrame = raf; return x; };
+      return htmlToImage.toBlob(node, { pixelRatio: 2, width: 1080, height: 1350, backgroundColor: '#ffffff', style: { transform: 'none' },
+        filter: function (n) { return !(n.tagName === 'IMG' && !n.getAttribute('src')); } }).then(undo, function (e) { undo(); throw e; });
+    })
+    .then(function (bl) { if (!bl || bl.size < 30000) throw new Error(LANG === 'en' ? 'the image is empty' : 'gambar kosong'); return bl; })
+    .then(function (bl) {
+      var u = URL.createObjectURL(bl), a = document.createElement('a'); a.href = u; a.download = (kind === 'year' ? 'Year in Learning ' : 'Learning Awards ') + DATA.tahun + ' - DoubleTree by Hilton Surabaya.png';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 5000); done();
+    }).catch(function (e) { done(); alert('PNG: ' + (e && e.message || e)); });
+}
+
+if (document.fonts && document.fonts.load) document.fonts.load('16px PSans').then(load, load); else load();
+})();
+</script>
+</body>
+</html>
